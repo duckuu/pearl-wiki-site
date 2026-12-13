@@ -2,11 +2,13 @@
   "site_url": "https://pearlwiki.com",
   "site_name": {
     "zh": "Pearl 矿工百科",
-    "en": "Pearl Miner Wiki"
+    "en": "Pearl Miner Wiki",
+    "ru": "Pearl: справочник майнера"
   },
   "tagline": {
     "zh": "PEARL 挖矿资料库",
-    "en": "PEARL mining reference"
+    "en": "PEARL mining reference",
+    "ru": "Всё о майнинге PEARL"
   },
   "default_lang": "zh",
   "sponsor": {
