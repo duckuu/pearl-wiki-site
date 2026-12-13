@@ -1,0 +1,106 @@
+{
+ "name": "English",
+ "hreflang": "en",
+ "htmllang": "en",
+ "oglocale": "en_US",
+ "sections": [
+  [
+   "home",
+   "Home"
+  ],
+  [
+   "mining",
+   "Mining"
+  ],
+  [
+   "hardware",
+   "Hardware"
+  ],
+  [
+   "software",
+   "Miners"
+  ],
+  [
+   "pools",
+   "Pools"
+  ],
+  [
+   "network",
+   "Network"
+  ],
+  [
+   "wallet",
+   "Wallet"
+  ],
+  [
+   "trade",
+   "Trading"
+  ],
+  [
+   "wiki",
+   "Wiki"
+  ],
+  [
+   "faq",
+   "FAQ"
+  ],
+  [
+   "about",
+   "About"
+  ]
+ ],
+ "tape": {
+  "nethash": "Network hashrate",
+  "height": "Block height",
+  "reward": "Block reward",
+  "yield": "Per TH/s per day",
+  "price": "Price",
+  "date": "Data date"
+ },
+ "search_ph": "Search, e.g. 4090 per day",
+ "search_none": "Nothing found. Try another keyword such as pool, payback or ticker.",
+ "sponsor": "Sponsored by",
+ "sponsor_foot": "Site sponsor",
+ "toc": "On this page",
+ "lead_label": "Key points",
+ "this_section": "Pages in this section",
+ "prev": "Previous",
+ "next": "Next",
+ "updated": "Updated",
+ "breadcrumb_home": "Home",
+ "faq_cat_suffix": " questions",
+ "foot": "Run by an individual hashrate enthusiast. Independent content, not investment advice. Not an official Pearl website.",
+ "notfound_h": "Page not found",
+ "notfound_p": "There is nothing at this address. Start again from the home page.",
+ "gpu_cols": [
+  "GPU",
+  "Hashrate TH/s",
+  "Power W",
+  "TH/W",
+  "PEARL/day",
+  "Revenue $/day",
+  "Power $/day",
+  "Profit $/day"
+ ],
+ "solo_cols": [
+  "Scale",
+  "Hashrate",
+  "Share of network",
+  "Average time per block"
+ ],
+ "solo_rows": [
+  "1 × RTX 4090",
+  "10 × RTX 4090",
+  "100 × RTX 4090"
+ ],
+ "days": "days",
+ "custom": "Custom",
+ "calc": {
+  "fill": "Enter hardware cost",
+  "never": "Never pays back",
+  "none": "n/a"
+ },
+ "yi": "",
+ "llms_intro": "Data date {date}. Full text: {url}",
+ "llms_full_intro": "Source {url} , data date {date}, generated {today}."
+}

@@ -46,7 +46,7 @@ TOK = {
     'usd_per_th': '%.3f' % (yield_th * price), 'nethash_eh': '%.1f' % (data['net_hashrate'] / 1e18),
     'height': '{:,}'.format(height), 'reward': '{:,}'.format(round(reward)),
     'reward_usd': '{:,}'.format(int(round(reward * price, -2))), 'blocks_day': '%d' % round(blocks_day),
-    'emission_wan': '%.1f' % (reward * blocks_day / 1e4),
+    'emission_wan': '%.1f' % (reward * blocks_day / 1e4), 'emission': '{:,}'.format(int(round(reward * blocks_day, -3))),
     'solo1': '{:,}'.format(round(solo_days(1))), 'solo100': '%d' % round(solo_days(100)),
     'd5090': '%.1f' % byname['RTX 5090']['prl'], 'd4090': '%.1f' % byname['RTX 4090']['prl'],
     'd3080': '%.1f' % byname['RTX 3080']['prl'],
@@ -211,6 +211,7 @@ def render(L, p):
         nx = '<a class="nx" href="%s"><span>%s</span>%s</a>' % (link(seq[i + 1]), esc(ui['next']), esc(seq[i + 1]['nav'])) if i < len(seq) - 1 else ''
         pn = '<nav class="pn">%s%s</nav>' % (pv, nx)
     body = re.sub(r'(</h1>)', r'\1\n<p class="upd">%s %s</p>' % (esc(ui['updated']), TODAY), body, count=1)
+    body = body.replace('<p class="lead">', '<p class="lead" data-lead="%s">' % esc(ui['lead_label']))
     # 导航
     tabs = ''
     for k, nm in ui['sections']:
@@ -345,13 +346,13 @@ for lang, L in LANGS.items():
     wr(J('dist', 'assets', 'search-%s.json' % lang), json.dumps([{'u': p['dir'], 't': p['h1'], 'x': cut(strip_tags(p['body']), 1200)} for p in L['pages']], ensure_ascii=False))
     # 给 AI 搜索的文本
     name = cfg['site_name'][lang]; home = L['by']['home']
-    idx = ['# %s' % name, '', '> %s' % home['desc'], '', '数据日期 %s。全文见 %s/%s/llms-full.txt' % (data['date'], SITE, lang), '']
+    idx = ['# %s' % name, '', '> %s' % home['desc'], '', ui['llms_intro'].format(date=data['date'], url='%s/%s/llms-full.txt' % (SITE, lang)), '']
     for k, nm in ui['sections']:
         sp = [x for x in L['pages'] if x['sec'] == k]
         if not sp: continue
         idx += ['## %s' % nm, ''] + ['- [%s](%s/%s): %s' % (x['h1'], SITE, x['dir'], cut(x['desc'], 110)) for x in sp] + ['']
     wr(J('dist', lang, 'llms.txt'), '\n'.join(idx))
-    full = ['# %s' % name, '', '来源 %s/%s/ ，数据日期 %s，生成日期 %s。' % (SITE, lang, data['date'], TODAY), '']
+    full = ['# %s' % name, '', ui['llms_full_intro'].format(url='%s/%s/' % (SITE, lang), date=data['date'], today=TODAY), '']
     for p in L['pages']:
         full += ['---', 'URL: %s/%s' % (SITE, p['dir']), '', to_text(L['by'][p['id']]['body'].replace('{{root}}', '')), '']
     wr(J('dist', lang, 'llms-full.txt'), '\n'.join(full))

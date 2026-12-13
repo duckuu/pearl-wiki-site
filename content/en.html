@@ -1,0 +1,1719 @@
+<article class="pg" id="home" data-s="home" data-n="Home" data-u="/" data-t="Pearl (PEARL) Mining Wiki: Profitability, GPU Hashrates, Pools, Guides">
+<h1>Pearl (PEARL) Miner Wiki</h1>
+<p class="lead">Pearl is a Layer 1 blockchain whose mainnet launched on April 27, 2026. It is mined on GPUs by multiplying matrices, a design called Proof of Useful Work. This site collects the questions miners actually ask in one place: can my card mine it, does it pay, how do I set it up, where do I sell, and can the project be trusted.</p>
+<p class="note">The network figures in the black bar at the top come from the Kryptex pool public API, and the price comes from <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>. Both are refreshed once a day. Current data date: {{date}}.</p>
+<h2>Start here</h2>
+<ul>
+<li><a href="#mining-start">The complete beginner guide</a>, then run your own card through the <a href="#mining-calculator">profit calculator</a></li>
+<li><a href="#hardware-ranking">GPU hashrate and efficiency ranking</a></li>
+<li><a href="#trade-ticker">Why the ticker changed to PEARL</a>, then <a href="#trade-where-to-sell">where to sell what you mine</a></li>
+<li><a href="#faq-fp8">Will RTX 30 and 40 series cards still mine after the FP8 upgrade?</a></li>
+</ul>
+<h2>Popular questions</h2>
+<ul class="ql" id="hot"></ul>
+<h2>Site directory</h2>
+<div id="dir" class="dir wide"></div>
+</article>
+
+<article class="pg" id="mining-start" data-s="mining" data-n="Complete beginner guide" data-u="/mining/start" data-t="How to Mine Pearl (PEARL): A Complete Beginner Guide With Every Setup Step">
+<h1>How to Mine Pearl From Scratch: The Complete Beginner Guide</h1>
+<p class="lead">This guide is written for people who have never mined before. All you need is a Windows PC with an Nvidia RTX graphics card. Work through the eight steps below in order and in about an hour you will see your hashrate on the pool website. Your first PEARL payout should arrive within a day.</p>
+
+<h2>Before you start: what you need</h2>
+<p>You do not need a dedicated mining rig to mine Pearl. An ordinary gaming PC is enough. Check the list below before you begin and sort out anything that is missing, so you do not get stuck halfway.</p>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Requirement</th><th>Notes</th></tr>
+<tr><td>Graphics card</td><td>Nvidia RTX 20 series or newer</td><td>RTX 30 series and up work best. GTX cards cannot mine Pearl. AMD RX 6000 and Intel Arc cards can, but they use different software. This guide uses Nvidia as the example</td></tr>
+<tr><td>Operating system</td><td>Windows 10 or 11, 64-bit</td><td>For rigs with several cards, HiveOS is a better choice. See the <a href="#mining-hiveos">HiveOS guide</a></td></tr>
+<tr><td>GPU driver</td><td>Updated to the latest version</td><td>An old driver is a common reason the miner closes the moment you open it</td></tr>
+<tr><td>Internet</td><td>Stable connection</td><td>Mining uses almost no bandwidth, but you earn nothing while offline</td></tr>
+<tr><td>Power supply and cooling</td><td>Headroom on the PSU, good case airflow</td><td>The card will run at full load for long periods, which is different from the stop-and-go load of gaming</td></tr>
+<tr><td>Time</td><td>About 1 hour</td><td>Half of that is waiting for downloads and for the pool to show data</td></tr>
+</table></div>
+<p>One more thing to think through first: electricity. An RTX 4090 draws 300 to 400 watts at full load, roughly 8 kWh a day. Where power is expensive, the coins you mine may not cover the bill. Enter your card and your power price in the <a href="#mining-calculator">profit calculator</a> before deciding whether to continue.</p>
+
+<h2>How the whole thing works</h2>
+<p>Mining involves four parts. Your graphics card does the computation. The miner software tells the card what to compute and submits the results. The pool combines the hashrate of many people to find blocks, then splits the coins according to each person's contribution. The wallet is where you receive your coins. Your job is to connect these four things: put the pool address and your own wallet address into the miner software, then let it run.</p>
+
+<h3>Step 1: Check your graphics card and update the driver</h3>
+<p>Right-click "This PC" on the desktop, choose "Manage", open "Device Manager", and expand "Display adapters" to see your card model. If the model starts with RTX and the four-digit number starts with 20, 30, 40 or 50, it can mine Pearl.</p>
+<p>Next, update the driver. Open the driver download page on the Nvidia website, select your card, download the latest driver, install it, and restart the PC. If GeForce Experience or the Nvidia App is installed, you can update from there instead.</p>
+
+<h3>Step 2: Create a wallet and get a receiving address</h3>
+<p>You need a Pearl address to receive coins. An address is a string of 63 characters that starts with <code>prl1</code>. There are two ways to get one.</p>
+<p>The first is to install the official desktop wallet and keep the seed phrase yourself. The coins are fully in your own hands, which suits people who plan to hold long term. Detailed installation steps are in <a href="#wallet-create">Create a wallet</a>.</p>
+<p>The second is to use an exchange deposit address. For example, after registering on <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>, go to Assets, choose Deposit, and search for PEARL. You will see a fixed deposit address. Pool payouts go straight into your exchange account, which makes selling easy. This suits people who sell as they mine. The steps are in <a href="#trade-sell-guide">Sell PEARL on BigONE</a>.</p>
+<p>Whichever you choose, copy the address into a text file once you have it. You will need it shortly.</p>
+
+<h3>Step 3: Choose a pool</h3>
+<p>Beginners should pick a large pool. Earnings are steady and there are plenty of guides. Look at three things: the fee (most charge 1%), whether there is a server near you, and the minimum payout. A comparison of the common pools is in <a href="#pools-compare">Pool comparison</a>.</p>
+<p>The commands later in this guide use the Kryptex pool, because it has servers in Asia (Singapore and Hong Kong) and the minimum payout is only 1 PEARL. Its PPS+ fee is currently {{kfee_pps}}%, higher than some small pools, in exchange for steady daily earnings. To use another pool, replace only the pool address and port in the command. Everything else stays the same. For how to view earnings and set payouts on the pool website, see <a href="#pools-connect">Connect to a pool and check earnings</a>.</p>
+
+<h3>Step 4: Download the miner software</h3>
+<p>The most common miner for Nvidia cards is SRBMiner-MULTI. Download it only from the author doktor83's release page on GitHub. The release marked Latest at the top of the page is the newest version, and Windows users need the zip file with win64 in its name. Do not download from file-sharing sites, forum attachments or chat groups. Those copies may have been tampered with.</p>
+<p>Your antivirus and Windows Security will very likely raise an alert, or delete the file outright. This happens because miners are often bundled with trojans, so antivirus tools flag all mining programs. It does not mean the file you downloaded is infected. The fix: turn off real-time protection temporarily, download and extract the archive, add the extracted folder to your antivirus exclusions, then turn real-time protection back on.</p>
+<p>Where you extract it matters. The path must not contain non-English characters or spaces. Use something like <code>D:\miner\srbminer</code>. A path with non-English characters is another common cause of the miner closing immediately.</p>
+
+<h3>Step 5: Create the start file</h3>
+<p>The miner has no graphical interface. A .bat file tells it which pool to connect to and which address to pay.</p>
+<p>Open the folder you just extracted, right-click an empty area, create a new text document, and paste in this command:</p>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet YOUR_WALLET_ADDRESS.WORKER_NAME
+pause</pre>
+<p>Replace YOUR_WALLET_ADDRESS with the address from Step 2, and WORKER_NAME with a name you choose for this PC. Use only letters and digits, no spaces, for example <code>home4090</code>. The address and the worker name are separated by a period. The final line, <code>pause</code>, keeps the window open if the program fails, so you can read the error message.</p>
+<p>Save the file, then rename it from "New Text Document.txt" to <code>start.bat</code>. If you cannot see the .txt extension, tick "File name extensions" in the View menu at the top of the folder window. Windows will warn that the file may become unusable. Click Yes.</p>
+<p>For the meaning of each parameter and the syntax on other systems, see <a href="#mining-windows">Windows setup in detail</a>.</p>
+
+<h3>Step 6: Start it and confirm it is working</h3>
+<p>Right-click <code>start.bat</code> and choose "Run as administrator". If the firewall asks whether to allow network access, allow it.</p>
+<p>A black command-line window appears. Within a few seconds it should report that it connected to the pool. Then it starts printing the hashrate of each card in TH/s, with an occasional message that a share was accepted. Once you see hashrate numbers and accepted shares, you are mining.</p>
+<p>If the window flashes and disappears, or keeps printing errors, do not panic. Go to <a href="#mining-troubleshooting">Troubleshooting</a> and match your symptom. The three most common causes are an old driver, a path with non-English characters, and virtual memory that is too small.</p>
+
+<h3>Step 7: Check your hashrate on the pool website</h3>
+<p>Open the pool's Pearl page, paste your wallet address into the search box and press Enter. This opens your personal dashboard. It is empty when you first start. Data usually takes 10 to 15 minutes to appear.</p>
+<p>Two hashrate numbers on the dashboard matter. The current hashrate swings a lot and can be ignored. The 24-hour average is the number that determines your earnings, and it should be close to what the miner window shows. If it is much lower, shares are being rejected or going stale. See Troubleshooting.</p>
+
+<h3>Step 8: Reduce power draw</h3>
+<p>Once mining works, spend ten minutes tuning the card. The Pearl algorithm mainly uses the GPU core and is not sensitive to memory clock, so you can lower the power limit with almost no loss of hashrate. The same card tuned and untuned can differ by 20 to 30 percent in electricity cost. The method is in <a href="#hardware-overclock">Overclocking and power tuning</a>.</p>
+
+<h2>When do the coins arrive</h2>
+<p>The pool pays automatically once your balance reaches the minimum payout. On Kryptex the check runs every hour, the minimum is 1 PEARL, and the pool covers the transaction fee. An RTX 4090 mines roughly 3 coins a day, so the first payout arrives about half a day after you start.</p>
+<p>For how to turn coins into money once they reach your wallet or exchange, see <a href="#trade-sell-guide">Sell PEARL on BigONE</a>.</p>
+
+<h2>Mistakes beginners make most often</h2>
+<ul>
+<li><b>A wrong address.</b> The coins go to someone else and cannot be recovered. After pasting, check the <code>prl1</code> prefix and the last four characters.</li>
+<li><b>Never updating the miner.</b> Pearl has had four mandatory upgrades since launch. After each one, old miner versions submit results that are all discarded, while the window looks perfectly normal. Check the miner release page and pool announcements once a week.</li>
+<li><b>Storing the seed phrase on the PC or in a photo.</b> Most miner software is closed source. Keep the seed phrase away from the mining PC and write it on paper.</li>
+<li><b>Counting coins without counting electricity.</b> Reconcile once a month: the coins you mined at the price you sold them, minus this machine's power cost.</li>
+<li><b>Buying the wrong coin.</b> On large exchanges the ticker PRL belongs to a different project called Perle. Pearl's ticker is PEARL. See <a href="#trade-ticker">the ticker explanation</a>.</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-calculator" data-s="mining" data-n="Profit calculator" data-u="/mining/calculator" data-t="Pearl Mining Profit Calculator: Daily Profit by Hashrate, Power and Electricity Price">
+<h1>Pearl Mining Profit Calculator</h1>
+<p class="lead">Enter your hashrate, power draw and electricity price to see how much PEARL you mine per day, your profit after power and fees, and your break-even electricity price.</p>
+<div class="grid form wide">
+<div><label for="c-gpu">GPU preset</label><select id="c-gpu"></select></div>
+<div><label for="c-n">Quantity</label><input id="c-n" type="number" value="1" min="1"></div>
+<div><label for="c-h">Hashrate per card, TH/s</label><input id="c-h" type="number" value="330"></div>
+<div><label for="c-w">Power per card, W</label><input id="c-w" type="number" value="370"></div>
+<div><label for="c-e">Electricity, $/kWh</label><input id="c-e" type="number" value="0.10" step="0.01"></div>
+<div><label for="c-f">Pool fee, %</label><input id="c-f" type="number" value="1" step="0.1"></div>
+<div><label for="c-d">Miner dev fee, %</label><input id="c-d" type="number" value="2" step="0.1"></div>
+<div><label for="c-p">Price, $</label><input id="c-p" type="number" value="1.54" step="0.01"></div>
+<div><label for="c-y">PEARL per TH/s per day</label><input id="c-y" type="number" value="0.00994" step="0.0001"></div>
+<div><label for="c-c">Total hardware cost, $ (optional)</label><input id="c-c" type="number" placeholder="for payback"></div>
+</div>
+<div class="grid wide" style="margin-top:14px">
+<div class="stat"><b id="o-prl"></b><span>PEARL per day (after fees)</span></div>
+<div class="stat"><b id="o-rev"></b><span>Daily revenue</span></div>
+<div class="stat"><b id="o-pow"></b><span>Daily power cost</span></div>
+<div class="stat"><b id="o-pro"></b><span>Daily profit</span></div>
+<div class="stat"><b id="o-be"></b><span>Break-even power price, $/kWh</span></div>
+<div class="stat"><b id="o-pay"></b><span>Static payback</span></div>
+</div>
+<p class="note">The default price comes from <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>. The yield per TH/s is calculated from the network hashrate and block reward reported by the Kryptex pool API. Data date {{date}}. You can change every value. GPU presets come from WhatToMine. Static payback assumes price and difficulty stay constant. Difficulty has been rising steadily, so treat the result as a best case.</p>
+</article>
+
+<article class="pg" id="mining-profitability" data-s="mining" data-n="Current profitability" data-u="/mining/profitability" data-t="Is Pearl Mining Profitable Now: Current Earnings and How They Changed">
+<h1>Is Pearl Mining Profitable Now</h1>
+<p class="lead">Based on data from {{date}}, each TH/s earns about {{yield}} PEARL per day, worth about ${{usd_per_th}}. A card you already own still makes a profit at $0.10 per kWh. Renting cards mostly does not pay.</p>
+<!--GPU_PROFIT-->
+<p class="note">Hashrate and power figures are from WhatToMine. Price ${{price}}, electricity $0.10 per kWh, before pool fee and miner dev fee. Calculated automatically from {{date}} data.</p>
+<h2>How earnings fell</h2>
+<ul>
+<li>Late May was the peak. One tracking site's estimate for the RTX 5090 dropped from about $33.80 per day to about $17.20 per day within a few weeks.</li>
+<li>By October 27, revenue per TH/s was about 84% below the peak. Miner software became more efficient over the same period, so revenue per card fell less than revenue per unit of hashrate.</li>
+<li>Network hashrate roughly quadrupled between June and November. That is the main cause.</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-solo-vs-pool" data-s="mining" data-n="Solo or pool" data-u="/mining/solo-vs-pool" data-t="Pearl Solo Mining or Pool Mining: How to Work Out Your Block Odds">
+<h1>Solo or Pool</h1>
+<p class="lead">With a handful of cards, use a pool. At the current network hashrate of about {{nethash_eh}} EH/s and about {{blocks_day}} blocks per day, a single RTX 4090 mining solo would need around {{solo1}} days on average to find one block.</p>
+<!--SOLO-->
+<p>A block currently pays about {{reward}} PEARL, worth roughly ${{reward_usd}}. The expected return of solo mining equals that of a pool. Only the variance differs. Most community pools offer a SOLO mode, so you do not need to run your own node.</p>
+</article>
+
+<article class="pg" id="mining-official-miner" data-s="mining" data-n="Official miner" data-u="/mining/official-miner" data-t="Pearl Official Miner vllm-miner: Mining While Serving Models on H100/H200">
+<h1>The Official Miner (vllm-miner)</h1>
+<p class="lead">The official miner mines solo to your own node while serving inference for an AI model. It officially supports only the H100 and H200. Ordinary miners use third-party pearlhash miners instead.</p>
+<ul>
+<li>The official pool reportedly charges 20% and accepts only H100 and H200 cards.</li>
+<li>The reference miner in the FP8 proposal supports H100/H200, B200/B300, the RTX 50 series and the RTX PRO 6000. Community requests to add the RTX 40 series and the A100 were not adopted.</li>
+<li>An estimate from November 26 put an H100 at about 7.7 PEARL per day.</li>
+</ul>
+<p>Related: <a href="#faq-official-vs-third">official miner versus third-party miners</a>, <a href="#faq-fp8">impact of the FP8 upgrade</a>.</p>
+</article>
+
+<article class="pg" id="mining-cloud-gpu" data-s="mining" data-n="Mining on rented cloud GPUs" data-u="/mining/cloud-gpu" data-t="Is Renting Cloud GPUs to Mine Pearl Worth It: Rental Cost Versus Output">
+<h1>Mining Pearl on Rented Cloud GPUs</h1>
+<p class="lead">At present it mostly does not pay. On October 27 a tuned RTX 4090 grossed about $7.36 per day, while a reliable 4090 on Vast.ai rented for about $8.69 per day. Revenue per unit of hashrate has fallen further since.</p>
+<p>A large share of Pearl's early hashrate came from RTX 4090 and 5090 cards rented by the hour, when rental cost was far below output. One study attributed a 38% rise in entry-level GPU rental prices on Vast.ai to Pearl mining. The arbitrage was squeezed from both sides, by rising rents and rising difficulty.</p>
+<h2>When it may be worth another look</h2>
+<ul>
+<li>The few days when the price has jumped and difficulty has not yet caught up</li>
+<li>When you can get idle capacity below market price, such as your own data center or gaps in a monthly contract</li>
+<li>When you only want to test a setup and profit is not the goal</li>
+</ul>
+<p>The test is simple. Compare the rental cost in dollars per day with the daily revenue after fees from the <a href="#mining-calculator">calculator</a>, and leave a margin of at least 20% for rising difficulty.</p>
+</article>
+
+<article class="pg" id="mining-windows" data-s="mining" data-n="Windows setup in detail" data-u="/mining/windows" data-t="Mining Pearl on Windows in Detail: SRBMiner Install, .bat Parameters, Autostart">
+<h1>Mining Pearl on Windows: Detailed Setup</h1>
+<p class="lead">This page breaks down the Windows setup: which system settings to change first, what each parameter in the start file means, how to write the command for other miners, and how to make the PC start mining automatically at boot. If this is your first time, read the <a href="#mining-start">complete beginner guide</a> first and come back here for reference.</p>
+
+<h2>Prepare the system first</h2>
+<p>Four system settings directly affect mining stability. Change them before you download the software.</p>
+<h3>Increase virtual memory</h3>
+<p>When it starts, the miner requests memory in proportion to your video memory. The Windows default page file is often too small, which shows up as a video memory or CUDA error at startup. Many people assume the card is faulty when the cause is this setting.</p>
+<p>Where to change it: search the Start menu for "View advanced system settings". On the Advanced tab, click Settings under Performance, open the Advanced tab there, and click Change under Virtual memory. Untick "Automatically manage", select the system drive, choose "Custom size", and enter the same number for initial and maximum size. A common rule is at least the total video memory of all your cards. For one 24 GB card, enter 24000 or more. The unit is MB. Restart afterwards.</p>
+<h3>Turn off sleep</h3>
+<p>In Settings, under System, open Power and set Sleep to Never. The screen can still turn off as usual. That does not affect mining.</p>
+<h3>Deal with antivirus</h3>
+<p>Windows Security deletes miner programs. Open Windows Security, go to "Virus &amp; threat protection", open "Manage settings", find Exclusions, and add the folder where you will keep the miner. Exclude only that folder. Do not switch off real-time protection entirely for convenience.</p>
+<h3>Stop automatic update restarts</h3>
+<p>Windows Update restarts the PC at night. If autostart is not set up, mining stops after the restart. Set active hours or pause updates in Windows Update, and configure autostart as described in the last section of this page.</p>
+
+<h2>Download and verify SRBMiner-MULTI</h2>
+<p>Download the latest version from the Releases page of the doktor83/SRBMiner-Multi repository on GitHub. The Windows package is named like <code>SRBMiner-Multi-3-9-4-win64.zip</code>, where the numbers are the version. The release page lists a checksum for the archive. Compare it after downloading, and if it does not match, delete the file and download again.</p>
+<p>Extract it to a folder whose path contains only English letters. Among the extracted files, <code>SRBMiner-MULTI.exe</code> is the main program and the rest are components it needs. Do not move them separately.</p>
+
+<h2>The start file, line by line</h2>
+<p>Create <code>start.bat</code> in that folder with this content:</p>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet prl1pYOURADDRESS.rig01
+pause</pre>
+<div class="tw wide"><table>
+<tr><th>Parameter</th><th>Meaning</th><th>What to enter</th></tr>
+<tr><td><code>--disable-cpu</code></td><td>Do not mine with the CPU</td><td>Keep it. CPU mining adds no income and only makes the PC sluggish</td></tr>
+<tr><td><code>--algorithm pearlhash</code></td><td>Selects the Pearl algorithm</td><td>Fixed. Do not change it</td></tr>
+<tr><td><code>--pool</code></td><td>Pool server address and port</td><td>Choose the server nearest to you. See the table below</td></tr>
+<tr><td><code>--wallet</code></td><td>Receiving address and worker name</td><td>Address, then a period, then the worker name. Use only letters and digits in the worker name</td></tr>
+<tr><td><code>--tls true</code></td><td>Encrypted connection</td><td>Optional. If you use it, switch to the pool's SSL port</td></tr>
+<tr><td><code>pause</code></td><td>Keeps the window open after the program exits</td><td>Keep it, so you can read errors</td></tr>
+</table></div>
+
+<h2>Choosing a pool address</h2>
+<p>A pool runs servers in several regions. Pick the one with the lowest latency and you will have fewer stale shares rejected. On Kryptex the regular port is 7048 and the SSL port is 8048:</p>
+<div class="tw wide"><table>
+<tr><th>Region</th><th>Address</th></tr>
+<tr><td>Global (automatic)</td><td><code>prl.kryptex.network</code></td></tr>
+<tr><td>Singapore</td><td><code>prl-sg.kryptex.network</code></td></tr>
+<tr><td>Hong Kong</td><td><code>prl-hk.kryptex.network</code></td></tr>
+<tr><td>Europe</td><td><code>prl-eu.kryptex.network</code></td></tr>
+<tr><td>North America</td><td><code>prl-us.kryptex.network</code></td></tr>
+<tr><td>South America</td><td><code>prl-br.kryptex.network</code></td></tr>
+<tr><td>Russia</td><td><code>prl-ru.kryptex.network</code></td></tr>
+<tr><td>Middle East</td><td><code>prl-ae.kryptex.network</code></td></tr>
+</table></div>
+<p>If you are not sure which is fastest, run <code>ping prl-sg.kryptex.network</code> and <code>ping prl-eu.kryptex.network</code> in Command Prompt, substituting the regions closest to you, and compare the milliseconds returned. If an address will not connect from your network, try another region or switch to the SSL port.</p>
+<p>For other pools, use the address and port shown on that pool's website. Most pool sites have a command generator. Enter your address and copy the result.</p>
+
+<h2>Commands for other miners</h2>
+<p>If SRBMiner is unstable on your machine, or you want to compare hashrates, try another miner. The pool and address stay the same. Only the command format differs.</p>
+<pre>PeakMiner (Nvidia)
+peakminer.exe --coin pearl -o prl-sg.kryptex.network:7048 -u WALLET_ADDRESS/WORKER_NAME
+
+ForgeMiner (Nvidia)
+forge.exe --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet WALLET_ADDRESS.WORKER_NAME
+
+BzMiner (Nvidia, AMD, Intel Arc)
+bzminer -a pearl -p stratum+tcp://prl-sg.kryptex.network:7048 -w WALLET_ADDRESS/WORKER_NAME --nvidia 1 --amd 1 --intel 1
+
+ARCMiner (Intel Arc)
+arc-miner.exe --pool stratum+tcp://prl-sg.kryptex.network:7048 --wallet WALLET_ADDRESS --worker WORKER_NAME</pre>
+<p>Watch the separator. SRBMiner and ForgeMiner put a period between the address and the worker name. PeakMiner and BzMiner use a slash. ARCMiner takes them as two separate parameters. A wrong separator is a common reason for connecting to the pool but not finding your worker there.</p>
+<p>When comparing two miners, run each for a full 24 hours and go by the average hashrate on the pool dashboard. The number in the miner window does not deduct the developer's fee and does not reflect rejected shares.</p>
+
+<h2>Solo mode</h2>
+<p>To mine blocks on your own instead of sharing with the rest of the pool, on Kryptex you only need to put <code>solo:</code> in front of the address, as in <code>--wallet solo:prl1pYOURADDRESS.rig01</code>. Other pools usually provide a separate address or port for solo. This is not recommended with modest hashrate. The reasons are in <a href="#mining-solo-vs-pool">Solo or pool</a>.</p>
+
+<h2>Start automatically at boot</h2>
+<p>To have the PC resume mining by itself after a power cut or a restart:</p>
+<ol>
+<li>Right-click <code>start.bat</code> and choose "Create shortcut".</li>
+<li>Press Win + R, type <code>shell:startup</code> and press Enter. The Startup folder opens.</li>
+<li>Drag the shortcut into that folder.</li>
+<li>To avoid stopping at the login screen after a restart, set up automatic sign-in for this PC. If the motherboard supports it, enable "Restore on AC power loss" in the BIOS so the PC powers on by itself when electricity returns.</li>
+</ol>
+
+<h2>Updating the miner</h2>
+<p>To update, download the new archive, extract it into a new folder, and copy your existing <code>start.bat</code> across. Before every mandatory Pearl network upgrade, pools and miner developers announce it in advance, and you must switch to a version that supports the new rules by then. The upgrade timeline is in <a href="#network-upgrades">Upgrades and security notices</a>.</p>
+</article>
+<article class="pg" id="mining-hiveos" data-s="mining" data-n="HiveOS setup" data-u="/mining/hiveos" data-t="Mining Pearl on HiveOS: Add a Wallet, Build a Flight Sheet, Use a Custom Miner">
+<h1>Mining Pearl on HiveOS</h1>
+<p class="lead">HiveOS is a Linux system built for mining rigs. It lets you manage many machines remotely from a web page and is recommended for rigs with three or more cards. Mining Pearl on HiveOS takes three steps: add a wallet, create a flight sheet, and apply the flight sheet to the rig. Pearl may not be in the HiveOS coin list, in which case you type it in by hand. The details are below.</p>
+
+<h2>Prerequisites</h2>
+<p>This guide assumes HiveOS is already installed on your rig and the rig is online in the web dashboard. If not, follow the official HiveOS installation guide to write the system to a USB stick or SSD, boot from it, and add the rig in the dashboard.</p>
+
+<h3>Step 1: Add a wallet</h3>
+<ol>
+<li>Sign in to the HiveOS dashboard, open your farm, and click Wallets at the top.</li>
+<li>Click Add Wallet.</li>
+<li>In the Coin field enter PEARL. If it is not in the dropdown, type the name manually and confirm. Some pool templates still use the old ticker PRL. Both refer to the same coin. Follow whatever the template you plan to import uses.</li>
+<li>In the Address field paste your Pearl address, which starts with <code>prl1</code>.</li>
+<li>The Name is up to you, for example "My Pearl wallet". Click Create.</li>
+</ol>
+
+<h3>Step 2: Create a flight sheet</h3>
+<p>A flight sheet is a configuration that says which coin to mine, which wallet to use, which pool to connect to, and which miner to run. There are two ways to create one.</p>
+<h3>Option one: import the template the pool provides (easiest)</h3>
+<ol>
+<li>Open the pool's Pearl page and find the HiveOS tab. On Kryptex, choose the miner and server region and the page generates a flight sheet configuration. Click copy.</li>
+<li>Back in the HiveOS dashboard, open Flight Sheets, click Import from Clipboard, and paste.</li>
+<li>In the wallet field select the wallet you created in Step 1, then click create.</li>
+</ol>
+<h3>Option two: fill it in by hand</h3>
+<ol>
+<li>On the Flight Sheets page, choose PEARL as the coin and select the wallet you just created.</li>
+<li>In the Pool field choose "Configure in miner".</li>
+<li>In the Miner field choose SRBMiner-Multi, click Setup Miner Config, and fill it in as shown in the table.</li>
+</ol>
+<div class="tw wide"><table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Hash algorithm</td><td><code>pearlhash</code></td></tr>
+<tr><td>Wallet and worker template</td><td><code>%WAL%.%WORKER_NAME%</code></td></tr>
+<tr><td>Pool URL</td><td><code>prl-sg.kryptex.network:7048</code> (replace with your pool and region)</td></tr>
+<tr><td>Pass</td><td><code>x</code></td></tr>
+</table></div>
+<p><code>%WAL%</code> and <code>%WORKER_NAME%</code> are placeholders. HiveOS replaces them with the wallet address and the rig name automatically. Copy them exactly and do not substitute your real address. Some pools require the template to be just <code>%WAL%</code>. Follow the pool's instructions.</p>
+<p>When you are done, give the flight sheet a name and click Create Flight Sheet.</p>
+
+<h3>When the built-in version is too old: use a custom miner</h3>
+<p>Pearl upgrades often, and the SRBMiner version built into HiveOS sometimes lags behind. In that case choose Custom in the Miner field, set the miner name to <code>srbminer_custom</code>, and in Installation URL enter the address of the HiveOS package listed on the SRBMiner release page. The format is shown below. Use the newest version number from the release page:</p>
+<pre>https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.4/srbminer_custom-3.9.4.tar.gz</pre>
+<p>The other fields are the same as in the table above. In Extra config arguments, also enter:</p>
+<pre>--algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet %WAL%.%WORKER_NAME%</pre>
+
+<h3>Step 3: Apply it to the rig</h3>
+<ol>
+<li>Open the Workers list and tick the rigs that should mine Pearl.</li>
+<li>Click the rocket icon at the top right, choose the flight sheet you just created, and click Apply.</li>
+<li>Wait a minute or two. Hashrate numbers appear in the rig's row. Click into the rig to see the hashrate, temperature and power draw of each card.</li>
+</ol>
+
+<h2>Overclocking in HiveOS</h2>
+<p>On the rig page, the Overclocking tab lets you set core clock offset, memory clock offset, power limit and fan speed for each Nvidia card. The approach for Pearl is to cap the power limit and leave memory clock alone or lower it. See <a href="#hardware-overclock">Overclocking and power tuning</a>. Settings can be saved as a template and applied to many rigs at once.</p>
+
+<h2>Common problems</h2>
+<ul>
+<li><b>The rig is online but hashrate is 0.</b> Open the rig and read the miner log. If it says the algorithm was not found, the built-in SRBMiner is too old. Switch to the custom miner described above.</li>
+<li><b>The worker does not show up on the pool.</b> Check that the separator between address and worker name in the template matches what that pool expects.</li>
+<li><b>Every share is rejected.</b> Pearl was just upgraded and the miner was not. Switch to the latest version.</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-linux" data-s="mining" data-n="Linux and Docker" data-u="/mining/linux" data-t="Mining Pearl on Linux and Docker: Command Line Setup, Running in the Background, Autostart">
+<h1>Mining Pearl on Linux and Docker</h1>
+<p class="lead">There are two ways to mine Pearl on a Linux system such as Ubuntu: run the miner directly, or use a Docker container. Servers and rented cloud GPUs are usually Linux, and Docker is the easiest route there because a single command starts everything.</p>
+
+<h2>Preparation</h2>
+<p>First confirm the Nvidia driver is installed. In a terminal, run:</p>
+<pre>nvidia-smi</pre>
+<p>If it lists your card model, driver version and memory usage, the driver is working. If the command is not found, install the driver first. On Ubuntu you can run <code>sudo ubuntu-drivers autoinstall</code> and reboot. Driver version 525 or newer is recommended.</p>
+
+<h2>Option one: run SRBMiner-MULTI directly</h2>
+<ol>
+<li>On the doktor83/SRBMiner-Multi release page on GitHub, copy the download link of the latest Linux package. The file is named like <code>SRBMiner-Multi-3-9-4-Linux.tar.gz</code>.</li>
+<li>Download and extract:
+<pre>wget DOWNLOAD_LINK
+tar -xzf SRBMiner-Multi-*-Linux.tar.gz
+cd SRBMiner-Multi-*</pre></li>
+<li>Start it:
+<pre>./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet YOUR_ADDRESS.WORKER_NAME</pre></li>
+</ol>
+<p>Hashrate numbers and accepted shares mean it is working. Press Ctrl+C to stop.</p>
+<h3>Keep it running in the background</h3>
+<p>If you run the miner straight in a terminal, it stops when you close the window or the SSH session drops. The simplest fix is screen:</p>
+<pre>sudo apt install screen
+screen -S pearl
+./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet YOUR_ADDRESS.WORKER_NAME</pre>
+<p>Once the miner is running, press Ctrl+A and then D to leave the session without stopping the program. Come back at any time with <code>screen -r pearl</code>.</p>
+
+<h2>Option two: Docker</h2>
+<p>Install Docker and the NVIDIA Container Toolkit first. The toolkit is what lets containers use the GPU. Then verify that a container can see the card:</p>
+<pre>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
+<p>If the card is listed, you can start the miner. Using PeakMiner as the example:</p>
+<pre>docker run -d --gpus all --restart=unless-stopped --name pearl-miner \
+  peakminer/peakminer:latest \
+  --coin pearl -o stratum+tcp://prl-sg.kryptex.network:7048 -u YOUR_ADDRESS/WORKER_NAME</pre>
+<p>What the flags do: <code>-d</code> runs it in the background. <code>--gpus all</code> gives the container every card. <code>--restart=unless-stopped</code> brings it back up after a reboot or a crash, which amounts to built-in autostart.</p>
+<p>Common management commands:</p>
+<pre>docker logs -f pearl-miner     follow live output
+docker stop pearl-miner        stop
+docker start pearl-miner       start again
+docker rm -f pearl-miner       remove the container, used before updating
+docker pull peakminer/peakminer:latest   fetch the new version</pre>
+
+<h2>Configure several fallback pool addresses</h2>
+<p>A pool server occasionally goes down for maintenance or drops the connection. PeakMiner accepts several <code>-o</code> options in a row and treats them as fallbacks in order. If the first server fails, it moves to the next:</p>
+<pre>./peakminer --coin pearl \
+  -o prl-hk.kryptex.network:7048 \
+  -o prl-sg.kryptex.network:7048 \
+  -o prl.kryptex.network:7048 \
+  -u 'YOUR_ADDRESS/WORKER_NAME' \
+  -f ~/pearl-mining/logs/peakminer.log --log-append</pre>
+<p>While running, PeakMiner exposes a status endpoint on local port 4068. Run <code>curl -s http://127.0.0.1:4068/summary</code> to see the connection state and hashrate. A full real-machine setup is described in the <a href="#mining-wsl">WSL2 field guide</a>, and its steps apply equally on native Linux.</p>
+
+<h2>On rented cloud GPUs</h2>
+<p>Cloud GPU platforms usually hand you a Linux environment or container with the driver already in place, so both options above work. Three points need particular care. Enter only the receiving address, and never put a seed phrase or wallet file on a rented machine. For hourly instances, work out rental cost against output carefully, since at present most cases lose money. See <a href="#mining-cloud-gpu">Mining on rented cloud GPUs</a>. Some platforms prohibit mining in their terms and will ban accounts that break the rule.</p>
+</article>
+
+<article class="pg" id="mining-wsl" data-s="mining" data-n="WSL2 field guide" data-u="/mining/wsl2" data-t="Mining Pearl in WSL2 on Windows: A Tested PeakMiner and Kryptex Setup (RTX 5080)">
+<h1>Mining Pearl in WSL2 on Windows: A Tested RTX 5080 Setup</h1>
+<p class="lead">WSL2 is the Linux environment built into Windows. Inside it you can run the Linux build of a miner, keep it running in the background with tmux, and check on it remotely over SSH, while still using Windows as normal. This page is based on one miner's published real-machine notes: a single RTX 5080, PeakMiner connected to the Kryptex pool, verified in September and October 2026, measuring about 218 TH/s.</p>
+
+<h2>Who this approach suits</h2>
+<p>Beginners who just want to click and mine will find the .bat file in <a href="#mining-windows">Windows setup in detail</a> simpler. WSL2 suits readers who are comfortable with the Linux command line, who also run Linux programs such as AI workloads on the same PC, who want to log in remotely to read logs and start or stop the miner, or who want to monitor hashrate and balance with scripts.</p>
+<p>One limitation to know: the GPU driver is managed by Windows, so fan speed and overclocking still have to be set on the Windows side with MSI Afterburner. The miner inside WSL has no permission to change them.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>Windows 11 with WSL2 and Ubuntu installed. If you have not installed them, run <code>wsl --install</code> in an administrator PowerShell, restart, and follow the prompts to set an Ubuntu username and password.</li>
+<li>An Nvidia RTX card, with the Windows GPU driver updated to the latest version.</li>
+<li>A Pearl receiving address that starts with <code>prl1p</code>. You can use the official desktop wallet, the <a href="#wallet-cli">command-line wallet</a>, or an exchange deposit address.</li>
+</ul>
+
+<h3>Step 1: Update WSL</h3>
+<p>In Windows PowerShell, run:</p>
+<pre>wsl --update
+wsl --shutdown</pre>
+<p>The first command updates the WSL kernel. The second shuts WSL down so the update takes effect the next time you open it.</p>
+
+<h3>Step 2: Install the GPU driver on Windows only</h3>
+<p>This is the step people most often get wrong. Installing or upgrading the Nvidia driver on Windows is all you need. Do <b>not</b> install a Linux GPU driver inside the WSL Ubuntu, and do not install the <code>cuda</code> or <code>cuda-drivers</code> packages. GPU support in WSL is provided directly by the Windows driver, and installing another driver inside breaks it. The miner calls the system-provided <code>libcuda.so</code> directly and does not need the CUDA toolkit.</p>
+
+<h3>Step 3: Confirm WSL can see the card</h3>
+<p>Open an Ubuntu terminal and run:</p>
+<pre>ls /usr/lib/wsl/lib/libcuda.so*
+/usr/lib/wsl/lib/nvidia-smi</pre>
+<p>The first command should list files. The second should show your card model and memory. Note that typing plain <code>nvidia-smi</code> in WSL may report that the command is not found, because it is not on the default path. Use the full path as shown. If the card appears, the environment is fine.</p>
+
+<h3>Step 4: Install basic tools</h3>
+<pre>sudo apt update &amp;&amp; sudo apt install -y curl ca-certificates tmux</pre>
+<p>tmux keeps the miner running in the background even after you close the terminal window.</p>
+
+<h3>Step 5: Download and verify PeakMiner</h3>
+<p>On the Releases page of the peakminer/peakminer repository on GitHub, find the latest version and copy the download link of the Linux file, which is named like <code>peakminer-2.17.2-linux-x86_64</code>. The release notes give the SHA256 checksum of that file.</p>
+<pre>mkdir -p ~/pearl-mining/logs
+cd ~/pearl-mining
+curl -fL -o peakminer DOWNLOAD_LINK
+sha256sum peakminer
+chmod +x peakminer</pre>
+<p>Compare the string printed by <code>sha256sum</code> with the checksum in the release notes, character by character. If they differ, do not run the file. Delete it and download again. Miner software is a favourite target for tampering, so do not skip this step.</p>
+<p>PeakMiner takes 2% of your hashrate as a developer fee. This is separate from the pool fee.</p>
+
+<h3>Step 6: Write the start script</h3>
+<p>In <code>~/pearl-mining</code>, create a file called <code>run.sh</code> with the content below, replacing the address and worker name with your own:</p>
+<pre>#!/bin/bash
+cd ~/pearl-mining
+exec ./peakminer --coin pearl \
+  -o prl-hk.kryptex.network:7048 \
+  -o prl-sg.kryptex.network:7048 \
+  -o prl.kryptex.network:7048 \
+  -u 'prl1pYOURADDRESS/WORKER_NAME' \
+  -f ~/pearl-mining/logs/peakminer.log \
+  --log-append</pre>
+<p>Then run <code>chmod +x run.sh</code> to make it executable.</p>
+<p>The three <code>-o</code> options are three fallback servers. The miner connects to the first, and if that fails or drops mid-session it switches to the next. Put the one nearest to you first. After <code>-u</code> comes the address, a slash, and the worker name. PeakMiner uses a slash, not a period. <code>-f</code> and <code>--log-append</code> also write the output to a log file, which helps when you need to investigate later.</p>
+
+<h3>Step 7: Run it inside tmux</h3>
+<pre>tmux new-session -d -s pearl -c ~/pearl-mining ~/pearl-mining/run.sh</pre>
+<p>This creates a background session named pearl and starts the miner in it. Common operations:</p>
+<div class="tw wide"><table>
+<tr><th>What you want to do</th><th>Command</th></tr>
+<tr><td>Attach and watch live output</td><td><code>tmux attach -t pearl</code></td></tr>
+<tr><td>Detach without stopping the miner</td><td>Press Ctrl+B, release, then press D</td></tr>
+<tr><td>Stop the miner</td><td><code>tmux kill-session -t pearl</code></td></tr>
+<tr><td>List running sessions</td><td><code>tmux ls</code></td></tr>
+</table></div>
+<p>Stop the miner with <code>tmux kill-session</code> as shown. Do not use <code>pkill -f peakminer</code>. That pattern also matches and kills your current shell, which disconnects you immediately if you are logged in remotely.</p>
+
+<h3>Step 8: Confirm it is working</h3>
+<p>Attach to the tmux session. Within a minute you should see three things: a line reading <code>connected prl-hk.kryptex.network:7048</code>, meaning the pool connection is up; a line containing <code>vardiff</code>, meaning the pool is adjusting your difficulty; and hashrate lines that repeat at intervals.</p>
+<p>The word that actually proves the pool took a share is <code>accepted</code>. The first share sometimes takes longer than expected. Do not rush to restart.</p>
+
+<h2>Monitoring commands</h2>
+<p>PeakMiner opens a local status endpoint, so you can check on it without attaching to tmux:</p>
+<pre>curl -s http://127.0.0.1:4068/summary</pre>
+<p>If the response contains <code>"connected": true</code>, the connection is healthy. A few other useful commands:</p>
+<pre>tail -n 30 ~/pearl-mining/logs/peakminer.log        read the latest log lines
+tmux capture-pane -t pearl -p -S -40                 grab the last 40 lines without attaching
+/usr/lib/wsl/lib/nvidia-smi --query-gpu=utilization.gpu,power.draw,temperature.gpu,fan.speed --format=csv,noheader</pre>
+<p>The last command shows GPU utilisation, power draw, temperature and fan speed. Times in the log are in UTC, so convert to your local time when cross-checking.</p>
+<p>The pool-side balance and payouts can also be queried from the command line. See the API section in <a href="#pools-connect">Connect to a pool and check earnings</a>.</p>
+
+<h2>Measured results on this machine</h2>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Graphics card</td><td>RTX 5080, single card</td></tr>
+<tr><td>Miner</td><td>PeakMiner 2.17.2</td></tr>
+<tr><td>Pool</td><td>Kryptex, PPS+ mode</td></tr>
+<tr><td>Hashrate</td><td>About 218 TH/s. An earlier run had a median of about 230 TH/s</td></tr>
+<tr><td>Power draw</td><td>About 360 W, with no power tuning</td></tr>
+<tr><td>Temperature</td><td>About 75°C, fan on the driver's default curve</td></tr>
+<tr><td>Date recorded</td><td>2026-09-27</td></tr>
+</table></div>
+<p>For comparison, hashrate charts list the RTX 5080 at 210 TH/s and 220 W. This machine matches on hashrate but draws considerably more power because no power limit was set. Capping power on the Windows side with MSI Afterburner, as described in <a href="#hardware-overclock">Overclocking and power tuning</a>, should save around a hundred watts.</p>
+
+<h2>Problems actually encountered</h2>
+<div class="tw wide"><table>
+<tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>nvidia-smi: command not found</code></td><td>It is not on the default path in WSL</td><td>Use the full path <code>/usr/lib/wsl/lib/nvidia-smi</code></td></tr>
+<tr><td><code>fan set … skipped</code> in the log</td><td><code>--gpu-fan</code> was added to the start options, but setting the fan needs administrator rights</td><td>It does not affect mining and can be ignored. To fix the fan speed, use MSI Afterburner on Windows</td></tr>
+<tr><td>Checksum does not match</td><td>The downloaded file is not the officially released one</td><td>Stop. Do not run it</td></tr>
+<tr><td>Your own terminal died when stopping the miner</td><td><code>pkill -f</code> was used</td><td>Use <code>tmux kill-session -t pearl</code> instead</td></tr>
+<tr><td>Pool balance never pays out</td><td>The confirmed balance is under 1 PEARL, or still maturing</td><td>Keep mining. The pool pays automatically once it reaches 1 PEARL</td></tr>
+<tr><td>You want to run another GPU job</td><td>The miner is using all of the only card</td><td>Stop the pearl session first and start it again afterwards</td></tr>
+</table></div>
+
+<h2>Resuming automatically after boot</h2>
+<p>WSL does not start with Windows. After a restart you need to open Ubuntu again and run the command from Step 7. For unattended operation, create a task in Windows Task Scheduler that triggers at log on, with <code>wsl.exe</code> as the action and <code>-e bash -lc "tmux new-session -d -s pearl ~/pearl-mining/run.sh"</code> as the arguments.</p>
+<p class="note">The steps on this page are compiled from the public real-machine notes at zus12873/pearl-prl-mining-guide on GitHub, verified between 2026-09-27 and 2026-10-13. Miner versions change quickly. Use the latest release when you download.</p>
+</article>
+
+<article class="pg" id="mining-troubleshooting" data-s="mining" data-n="Troubleshooting" data-u="/mining/troubleshooting" data-t="Pearl Mining Troubleshooting: Crashes, Zero Hashrate, Rejected Shares, Pool Connection, No Earnings">
+<h1>Mining Troubleshooting</h1>
+<p class="lead">Eight out of ten Pearl mining problems come from one of four things: an outdated miner, an outdated GPU driver, Windows virtual memory that is too small, or antivirus deleting files. Check those four first, then match your specific symptom below.</p>
+
+<h2>The universal first step</h2>
+<p>Whatever the symptom, do these three things first. They solve most problems:</p>
+<ol>
+<li>Update the miner to the latest version on its release page.</li>
+<li>Update the GPU driver to the latest version and restart.</li>
+<li>Read the last few lines in the miner window. If your start file ends with <code>pause</code>, the window stays open on failure and the error message is right there.</li>
+</ol>
+
+<h2>The miner closes as soon as it opens</h2>
+<p>The black window flashes and disappears after a double-click. Possible causes, most frequent first:</p>
+<ul>
+<li><b>Non-English characters or spaces in the path.</b> Move the whole folder to a plain path such as <code>D:\miner</code>.</li>
+<li><b>The driver is too old.</b> Update the Nvidia driver.</li>
+<li><b>Antivirus deleted the main program.</b> Check whether <code>SRBMiner-MULTI.exe</code> is still in the folder. If not, add the folder to exclusions and extract the archive again.</li>
+<li><b>The start file is wrong.</b> The command must be on a single line, and the extension must be .bat, not .bat.txt.</li>
+<li><b>Not run as administrator.</b> Right-click and choose "Run as administrator".</li>
+</ul>
+
+<h2>Out of memory or CUDA errors</h2>
+<p>At startup the miner reports a memory allocation failure, out of memory, or a CUDA error. In most cases the card is fine and Windows virtual memory is too small. Follow the method in <a href="#mining-windows">Windows setup in detail</a> to raise virtual memory to at least the total video memory of your cards, restart, and try again.</p>
+<p>If the error persists, close other programs that use video memory, such as games, browser hardware acceleration, or other AI software, and try once more.</p>
+
+<h2>Cannot connect to the pool</h2>
+<p>The window keeps reporting connection failures or timeouts.</p>
+<ul>
+<li>Check the pool address and port for typos, and make sure the colon is a plain ASCII colon.</li>
+<li>Try a server in another region. Some networks cannot reach certain servers directly.</li>
+<li>Switch to the SSL port and add <code>--tls true</code>.</li>
+<li>Check whether the firewall is blocking the miner. If you clicked Deny on the network prompt the first time you ran it, you have to allow it manually in the firewall settings.</li>
+<li>Look at the pool website or its announcement channel to see whether the pool itself is under maintenance.</li>
+</ul>
+
+<h2>Every share is rejected</h2>
+<p>You are connected and there is hashrate, but every submitted share shows as rejected. This almost certainly means Pearl has just had a protocol upgrade and your miner is still the old version. Pearl upgrades activate at a preset block height. Past that height, results from old software are no longer accepted by the network. Downloading the latest version fixes it.</p>
+<p>Upgrades of this kind happened four times between June and August 2026, and more will follow. Make a habit of checking the miner release page once a week. The timeline is in <a href="#network-upgrades">Upgrades and security notices</a>.</p>
+
+<h2>Some shares are rejected</h2>
+<p>An occasional rejected or stale share is normal. A rate of 1% to 2% needs no action. If it is higher:</p>
+<ul>
+<li><b>Many stale shares.</b> Network latency is high. Switch to a server closer to you.</li>
+<li><b>Many invalid shares.</b> Usually the overclock is too aggressive and the card is computing wrong results. Lower the core clock, or go back to defaults and observe.</li>
+</ul>
+
+<h2>The pool shows less hashrate than the miner</h2>
+<p>First make sure you are comparing against the 24-hour average. The pool's current hashrate is estimated from a few minutes of shares and normally swings by 20 to 30 percent. If the 24-hour average stays more than 5% below what the miner shows, possible reasons are that the miner's figure does not deduct the developer fee, that some shares are rejected, or that the rig was offline for a while.</p>
+
+<h2>Hashrate suddenly drops sharply</h2>
+<ul>
+<li>The card is overheating and throttling. Check the core temperature. Above 80°C, clean out the dust or improve airflow.</li>
+<li>Old software is being penalised after a protocol upgrade. One upgrade in August 2026 cut the effective hashrate of old miners by more than half. Update the miner.</li>
+<li>Another program is using the card, such as a game or a video render.</li>
+<li>A Windows update replaced the driver with the generic system version. Reinstall the official driver.</li>
+</ul>
+
+<h2>There is hashrate but the balance does not grow</h2>
+<ul>
+<li>Check that the address you searched on the pool dashboard matches the address in your start file.</li>
+<li>PPLNS and PROP pools only distribute when the pool finds a block. A small pool may go several hours without income, which is normal variance.</li>
+<li>In SOLO mode the balance stays at 0 until you find a block.</li>
+<li>See whether every share is being rejected, as described above.</li>
+</ul>
+
+<h2>The balance is high enough but there is no payout</h2>
+<ul>
+<li>Confirm the balance is "payable" and not "unconfirmed". Blocks found by the pool need 100 blocks to mature, a little over 5 hours.</li>
+<li>Confirm the balance exceeds the payout threshold you set.</li>
+<li>Pools usually pay in batches at fixed intervals, for example every hour or every two hours.</li>
+</ul>
+
+<h2>A payout was sent but the wallet or exchange does not show it</h2>
+<p>Look up the transaction ID from the pool's payout record in a block explorer. If it is on chain, a wallet that does not show it most likely has not finished syncing, and an exchange that does not show it is still waiting for confirmations. <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> requires 10 confirmations. Only if the explorer cannot find the transaction should you contact the pool.</p>
+
+<h2>The PC is sluggish, freezes or restarts</h2>
+<ul>
+<li>The card is at full load while mining, so the PC will feel slow if you use it at the same time. This is normal. Pause the miner when you need the PC.</li>
+<li>If it freezes or restarts often, reset the overclock to defaults first. If it becomes stable, the overclock was too aggressive.</li>
+<li>If it still restarts at default settings, the power supply is probably underpowered or ageing, or a GPU power cable has a poor connection.</li>
+</ul>
+
+<h2>Still stuck</h2>
+<p>Ask in the pool's support channel or the official Pearl Discord. Include your card model, driver version, miner name and version, the start command (mask the middle of your address), and a screenshot of the error, so that others can actually help. Anyone who asks for your seed phrase, tells you to download a "repair tool", or wants remote control of your PC while you are asking for help is a scammer.</p>
+</article>
+<article class="pg" id="hardware-ranking" data-s="hardware" data-n="GPU hashrate ranking" data-u="/hardware/gpu-ranking" data-t="Pearl GPU Hashrate Ranking: RTX 5090, 4090, 3080 Hashrate and Efficiency Table">
+<h1>Pearl GPU Hashrate and Efficiency Ranking</h1>
+<p class="lead">The RTX 5090 has the highest absolute hashrate at about 415 TH/s. The RTX 5080 and RTX 4090 are the most efficient, at about 0.9 TH/s per watt.</p>
+<!--GPU_RANK-->
+<p class="note">Hashrate and power figures come from WhatToMine and charts that cite it. PEARL per day and profit are calculated from {{date}} data ({{yield}} PEARL per TH/s, ${{price}}, electricity $0.10 per kWh), before pool fee and dev fee.</p>
+<h2>Why the numbers differ between sources</h2>
+<p>For the same RTX 5090, different sources quote anything from 265 to 437 TH/s. The gap comes from miner version, whether the card is overclocked, and whether the dev fee has been deducted. For example, one pool's reference table lists the 5090 at about 437 TH/s and the 4090 at about 348 TH/s, while a measurement site reports a median of 366 TH/s for the 5090 and about 289 TH/s for the 4090 after a 2% dev fee. The goal for this site is to show several dated sources for every card.</p>
+<p>One individual real-machine record is also available for reference: an RTX 5080 with no power tuning, mining with PeakMiner inside WSL2, measured on September 27, 2026 at about 218 TH/s, about 360 W and about 75°C. The hashrate is close to the charts while the power draw is clearly higher, which shows how much difference power tuning makes. See the <a href="#mining-wsl">WSL2 field guide</a>.</p>
+</article>
+
+<article class="pg" id="hardware-rtx-4090" data-s="hardware" data-n="Single card example: RTX 4090" data-u="/hardware/rtx-4090" data-t="Mining Pearl With an RTX 4090: Hashrate, Power, Daily Earnings and Payback">
+<h1>Mining Pearl With an RTX 4090</h1>
+<p class="lead">An RTX 4090 mines Pearl at about 290 to 350 TH/s while drawing 280 to 440 W. At current rates that is about {{d4090}} PEARL per day, and the profit depends mostly on how far you bring the power draw down.</p>
+<div class="tw wide"><table>
+<tr><th>Source</th><th class="n">Hashrate TH/s</th><th class="n">Power W</th><th>Notes</th></tr>
+<tr><td>WhatToMine</td><td class="n">330</td><td class="n">370</td><td>Chart default</td></tr>
+<tr><td>Third-party chart (October 27)</td><td class="n">308.2</td><td class="n">280</td><td>Tuned, memory clock locked very low</td></tr>
+<tr><td>Pool reference table</td><td class="n">348.4</td><td class="n">438</td><td>No power tuning</td></tr>
+<tr><td>Measurement site median</td><td class="n">288.9</td><td class="n">449</td><td>After 2% dev fee, sample of 3 rigs</td></tr>
+</table></div>
+<p>The room for tuning is mainly in power. One source's 4090 went from 326 W to 280 W within three weeks with hashrate essentially unchanged. You can see your break-even power price directly in the <a href="#mining-calculator">calculator</a>.</p>
+<p class="note">This is the template for single-card pages. The plan is one page per card with the same structure: a one-sentence answer, a multi-source hashrate table, tuning settings, daily earnings, payback, and related questions.</p>
+</article>
+
+<article class="pg" id="hardware-datacenter" data-s="hardware" data-n="Data center cards" data-u="/hardware/datacenter" data-t="Mining Pearl With H100 and H200: Earnings and Entry Barriers for Data Center GPUs">
+<h1>Data Center Cards: H100 and H200</h1>
+<p class="lead">The H100 and H200 are the only cards the official miner formally supports, and they can mine while serving AI inference. An estimate from November 26 put an H100 at about 7.7 PEARL per day, roughly $15.</p>
+<p>Pearl asks very little of memory, storage and CPU. Server GPUs that lack high-speed backend networking and are therefore unsuitable for training clusters turn out to be a good fit for mining it. Measured against rental prices, renting an H100 specifically for Pearl does not pay for itself today. It only makes sense for people with idle data center cards.</p>
+<p>If the FP8 upgrade activates on mainnet, the relative advantage of data center cards and the RTX 50 series will grow. See <a href="#faq-fp8">the impact of FP8</a>.</p>
+</article>
+
+<article class="pg" id="hardware-overclock" data-s="hardware" data-n="Overclocking and power tuning" data-u="/hardware/overclock" data-t="Pearl Mining Overclock and Power Tuning Guide: MSI Afterburner Settings and Approach">
+<h1>Overclocking and Power Tuning</h1>
+<p class="lead">The goal of tuning a card for Pearl is to save electricity, not to chase a higher hashrate. The algorithm mainly consumes the computing power of the GPU core and is not sensitive to memory clock. You can lower the power limit and the memory clock with almost no change in hashrate while cutting power draw by 20 to 30 percent. On Windows, use MSI Afterburner. On HiveOS, use the Overclocking page in the dashboard.</p>
+
+<h2>Why tune at all</h2>
+<p>Factory settings are designed for gaming, where peak performance matters and power efficiency does not. Mining is a continuous load all year round, and electricity is the largest cost. Test data from a single source shows an RTX 4090 going from 326 W to 280 W over three weeks while hashrate rose from 304.6 to 308.2 TH/s, and an RTX 3080 going from 227 W to 159 W. At $0.10 per kWh, that saves about $60 a year on one 3080.</p>
+<p>Lower power draw has two side benefits: lower temperatures and slower fans. The card lasts longer and makes less noise.</p>
+
+<h2>The approach</h2>
+<p>This is the opposite of the old Ethereum practice of lowering the core and pushing the memory. For Pearl:</p>
+<ul>
+<li><b>Power limit:</b> push it down. This is the main way to save electricity.</li>
+<li><b>Core clock:</b> raise it a little within the power cap, so the card runs faster at the same power.</li>
+<li><b>Memory clock:</b> do not raise it. Lower it or lock it at a low frequency.</li>
+<li><b>Fan:</b> set it to hold the core at about 65 to 70°C.</li>
+</ul>
+
+<h2>On Windows with MSI Afterburner</h2>
+<h3>Step 1: Install</h3>
+<p>Download MSI Afterburner from the MSI website and install it. It works with graphics cards from every brand, not only MSI. There are many fake download sites, so make sure you are on the official MSI site.</p>
+<h3>Step 2: Get to know the interface</h3>
+<p>The main window has several sliders. Mining uses four of them: Power Limit (as a percentage), Core Clock (offset), Memory Clock (offset) and Fan Speed. With several cards, you can choose in the settings which card you are adjusting.</p>
+<h3>Step 3: Record a baseline</h3>
+<p>Run the miner for ten minutes at default settings and note the hashrate, power draw and temperature of each card. Compare against these numbers after every change.</p>
+<h3>Step 4: Lower the power limit</h3>
+<p>Drop Power Limit from 100% to 80% and click Apply (the tick icon). Wait a few minutes and watch the hashrate. If it barely changed, keep lowering by 5% at a time until hashrate starts to fall noticeably, then go back one step. Most cards find their sweet spot between 60% and 75%.</p>
+<h3>Step 5: Adjust core and memory</h3>
+<p>Pull Memory Clock in the negative direction and see whether hashrate is affected. If not, leave it low. Then raise Core Clock by 25 to 50 at a time and watch whether hashrate improves and whether invalid shares appear. Invalid shares, screen artefacts or a miner crash mean you went too far. Step back.</p>
+<h3>Step 6: Test stability and save</h3>
+<p>Once you have settings you like, run for at least 24 hours straight and confirm there are no crashes and the invalid share rate is normal. Then save the settings to a profile slot in Afterburner and turn on "apply at startup" (the Startup button in the interface). Otherwise the card returns to defaults after a restart.</p>
+
+<h2>On HiveOS</h2>
+<p>On the rig page, open the Overclocking tab. For Nvidia cards you can set core clock offset, memory clock offset, power limit (in watts, not percent) and fan speed. Recent HiveOS versions can also lock core and memory clock to a fixed value, which is a more direct way to cut power than setting offsets. In one pool's published reference settings, an RTX 5080 with a 250 W power limit and locked clocks drew about 7% less power with no change in hashrate.</p>
+
+<h2>SRBMiner's alternative kernel</h2>
+<p>SRBMiner-MULTI has a <code>--pearl-k2</code> option that enables a different compute kernel, which can be paired with a higher core clock on models such as the RTX 3070, 3070 Ti, 4070 Ti and 5070 Ti. Owners of these cards can append it to the start command and compare a run with it against a run without.</p>
+
+<h2>Safe limits</h2>
+<ul>
+<li>Keep the core below 70°C over the long term, and never above 80°C.</li>
+<li>On cards that report memory temperature, keep it below 95°C. Pearl puts little load on memory, so this is rarely an issue.</li>
+<li>Lowering the power limit carries no risk in itself. The worst outcome is lower hashrate. Raising the core clock is what can cause instability.</li>
+<li>Do not change the voltage limit and do not flash modified firmware. Neither helps with Pearl.</li>
+</ul>
+
+<h2>Reference settings by model</h2>
+<p class="note">A per-model settings table is being compiled. It will give the core offset, memory setting, power limit and measured hashrate for each card, with source and date. Cards of the same model vary by brand and batch, so any table is only a starting point. In the end you have to find your own settings with the steps above.</p>
+</article>
+
+<article class="pg" id="software-compare" data-s="software" data-n="Miner software comparison" data-u="/software/compare" data-t="Pearl Miner Software Compared: SRBMiner, BzMiner, PeakMiner">
+<h1>Pearl Miner Software Comparison</h1>
+<p class="lead">For Nvidia cards, start with SRBMiner-MULTI or BzMiner. For Intel Arc, use ARCMiner or BzMiner. For the AMD RX 6000 series, use SRBMiner-MULTI or BzMiner. Third-party miners charge a dev fee of 0 to 2%, and most are closed source.</p>
+<div class="tw wide"><table>
+<tr><th>Miner</th><th>Supported cards</th><th>System</th><th>Notes</th></tr>
+<tr><td>SRBMiner-MULTI</td><td>Nvidia, AMD RX 6000</td><td>Windows, Linux</td><td>A measurement site records its dev fee as 2%</td></tr>
+<tr><td>BzMiner</td><td>Nvidia, AMD, Intel Arc</td><td>Windows, Linux</td><td>Covers all three vendors</td></tr>
+<tr><td>PeakMiner</td><td>Nvidia</td><td>Windows, Linux</td><td>2% dev fee. Chooses TCP or SSL by port. Supports several fallback pools. Status endpoint on local port 4068</td></tr>
+<tr><td>lpminer</td><td>Nvidia</td><td>Windows</td><td>Simplest to configure</td></tr>
+<tr><td>ARCMiner</td><td>Intel Arc</td><td>To be confirmed</td><td>Arc only</td></tr>
+<tr><td>WildRig Multi</td><td>To be confirmed</td><td>To be confirmed</td><td>Supports pearlhash</td></tr>
+<tr><td>vllm-miner (official)</td><td>H100, H200</td><td>Linux</td><td>Solo mining while serving inference. See <a href="#mining-official-miner">Official miner</a></td></tr>
+</table></div>
+<h2>Command format</h2>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool POOL_ADDRESS:PORT --wallet WALLET_ADDRESS.WORKER_NAME
+
+bzminer -a pearl -p stratum+tcp://POOL_ADDRESS:PORT -w WALLET_ADDRESS/WORKER_NAME --nvidia 1 --amd 1 --intel 1</pre>
+<p class="note">The exact dev fee and open-source status of each miner still need to be verified one by one. Download only from the author's GitHub release page.</p>
+</article>
+
+<article class="pg" id="pools-compare" data-s="pools" data-n="Pool comparison" data-u="/pools/compare" data-t="Pearl Mining Pools Compared: Fees, Minimum Payout, Reward Method, Auto-Exchange">
+<h1>Pearl Pool Comparison</h1>
+<p class="lead">Community pools mostly charge 1% to 3%. Choose on three points: the fee and reward method, the server nearest to you, and whether you need automatic exchange into USDT or BTC.</p>
+<div class="tw wide"><table>
+<tr><th>Pool</th><th>Fee</th><th>Reward method</th><th>Paid in</th><th>Notes</th></tr>
+<tr><td>Kryptex</td><td>PPS+ {{kfee_pps}}%, SOLO {{kfee_solo}}% (pool API, {{date}}). It was PPS+ 2% in September 2026</td><td>PPS+, SOLO</td><td>PEARL or BTC/USDT/ETH/LTC</td><td>Minimum payout 1 PEARL. Servers in 8 regions including Singapore and Hong Kong. Largest share. Partner pool of <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a></td></tr>
+<tr><td>Peryn</td><td>1%</td><td>PPLNS</td><td>PEARL</td><td>Second largest, about 19%</td></tr>
+<tr><td>HeroMiners</td><td>1%</td><td>PPS+, SOLO</td><td>PEARL</td><td>Multi-coin pool, servers in several regions</td></tr>
+<tr><td>LuckyPool</td><td>1%</td><td>PROP, SOLO</td><td>PEARL</td><td>Global servers</td></tr>
+<tr><td>PearlHash</td><td>1% to 5%</td><td>To be confirmed</td><td>PEARL</td><td>Closed source</td></tr>
+<tr><td>PearlFortune</td><td>5%</td><td>To be confirmed</td><td>PEARL</td><td>Publishes network statistics and a reference hashrate table</td></tr>
+<tr><td>Official pool</td><td>20%</td><td>To be confirmed</td><td>PEARL</td><td>Accepts only H100/H200</td></tr>
+</table></div>
+<p class="note warn">Most fees in this table come from Kryptex's own comparison article, which has an interest in the outcome. Check each pool's own website. These entries still need to be verified pool by pool and dated.</p>
+</article>
+
+<article class="pg" id="pools-connect" data-s="pools" data-n="Connect to a pool and check earnings" data-u="/pools/how-to-connect" data-t="How to Use a Pearl Mining Pool: Connect, Check Hashrate and Earnings, Set the Payout Threshold">
+<h1>Connect to a Pool, Check Earnings and Set Up Payouts</h1>
+<p class="lead">A pool needs no account registration. Your wallet address is your account. Put the pool address and your wallet address into the miner's start command, mine for ten to fifteen minutes, then search for your address on the pool website to see your hashrate, balance and payout history. This page explains what each number on the dashboard means and how to set up payouts.</p>
+
+<h2>How the pool works out what it owes you</h2>
+<p>Every so often your card submits a "share" to the pool as proof that it is doing work. The pool measures your contribution by the number of valid shares you submit. There are several common reward methods, and they directly affect how steady your earnings are.</p>
+<div class="tw wide"><table>
+<tr><th>Method</th><th>How it works</th><th>Character</th></tr>
+<tr><td>PPS+</td><td>Each valid share is credited at a fixed price. The pool absorbs good and bad luck</td><td>Steadiest earnings, about the same every day. Good for beginners</td></tr>
+<tr><td>PPLNS</td><td>When the pool finds a block, it is split in proportion to each miner's shares over a recent window</td><td>Larger day-to-day swings, close to PPS+ on average over the long run. Frequent stopping and starting costs you</td></tr>
+<tr><td>PROP</td><td>Split in proportion to shares submitted during each block round</td><td>Similar to PPLNS, larger swings</td></tr>
+<tr><td>SOLO</td><td>You earn only when you find a block yourself, and you keep the whole reward</td><td>Possibly nothing for a long time. For large hashrate</td></tr>
+</table></div>
+
+<h3>Step 1: Get the pool's connection details</h3>
+<p>Open the pool's Pearl page. There is usually a "start mining" section or a command generator. Enter your wallet address and worker name, choose a miner and a server region, and the page produces a complete command line that you can copy straight into your start file. If you build it by hand, you need three things: the server address, the port, and the separator format between address and worker name.</p>
+
+<h3>Step 2: Find yourself on the pool after starting</h3>
+<p>Once the miner is running, go back to the pool page, paste your wallet address into the search box and press Enter. Kryptex usually shows data 10 to 15 minutes after you start. Some pools show it within a minute.</p>
+<p>If nothing appears after half an hour, check in this order: does the miner window show accepted shares, is the address in the command complete, are you connected to this pool, and is the separator between address and worker name correct.</p>
+
+<h3>Step 3: Read the dashboard</h3>
+<div class="tw wide"><table>
+<tr><th>Dashboard item</th><th>Meaning</th><th>How to read it</th></tr>
+<tr><td>Current hashrate</td><td>Estimated from the last few minutes of shares</td><td>Jumping up and down is normal. Ignore it</td></tr>
+<tr><td>Average hashrate (24 h)</td><td>Average over a full day</td><td>Should be close to what the miner shows. Earnings follow this number</td></tr>
+<tr><td>Valid / invalid shares</td><td>Submissions accepted and rejected</td><td>Investigate if invalid stays above 2%</td></tr>
+<tr><td>Unconfirmed balance</td><td>Credited, but the blocks found by the pool have not matured yet</td><td>New blocks need 100 blocks to mature, a little over 5 hours</td></tr>
+<tr><td>Payable balance</td><td>The amount that can be paid out</td><td>Paid automatically once it reaches the threshold</td></tr>
+<tr><td>Worker list</td><td>Online status and hashrate of each rig</td><td>A rig offline for a long time has stopped</td></tr>
+</table></div>
+
+<h3>Step 4: Set the payout threshold</h3>
+<p>The payout threshold is the balance at which the pool pays you. On Kryptex you change it under Settings in your dashboard. The minimum is 1 PEARL. When you change it, the pool asks for the IP address of one of your workers to verify your identity, so that nobody can alter your settings just by knowing your public address.</p>
+<p>What threshold makes sense: if you are paid to your own wallet, a low threshold does no harm, because Kryptex covers the payout transaction fee. If you are paid to an exchange, make sure the threshold is above the exchange's minimum deposit. The minimum deposit on <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> is 0.00000001 PEARL, so that concern does not arise there.</p>
+
+<h3>Step 5: Confirm it arrived</h3>
+<p>After a payout, the Payouts section of the dashboard shows a record with a transaction ID. Paste the transaction ID or your address into a Pearl block explorer to see how many confirmations the transfer has. For payouts to an exchange, the funds appear in your account only after the exchange's required confirmations. On <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> that is 10 confirmations, about half an hour.</p>
+
+<h2>Small balances left in the pool are eventually removed</h2>
+<p>Under Kryptex's rules, the balance of an address that is no longer active is deleted after 90 days. If you plan to stop mining and your confirmed balance is still below the 1 PEARL threshold, mine a little longer to reach it so the pool pays it out. Coins already sent to your wallet are not affected. Other pools have similar rules. Read theirs before you stop.</p>
+
+<h2>Query balance and payouts from the command line</h2>
+<p>If you prefer the command line or want to monitor with scripts, call the Kryptex public API directly, with your own address at the end:</p>
+<pre>curl -s "https://pool.kryptex.com/prl/api/v1/miner/balance/YOUR_ADDRESS"
+curl -s "https://pool.kryptex.com/prl/api/v1/miner/payouts/YOUR_ADDRESS"
+curl -s "https://pool.kryptex.com/prl/api/v3/miner/workers/YOUR_ADDRESS"</pre>
+<p>The first returns your balance. <code>confirmed</code> is the matured part that counts toward the threshold, <code>unconfirmed</code> is the part still inside the 100-block maturity window, and <code>threshold</code> is your payout threshold. The second returns payout records and the third returns the status of each worker. No login is needed, and your wallet does not have to be online.</p>
+
+<h2>Automatic exchange</h2>
+<p>Some pools can sell the PEARL you mine on your behalf and pay you in USDT or BTC. Kryptex offers this, and it requires mining with a Kryptex account instead of a wallet address. The advantage is that you skip selling yourself. The drawback is that the pool decides the price and timing. If you want to control when you sell, receive PEARL and sell it on an exchange.</p>
+
+<h2>Should you spread out to smaller pools</h2>
+<p>Pearl's hashrate is concentrated in a handful of pools, and the largest holds close to half the network. For your own earnings, with the same fee and reward method, the long-run expectation is the same in a large or a small pool. The only difference is that small PPLNS-type pools swing more. For network security, more dispersed hashrate is better. Weigh the two for yourself. Each pool's share is listed in <a href="#pools-share">Hashrate distribution</a>.</p>
+</article>
+
+<article class="pg" id="pools-share" data-s="pools" data-n="Hashrate distribution" data-u="/pools/hashrate-share" data-t="Pearl Pool Hashrate Distribution and Concentration">
+<h1>Pool Hashrate Distribution</h1>
+<p class="lead">Pearl's hashrate is highly concentrated. Kryptex alone holds around 45%, and the top five block-producing addresses together exceed 85%.</p>
+<ul>
+<li>MiningBoard chart: Kryptex about 44.5%, Peryn about 19.1%, pearlhash.xyz about 8.6%, plus more than 60 small pools.</li>
+<li>A count of the latest 720 blocks in late November: a single payout address produced 48.8%, and the top five produced 86.8%.</li>
+<li>Explorer data from late October: Kryptex about 53%, top three about 82% combined.</li>
+</ul>
+<p>What this means for miners in practice: one pool holding close to half the hashrate is a risk to the network. At the same fee, choosing a pool with a smaller share is healthier for the network and does not change your expected earnings.</p>
+</article>
+
+<article class="pg" id="network-stats" data-s="network" data-n="Hashrate, difficulty, block reward" data-u="/network/hashrate" data-t="Pearl Network Hashrate, Difficulty and Block Reward">
+<h1>Network Hashrate, Difficulty and Block Reward</h1>
+<p class="lead">{{date}}: network hashrate about {{nethash_eh}} EH/s, block height {{height}}, block reward about {{reward}} PEARL, target block time 194 seconds, about {{emission}} new coins per day. Data comes from the Kryptex pool API and is refreshed daily.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th class="n">Hashrate EH/s</th><th class="n">Difficulty</th><th class="n">Price $</th></tr>
+<tr><td>2026-10-06</td><td class="n">To be added</td><td class="n">34.81 M</td><td class="n">To be added</td></tr>
+<tr><td>2026-10-27</td><td class="n">71 to 89</td><td class="n">49.20 M</td><td class="n">1.73</td></tr>
+<tr><td>2026-12-11</td><td class="n">105.7</td><td class="n">67.64 M</td><td class="n">1.54</td></tr>
+</table></div>
+<p>Difficulty nearly doubled in two months. The target block time is 194 seconds, and actual blocks have consistently come faster, which shows hashrate keeps flowing in. The plan is for this page to carry three time-series charts.</p>
+</article>
+
+<article class="pg" id="network-emission" data-s="network" data-n="Emission curve lookup" data-u="/network/emission" data-t="Pearl Emission Curve: How the Block Reward Declines, Coins Mined So Far, Future Output">
+<h1>Pearl Emission Curve</h1>
+<p class="lead">Pearl has no halving. Each block pays slightly less than the one before. Cumulative supply at block t equals 2.1 billion × t ÷ (t + 650,226), so half the supply is mined at block 650,226, around the end of 2029 at the target pace.</p>
+<div class="grid form wide">
+<div><label for="e-t">Block height</label><input id="e-t" type="number" value="155582"></div>
+</div>
+<div class="grid wide" style="margin-top:12px">
+<div class="stat"><b id="e-r"></b><span>Block reward at this height, PEARL</span></div>
+<div class="stat"><b id="e-s"></b><span>Mined so far</span></div>
+<div class="stat"><b id="e-p"></b><span>Share of the 2.1 billion cap</span></div>
+<div class="stat"><b id="e-d"></b><span>New coins per day at 194 s blocks</span></div>
+</div>
+<div class="tw wide" style="margin-top:14px"><table>
+<tr><th class="n">Block height</th><th>Approximate date at target pace</th><th class="n">Block reward PEARL</th><th class="n">Cumulative supply</th><th class="n">Share of cap</th></tr>
+<tr><td class="n">155,582</td><td>December 2026</td><td class="n">2,103</td><td class="n">405 M</td><td class="n">19.3%</td></tr>
+<tr><td class="n">200,000</td><td>March 2027</td><td class="n">1,889</td><td class="n">494 M</td><td class="n">23.5%</td></tr>
+<tr><td class="n">300,000</td><td>November 2027</td><td class="n">1,512</td><td class="n">663 M</td><td class="n">31.6%</td></tr>
+<tr><td class="n">400,000</td><td>June 2028</td><td class="n">1,238</td><td class="n">800 M</td><td class="n">38.1%</td></tr>
+<tr><td class="n">650,226</td><td>December 2029</td><td class="n">807</td><td class="n">1,050 M</td><td class="n">50.0%</td></tr>
+</table></div>
+<p class="note">The table is calculated by this site from the formula and checked against three public data points (block 1 reward about 3,230, cumulative supply about 331.9 million at block 122,062, reward about 2,103 at block 155,582). Actual blocks come faster than target, so the dates will arrive earlier.</p>
+</article>
+
+<article class="pg" id="network-upgrades" data-s="network" data-n="Upgrades and security notices" data-u="/network/upgrades" data-t="Pearl Consensus Upgrades and Security Notices Timeline: Do Miners Need to Update">
+<h1>Upgrades and Security Notices</h1>
+<p class="lead">Pearl upgrades involve no miner vote. Pearl Research Labs sets a block height and the change activates there. Miners and nodes that have not updated by then produce invalid shares, so every upgrade has to be followed.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th>Height</th><th>Change</th><th>Impact on miners</th></tr>
+<tr><td>2026-06-12</td><td>71,935</td><td>MoE hard fork</td><td>Update required</td></tr>
+<tr><td>July 2026</td><td>91,630</td><td>Dense-models-only soft fork</td><td>Update the miner</td></tr>
+<tr><td>August 2026</td><td>96,251</td><td>Rank penalty soft fork</td><td>Old miners lose 50% to 87.5% of hashrate</td></tr>
+<tr><td>2026-08-11</td><td>99,000</td><td>Salted noise-seed hard fork</td><td>Nodes need v1.4.1. Shares from old miners are invalid</td></tr>
+<tr><td>2026-10-13</td><td>No fork height</td><td>Node v1.5.0 security hardening</td><td>All operators asked to upgrade, miners and pools first</td></tr>
+<tr><td>2026-10-21</td><td>None</td><td>Node v1.5.3</td><td>Recommended version at the time</td></tr>
+<tr><td>2026-11-17</td><td>Testnet 67,415</td><td>FP8 activated on testnet</td><td>No mainnet date yet. See <a href="#faq-fp8">FP8 impact</a></td></tr>
+</table></div>
+</article>
+
+<article class="pg" id="network-explorers" data-s="network" data-n="Explorers and official links" data-u="/network/explorers" data-t="Pearl Block Explorers, Official Website, GitHub and Other Official Links">
+<h1>Block Explorers and Official Links</h1>
+<p class="lead">Rely on these addresses. Do not download wallets or miners from search ads or links posted in chat groups.</p>
+<ul>
+<li>Block explorer: explorer.pearlresearch.ai. Community explorers: prlscan and pearltrack.io (the latter offers an API to look up a balance by address)</li>
+<li>Website: pearlresearch.ai/network</li>
+<li>Code: github.com/pearl-research-labs/pearl</li>
+<li>X: x.com/prlnet. Discord: discord.gg/joinpearl</li>
+<li>As of late October no official Telegram had been found. Be wary of Telegram groups that claim to be official</li>
+</ul>
+<p>IDs on price trackers: <code>pearl-2</code> on CoinGecko and 41876 on CoinMarketCap. Native Pearl has no contract address. Anything offered as a "Pearl contract address" is not this coin.</p>
+</article>
+
+<article class="pg" id="wallet-create" data-s="wallet" data-n="Create a wallet" data-u="/wallet/create" data-t="How to Create a Pearl Wallet: Download and Install the Official Wallet, Back Up the Seed Phrase, Get an Address">
+<h1>Create a Pearl Wallet: Download, Install and Back Up</h1>
+<p class="lead">Pearl's official wallet is a desktop program downloaded from the project's GitHub repository. Install it, create a wallet, write down the seed phrase, and you get a receiving address that starts with <code>prl1</code>. The whole process takes about ten minutes, and the most important step is writing the seed phrase on paper and keeping it safe.</p>
+
+<h2>Wallet, address and seed phrase: what each one is</h2>
+<p>Newcomers often mix these three up, so here is the distinction.</p>
+<p>An <b>address</b> is like a bank account number. It is public and can be given to anyone. It is where the pool sends your coins. A Pearl address starts with <code>prl1</code> and is 63 characters long.</p>
+<p>The <b>seed phrase</b> is 12 English words that amount to full control of that account. Whoever has those 12 words can move the coins, and the transfer cannot be reversed. On the other hand, a broken PC or a deleted wallet program does not matter. As long as you still have the seed phrase, you can reinstall the wallet on any computer and restore everything.</p>
+<p>The <b>wallet software</b> is only a tool for viewing your balance and sending transfers. The coins themselves are recorded on the blockchain, not inside the software.</p>
+
+<h3>Step 1: Download</h3>
+<p>Open the Releases page of the pearl-research-labs/pearl repository on GitHub. The page lists several kinds of release. Only those with pearl-wallet in the name are the wallet, for example pearl-wallet-v3.0.0. Releases named like pearl-windows-amd64 are the node and command-line tools, which are not what you want here.</p>
+<p>In the Assets list of the wallet release, Windows users download the installer, named like <code>Pearl-Wallet-Setup-3.0.0.exe</code>. The release page also provides SHA-256 checksums for careful readers to verify.</p>
+<p>Download only from this official repository. Many of the "Pearl wallets" in search ads and chat groups are fakes that steal your seed phrase once installed.</p>
+
+<h3>Step 2: Install</h3>
+<p>Antivirus software may block the installer or delete wallet files. Pause real-time protection before installing, add the wallet's install folder to exclusions afterwards, then resume protection.</p>
+<p>Double-click the installer, choose whether to install for the current user or all users, click Next through the screens, confirm the install location, click Install, and finally Finish. Leave "Run Pearl Wallet" ticked and the wallet opens automatically.</p>
+
+<h3>Step 3: Create the wallet</h3>
+<ol>
+<li>On the welcome screen click Create A New Wallet.</li>
+<li>Enter a wallet name, set a password and enter it again to confirm, then click Create Wallet. This password opens the wallet on this PC. If you forget it, the seed phrase is the only way back.</li>
+<li>The seed phrase appears on screen. Write it down in order with pen and paper, check the spelling, then click I've Secured My Seed.</li>
+<li>The wallet asks you to enter the words at a few given positions to confirm you really wrote them down. Fill them in and click Verify &amp; Continue.</li>
+</ol>
+
+<h3>Step 4: Find your receiving address</h3>
+<p>In the main window click Receive. Your address is shown under Your Receive Address. Click copy and paste it into the miner's start command.</p>
+<p>The wallet takes some time to sync blocks, but you do not need to wait for it. The address is valid from the moment it is created and can receive coins immediately. The balance simply does not display until syncing finishes. You can also search for your address in a block explorer to see incoming payments.</p>
+
+<h2>How to keep the seed phrase</h2>
+<ul>
+<li>Write it on paper by hand, at least two copies, kept in two different places.</li>
+<li>Do not photograph it, do not screenshot it, and do not store it in cloud storage, notes apps, email or chat history.</li>
+<li>Never type the seed phrase into a web page. Pages that claim you can "claim an airdrop", "verify your wallet" or "unlock rewards" by entering it are all scams.</li>
+<li>Project staff, pool support and exchange support will never ask for your seed phrase.</li>
+<li>Preferably do not install the wallet on the PC that runs the miner. Most miner software is closed source, and keeping the two apart is safer. Mining needs only the address. The wallet does not have to be online.</li>
+</ul>
+
+<h2>Known issues</h2>
+<ul>
+<li>Pearl uses Taproot addresses only. No other format exists.</li>
+<li>Neither Ledger nor Trezor supports native PEARL at present, so hardware wallet storage is not yet possible.</li>
+<li>On Macs with Apple silicon, some users report a "damaged" warning when opening the wallet. Watch for later official releases.</li>
+<li>Release packages come with checksums but no GPG signatures.</li>
+</ul>
+
+<h2>Machines without a graphical interface</h2>
+<p>Linux servers, WSL and mining rig systems cannot run the desktop wallet. Use the official command-line wallet instead, which does the same job. See <a href="#wallet-cli">Command-line wallet</a>.</p>
+
+<h2>If you do not want to hold it yourself: use an exchange address</h2>
+<p>If you sell as you mine and do not plan to hold long term, you can skip the wallet and receive coins at an exchange's PEARL deposit address. The deposit address on <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> is fixed and the minimum deposit is extremely low, so every pool payout is credited. The trade-off is that the exchange holds the coins, and the safety of your account depends on your email, password and two-factor authentication. The steps are in <a href="#trade-sell-guide">Sell PEARL on BigONE</a>.</p>
+</article>
+
+<article class="pg" id="wallet-cli" data-s="wallet" data-n="Command-line wallet" data-u="/wallet/cli" data-t="Pearl Command-Line Wallet Guide: Create a Wallet, Generate an Address, Check Balance and Send With oyster and prlctl">
+<h1>Pearl Command-Line Wallet: oyster and prlctl</h1>
+<p class="lead">Besides the desktop wallet, Pearl provides an official command-line wallet for Linux servers, WSL and rigs without a graphical interface. It consists of two programs: <code>oyster</code> holds the private keys and signs, and <code>prlctl</code> sends it instructions. This page covers creating a wallet, generating a receiving address, checking the balance and sending coins, plus the errors you are likely to meet in practice.</p>
+
+<h2>The three programs</h2>
+<div class="tw wide"><table>
+<tr><th>Program</th><th>Role</th><th>Needed for mining?</th></tr>
+<tr><td><code>oyster</code></td><td>Wallet daemon. Stores private keys and signs transfers</td><td>Must run when generating an address or sending. Can stay off while mining</td></tr>
+<tr><td><code>prlctl</code></td><td>Control tool. Sends commands to oyster</td><td>Same as above</td></tr>
+<tr><td><code>pearld</code></td><td>Full node. Stores the complete blockchain</td><td>Not needed. The wallet can connect to the network directly in light mode</td></tr>
+</table></div>
+<p>Mining needs only an address. The pool keeps accounts by address and the wallet does not need to be online. You only have to start the wallet when you want to send coins out.</p>
+
+<h3>Step 1: Download and verify</h3>
+<p>On the Releases page of the pearl-research-labs/pearl repository on GitHub, find the newest release whose name starts with pearl-wallet and download its Linux command-line package, named like <code>go-binaries-linux-amd64-2.0.7.tar.gz</code>. Open <code>checksums.txt</code> from the same release as well.</p>
+<pre>mkdir -p ~/pearl-wallet &amp;&amp; cd ~/pearl-wallet
+curl -fL -o wallet.tar.gz DOWNLOAD_LINK
+sha256sum wallet.tar.gz
+tar -xzf wallet.tar.gz</pre>
+<p>Compare the output of <code>sha256sum</code> with the matching line in <code>checksums.txt</code> and extract only if they agree. Extraction gives you three files: <code>oyster</code>, <code>prlctl</code> and <code>pearld</code>.</p>
+<p>Always use a recent version. Old command-line wallets stop syncing at the height of a network hard fork and show a stale balance from then on: version 1.0.2 stops at the June 2026 fork and version 1.1.0 at the August 11 fork. In addition, releases before 2.0.7 ship with node discovery domains that no longer work, so they cannot find peers after starting and you have to specify them by hand. See Step 3.</p>
+
+<h3>Step 2: Create the wallet</h3>
+<pre>cd ~/pearl-wallet
+./oyster -u YOUR_USERNAME -P 'YOUR_PASSWORD' --create</pre>
+<p>The username and password here are only the credentials prlctl uses to connect to oyster on this machine. They have nothing to do with the safety of your funds. Choose anything, and use the same pair in every later command. The program then asks a series of questions:</p>
+<ol>
+<li><b>Private key passphrase.</b> Set one and remember it. You need it to unlock the wallet for every transfer.</li>
+<li><b>Whether to add another layer of encryption for public data.</b> Answer <code>n</code>. If you answer y, every start needs an extra option that is easy to forget.</li>
+<li><b>Whether you have an existing wallet seed.</b> For a new wallet answer <code>n</code>.</li>
+<li><b>The seed phrase is displayed.</b> Write it down with pen and paper. Do not screenshot it or copy it anywhere. When done, type <code>OK</code>.</li>
+</ol>
+<p>When you see <code>The wallet has been created successfully.</code> the wallet exists.</p>
+<p>Keep three things apart. The username and password work only on this machine. The private key passphrase unlocks transfers. The seed phrase is the last resort for restoring the wallet. The last two are what protect your funds. If anyone else sees the seed phrase, the wallet must no longer be used. Create a new wallet and move the coins.</p>
+
+<h3>Step 3: Start the wallet</h3>
+<p>The wallet has to connect to the Pearl network to work. Start it in light mode:</p>
+<pre>./oyster -u USERNAME -P 'PASSWORD' --noservertls --usespv</pre>
+<p>Leave this window open. When the log shows <code>New valid peer</code> and <code>Syncing to block height</code>, it is connected.</p>
+<p>If it never finds peers and the log shows DNS lookup failures, you are most likely on a version older than 2.0.7, which queries domains that have been retired. There are two fixes: upgrade to 2.0.7 or later, or tell it the node IP addresses by hand. First find the nodes currently available:</p>
+<pre>for s in reef tide stream; do
+  curl -s "https://dns.google/resolve?name=$s.seeder.pearlnetwork.net&amp;type=A" \
+   | grep -o '"data":"[0-9.]*"' | grep -o '[0-9.]*' | head -2
+done</pre>
+<p>Add the IPs it prints to the start command with <code>--addpeer</code>:</p>
+<pre>./oyster -u USERNAME -P 'PASSWORD' --noservertls --usespv \
+  --addpeer=IP1 --addpeer=IP2 --addpeer=IP3</pre>
+
+<h3>Step 4: Generate a receiving address</h3>
+<p>Open a second terminal window:</p>
+<pre>cd ~/pearl-wallet
+./prlctl -u USERNAME -P 'PASSWORD' -s localhost:44207 --notls getnewaddress</pre>
+<p>It prints a string starting with <code>prl1p</code>. That is your receiving address. Put it in the miner's start command. Once you have the address you can press Ctrl+C in the first window to stop oyster. Mining is not affected.</p>
+
+<h3>Step 5: Check the balance</h3>
+<p>Start oyster as in Step 3, wait for it to sync, then run:</p>
+<pre>./prlctl -u USERNAME -P 'PASSWORD' -s localhost:44207 --notls --wallet getbalance</pre>
+<p>If you would rather not start the wallet, search for your address in a block explorer to see the balance.</p>
+
+<h3>Step 6: Send coins</h3>
+<p>The wallet is locked before a transfer. Unlock it briefly with the private key passphrase, send, and lock it again. The three commands below unlock for 120 seconds, send, and lock.</p>
+<pre> ./prlctl -u USERNAME -P 'PASSWORD' -s localhost:44207 --notls --wallet walletpassphrase 'YOUR_KEY_PASSPHRASE' 120
+./prlctl -u USERNAME -P 'PASSWORD' -s localhost:44207 --notls --wallet sendtoaddress "RECIPIENT_ADDRESS" AMOUNT 0.0001
+./prlctl -u USERNAME -P 'PASSWORD' -s localhost:44207 --notls --wallet walletlock</pre>
+<p>Three details matter here.</p>
+<p>First, the third argument of <code>sendtoaddress</code> is the fee rate in PEARL per kilobyte, and it is required. This differs from Bitcoin wallets, where the same position in the command of the same name is a comment. In testing, <code>0.0001</code> sent successfully, and the actual fee on a 30 coin transfer was about 0.000125 coins.</p>
+<p>Second, the first command deliberately starts with a space. Under Ubuntu's default settings, commands that begin with a space are not written to shell history, so the passphrase does not end up in the history file.</p>
+<p>Third, the first time you send to a new address, send a small test amount and transfer the rest after the recipient confirms it arrived. A successful transfer prints only a transaction ID.</p>
+<p>After sending, the amount shown as leaving in a block explorer may be slightly more than you actually sent. That is the wallet moving the change to another address in the same wallet. Nothing is lost. Go by the balance <code>getbalance</code> reports.</p>
+
+<h2>Common errors</h2>
+<div class="tw wide"><table>
+<tr><th>Error</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>-4: blockchain RPC is inactive</code></td><td>The wallet is not connected to the network</td><td>Start with <code>--usespv</code>. If it still cannot connect, add <code>--addpeer</code></td></tr>
+<tr><td><code>DNS discovery failed … no such host</code></td><td>The version is too old and queries retired node domains</td><td>Upgrade to 2.0.7 or later, or add peers by hand as in Step 3</td></tr>
+<tr><td><code>401 Unauthorized</code></td><td>The username and password given to prlctl differ from those used to start oyster</td><td>Use the same pair on both</td></tr>
+<tr><td><code>-13: Enter the wallet passphrase with walletpassphrase first</code></td><td>The wallet is locked</td><td>Run the unlock command first</td></tr>
+<tr><td><code>invalid passphrase for master public key</code></td><td>You answered y to "encrypt public data" when creating the wallet</td><td>Start with the <code>--walletpass</code> option, or rebuild the wallet from the seed phrase and answer n</td></tr>
+<tr><td><code>.pearld/pearld.conf not found</code></td><td>prlctl is looking for the full node's config file</td><td>Harmless. Ignore it</td></tr>
+<tr><td>Balance has not changed for a long time</td><td>The wallet version is too old and stopped at a hard fork height</td><td>Upgrade the wallet programs</td></tr>
+</table></div>
+
+<h2>Upgrading the wallet programs</h2>
+<p>Stop the running oyster first. Copy the three old program files and the whole <code>.oyster</code> folder from your home directory into a backup directory, put the new programs in the original location, and start with the same command as before. The <code>.oyster</code> folder holds your wallet data. Back it up before you touch anything.</p>
+
+<h2>Basic parameters</h2>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Address format</td><td>Starts with <code>prl1p</code></td></tr>
+<tr><td>Smallest unit</td><td>1 PEARL = 100,000,000 grain</td></tr>
+<tr><td>Peer-to-peer port</td><td>44108</td></tr>
+<tr><td>Wallet local RPC port</td><td>44207</td></tr>
+<tr><td>Full node local RPC port</td><td>44107</td></tr>
+</table></div>
+<p class="note">The commands on this page are compiled from the public real-machine notes at zus12873/pearl-prl-mining-guide on GitHub, verified on wallet release v2.0.5 and last checked on 2026-10-13. For newer versions, follow the official release notes.</p>
+</article>
+
+<article class="pg" id="wallet-security" data-s="wallet" data-n="Security and scams" data-u="/wallet/security" data-t="Pearl Wallet Security: Fake Tokens, Fake Wallets, Fake Miners and Common Scams">
+<h1>Security and Common Scams</h1>
+<p class="lead">Pearl-related scams fall into four main types: fake tokens with the same name, fake wallets and infected miners, "claim" pages that ask for your seed phrase, and groups and pools impersonating the project.</p>
+<ul>
+<li><b>Tokens with the same name:</b> Perle (PRL on Solana), Parallel Governance, Oyster Pearl, and assorted tokens called Pearl on Solana and Base are not the coin of this chain.</li>
+<li><b>WPRL:</b> WPRL is Wrapped PRL, a wrapped token issued under third-party custody. It is not native on-chain PEARL. <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> lists a WPRL/PEARL pair. Holding it means carrying the custodian's risk.</li>
+<li><b>Miner software:</b> most third-party miners are closed source. Download only from the author's release page, and preferably run them on a machine that holds no wallet.</li>
+<li><b>Seed phrase:</b> any page that requires your seed phrase to "claim PEARL" is a scam.</li>
+<li><b>Services that look official:</b> pool.pearlresearch.ai requires a GitHub organisation login and publishes no terms. The cloud mining and web wallet at compute.pearlresearch.ai are unverified. Check for yourself before using them.</li>
+</ul>
+</article>
+<article class="pg" id="trade-where-to-sell" data-s="trade" data-n="Where to sell and buy" data-u="/trade/where-to-sell" data-t="Where to Sell the Pearl You Mine: Coinbase, Kraken and BigONE Compared">
+<h1>Where to Sell the Pearl You Mine</h1>
+<p class="lead">This site lists three venues: Coinbase, Kraken and <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>. The first two offer US dollar pairs. BigONE offers a USDT pair and listed Pearl first.</p>
+<div class="tw wide"><table>
+<tr><th>Exchange</th><th>Ticker</th><th>Pairs</th><th>Listed</th><th>Suits</th></tr>
+<tr><td><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a></td><td>PEARL</td><td>PEARL/USDT, PEARL/USDC, WPRL/PEARL</td><td>Listing announced 2026-06-25</td><td>Miners who want stablecoins</td></tr>
+<tr><td>Kraken</td><td>PEARL</td><td>USD pair</td><td>2026-11-13</td><td>Users cashing out to USD or EUR</td></tr>
+<tr><td>Coinbase</td><td>PEARL</td><td>USD pair</td><td>2026-11-13 (secondary source)</td><td>US users</td></tr>
+</table></div>
+<h2>BigONE</h2>
+<ul>
+<li><b>First to list.</b> The listing was announced on June 25, 2026, giving it the longest price history of the three. On October 19 it changed the ticker to PEARL at the project's request, with balances unchanged. See <a href="#trade-ticker">the ticker change</a>.</li>
+<li><b>Spot.</b> PEARL/USDT and PEARL/USDC. Selling gives you stablecoins directly, which suits miners who pay for power and rent in stablecoins.</li>
+<li><b>WPRL/PEARL.</b> WPRL is Wrapped PRL, a wrapped token issued under third-party custody. This pair lets you swap between it and PEARL.</li>
+<li><b>Futures.</b> A PEARLUSDT perpetual contract with up to 50x leverage, where 1 contract equals 1 PEARL. Miners who want to lock in a price can use it to hedge future output. Parameters and usage are in <a href="#trade-perps">PEARL perpetual futures</a>. There is no margin lending.</li>
+<li><b>Flexible savings.</b> A flexible PEARL product at 4% annualised, from 1 PEARL, with optional auto-subscribe. A place to park coins you are not selling yet.</li>
+<li><b>Direct pool payouts.</b> The PEARL deposit address is fixed, so you can enter it in your miner and receive pool payouts directly. The minimum deposit is 0.00000001 PEARL, so every normal pool payout is credited. See <a href="#trade-mine-to-bigone">Mine straight to a BigONE deposit address</a>.</li>
+<li><b>Partner pool.</b> The Kryptex pool is a partner of <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a>. Kryptex's Pearl mining guide states that Pearl can be traded on BigONE and that a BigONE deposit address can be used as the mining payout address.</li>
+<li><b>Promotions.</b> PEARL deposit campaigns run from time to time, such as the "deposit PEARL, receive NOCK" event of December 1 to 7, 2026. For current campaigns, check <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> announcements.</li>
+<li><b>Deposit and withdrawal.</b> Deposits are credited after 10 confirmations, about half an hour. Minimum deposit 0.00000001 PEARL. Withdrawal fee 0.02 PEARL.</li>
+<li><b>Spot trading fee.</b> 0.2%, falling to 0.1% at VIP 4.</li>
+</ul>
+<p><b><a href="{{bigone_pearl_url}}" rel="sponsored noopener">Open the PEARL page on BigONE</a></b> for the current price and the trading entry.</p>
+<h2>Three checks before you sell</h2>
+<ol>
+<li>Ticker: all three venues use PEARL. If you find PRL, that is a different coin, Perle. See <a href="#trade-ticker">the ticker explanation</a>.</li>
+<li>Network: use only the native Pearl chain. Addresses start with <code>prl1</code>.</li>
+<li>Send a small test deposit first and transfer the rest once it arrives.</li>
+</ol>
+<p class="note">This site is run by an individual hashrate enthusiast. <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> sponsors the site. The content is independent.</p>
+</article>
+
+<article class="pg" id="trade-sell-guide" data-s="trade" data-n="Sell PEARL on BigONE" data-u="/trade/how-to-sell-on-bigone" data-t="How to Sell the Pearl You Mine: Deposit to BigONE, Sell PEARL/USDT and Withdraw, Step by Step">
+<h1>Selling the PEARL You Mine: The Full BigONE Process</h1>
+<p class="lead">From pool payout to USDT in hand takes five steps: register and verify, get your PEARL deposit address, send the coins in, sell on the spot market, and withdraw the USDT. The first time takes about half an hour, most of it waiting for deposit confirmations.</p>
+
+<h2>A few numbers first</h2>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>BigONE parameter</th></tr>
+<tr><td>Ticker</td><td>PEARL</td></tr>
+<tr><td>Spot pairs</td><td>PEARL/USDT, PEARL/USDC</td></tr>
+<tr><td>Deposit credited after</td><td>10 network confirmations, about half an hour</td></tr>
+<tr><td>Minimum deposit</td><td>0.00000001 PEARL</td></tr>
+<tr><td>Withdrawal fee</td><td>0.02 PEARL</td></tr>
+<tr><td>Spot trading fee</td><td>0.2%, falling to 0.1% at VIP 4 and above</td></tr>
+<tr><td>Deposit address</td><td>Fixed</td></tr>
+</table></div>
+<p class="note">Confirmed on 2026-12-12.</p>
+
+<p><b><a href="{{bigone_pearl_url}}" rel="sponsored noopener">Open the PEARL page on BigONE</a></b> for the current price and the trading entry.</p>
+<h3>Step 1: Register and set up security</h3>
+<ol>
+<li>Register on the <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> website or app with an email address or phone number.</li>
+<li>Complete identity verification as prompted.</li>
+<li>Enable two-factor authentication (2FA) in the security settings. Withdrawals are usually not possible without it, and it is the single most effective protection for your account. Do it right after registering.</li>
+</ol>
+<p>Check the domain before you sign in. Fake sites reached through search ads are one of the main ways exchange users get robbed. Bookmark the correct address and always enter through the bookmark.</p>
+
+<h3>Step 2: Get your PEARL deposit address</h3>
+<ol>
+<li>After signing in, go to Assets and click Deposit.</li>
+<li>Search for PEARL in the coin list. Make sure it is PEARL and not another coin with a similar name.</li>
+<li>Choose the PEARL network. The page shows your deposit address, which starts with <code>prl1</code>.</li>
+<li>Click the copy icon next to the address.</li>
+</ol>
+<p>This address is fixed. Use it for every future deposit. You can also put it straight into your miner so the pool pays the exchange directly and you skip a step. See <a href="#trade-mine-to-bigone">Mine straight to a BigONE deposit address</a>.</p>
+<p>Read the two notices on the deposit page carefully. The address accepts PEARL only, and any other asset sent to it cannot be recovered. Transfers below the minimum deposit are not credited and cannot be returned.</p>
+
+<h3>Step 3: Send the coins in</h3>
+<p>If the coins are in your own official wallet: open the wallet, click Send, paste the deposit address you copied, enter the amount, and confirm. The first time, send a small amount and transfer the rest once it arrives. If you use the command-line wallet, the send commands are in <a href="#wallet-cli">Command-line wallet</a>.</p>
+<p>If the pool pays the exchange directly: you do nothing. Wait for confirmations after the pool sends the payout.</p>
+<p>The Pearl network produces a block roughly every three minutes, so 10 confirmations take about half an hour. Meanwhile you can see the deposit and its current confirmation count in the deposit history under Assets. If it has not arrived after an hour, check in a block explorer whether the transfer is on chain, then contact support with the transaction ID.</p>
+
+<h3>Step 4: Sell</h3>
+<ol>
+<li>Go to Spot trading, then search for and open the PEARL/USDT pair.</li>
+<li>In the order panel choose Sell.</li>
+<li>Choose an order type. A <b>limit order</b> lets you set the price, and it fills only when the market reaches it. You may wait, but you control the price. A <b>market order</b> fills immediately against the bids currently in the book. It is fast, but with larger amounts the average fill price will be somewhat below the price you saw.</li>
+<li>Enter the amount and confirm the order.</li>
+</ol>
+<p>One miner's published cash-out record contains a lesson worth repeating. He sold a little over forty coins in a single market order into a very thin order book, and the average fill came in more than 20% below the quote he had been looking at. The loss dwarfed the trading fee. Small coins have shallow bids, and a market order eats straight down through them.</p>
+<p>Advice for beginners: for small amounts, use a limit order priced near the best bid. It usually fills quickly without giving away much. For larger amounts, sell in several pieces. After the trade the USDT appears in your spot account.</p>
+
+<h3>Step 5: Withdraw the USDT, or keep it on the platform</h3>
+<p>To move USDT elsewhere, go to Assets, click Withdraw, choose USDT, choose a network, enter the destination address and amount, and submit after two-factor verification. The network must match one the recipient supports. Choosing the wrong network loses the funds. Withdrawing USDT over TRC-20 usually costs far less than over Ethereum. The exact fee is shown on the withdrawal page.</p>
+<p>If you are not selling yet, <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> offers a flexible PEARL savings product at 4% annualised, from 1 PEARL, redeemable at any time, with optional auto-subscribe.</p>
+
+<h2>Locking in a price: hedging with futures</h2>
+<p>A miner's income is coins that will be mined over the coming weeks, so it shrinks when the price falls. <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> lists a PEARLUSDT perpetual contract where 1 contract equals 1 PEARL. Experienced miners open a short position equal to their expected output for a period, so that if the price drops, the profit on the contract makes up for the lower proceeds from selling coins.</p>
+<p>Futures are leveraged. Handled badly, a position gets liquidated and the margin is lost. Readers unfamiliar with them should not try casually, and should never use high leverage. Contract parameters and a comparison with on-chain contracts are in <a href="#trade-perps">PEARL perpetual futures</a>.</p>
+
+<h2>Other exchanges</h2>
+<p>Coinbase and Kraken also let you sell PEARL. They offer US dollar pairs, which suits users who need to withdraw straight to a bank account. The process is much the same. A comparison of the three is in <a href="#trade-where-to-sell">Where to sell</a>.</p>
+<p class="note">This site is run by an individual hashrate enthusiast. <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> sponsors the site. The content is independent. Trading carries risk and this page is not investment advice.</p>
+</article>
+
+<article class="pg" id="trade-mine-to-bigone" data-s="trade" data-n="Mine to a BigONE address" data-u="/trade/mine-to-bigone-deposit-address" data-t="Use Your BigONE PEARL Deposit Address as the Mining Payout Address: Step by Step">
+<h1>Mine Straight to a BigONE Deposit Address</h1>
+<p class="lead">You do not need your own wallet to mine Pearl. The payout address in your miner can be your PEARL deposit address on <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>. BigONE supports this: the deposit address is fixed, and the minimum deposit is 0.00000001 PEARL, so every pool payout is credited. Coins land in your exchange account ready to sell.</p>
+
+<h2>When this makes sense</h2>
+<p>It suits miners who sell regularly to cover electricity, and beginners who do not want to install a wallet and look after a seed phrase. It removes one transfer and one network fee from the path between the pool and the sale.</p>
+<p>It is less suitable for coins you intend to hold for a long time. Coins on an exchange are held by the exchange, and their safety depends on your account security. A sensible split is to mine to the exchange and periodically withdraw whatever you want to keep to your own wallet.</p>
+
+<h3>Step 1: Get the deposit address</h3>
+<ol>
+<li>Sign in to BigONE, go to Assets and click Deposit.</li>
+<li>Search for PEARL and choose the PEARL network.</li>
+<li>Copy the address shown. It starts with <code>prl1</code>.</li>
+</ol>
+<p>If you have no account yet, register, complete verification and turn on two-factor authentication first. The details are in <a href="#trade-sell-guide">Sell PEARL on BigONE</a>.</p>
+
+<h3>Step 2: Put the address in your miner</h3>
+<p>Use the deposit address exactly where a wallet address would go. With SRBMiner-MULTI on the Kryptex pool, the start file looks like this:</p>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet YOUR_BIGONE_DEPOSIT_ADDRESS.WORKER_NAME
+pause</pre>
+<p>On HiveOS, paste the deposit address into the Address field when you add the wallet. Nothing else changes. The full setup for each system is in the <a href="#mining-start">beginner guide</a>, <a href="#mining-hiveos">HiveOS setup</a> and <a href="#mining-linux">Linux and Docker</a>.</p>
+
+<h3>Step 3: Check the pool's payout threshold</h3>
+<p>The pool pays when your balance reaches its threshold, which is 1 PEARL at minimum on Kryptex. Because BigONE's minimum deposit is far below that, no payout can be too small to be credited. With other exchanges this is the point to check: if a payout is below the exchange's minimum deposit, it is not credited.</p>
+
+<h3>Step 4: Confirm the first payout</h3>
+<p>After the pool sends the first payout, open the deposit history under Assets on BigONE. The deposit appears with a confirmation count and is credited after 10 confirmations, about half an hour. Once you have seen one payout arrive, you can leave the setup running.</p>
+
+<h2>Things to watch</h2>
+<ul>
+<li>Send only PEARL to this address. Any other asset sent to it cannot be recovered.</li>
+<li>Copy and paste the address. Check the <code>prl1</code> prefix and the last four characters after pasting.</li>
+<li>The pool identifies you by this address. To view your pool dashboard, search for the same deposit address on the pool website.</li>
+<li>Deposits can be delayed while the exchange wallet is under maintenance. Check announcements if a payout is slow to appear.</li>
+<li>Kryptex's own Pearl guide mentions that a wallet address is available on BigONE, so this setup is one the pool itself describes.</li>
+</ul>
+<p class="note">BigONE parameters confirmed on 2026-12-12. This site is run by an individual hashrate enthusiast. <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> sponsors the site. The content is independent.</p>
+</article>
+
+<article class="pg" id="trade-perps" data-s="trade" data-n="PEARL perpetual futures" data-u="/trade/perpetual-futures" data-t="Where to Trade PEARL Perpetual Futures: BigONE Contract Specs, On-Chain Markets and How Miners Hedge">
+<h1>PEARL Perpetual Futures: BigONE Specs and On-Chain Markets</h1>
+<p class="lead">Perpetual futures let you go long or short without holding PEARL. Miners mainly use them to lock in a selling price for future output. Among centralised exchanges, <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> offers a PEARLUSDT perpetual with up to 50x leverage. On chain there are three markets, on Hyperliquid, Lighter and Aster, with leverage capped at only 2x to 3x. This page lists each venue's parameters and explains how miners hedge with futures.</p>
+
+<h2>What a perpetual contract is</h2>
+<p>Spot trading exchanges money for coins. A futures contract delivers no coins. The two sides settle only the price difference: after you open a short, your contract account profits if the price falls and loses if it rises. A perpetual has no expiry date and can be held indefinitely.</p>
+<p>To keep the contract price close to the spot price, longs and shorts pay each other a "funding fee" at regular intervals. When the contract trades above spot, longs pay shorts, and the reverse when it trades below. The funding rate floats, so anyone holding a position for a long time has to count it as a cost or an income.</p>
+<p>Contracts trade on margin. An initial margin of 2% means $2 of margin opens a $100 position, which is 50x leverage. The higher the leverage, the smaller the adverse move that triggers liquidation, at which point the margin is lost.</p>
+
+<h2>BigONE PEARLUSDT perpetual</h2>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Parameter</th><th>Explanation</th></tr>
+<tr><td>Contract</td><td>PEARLUSDT perpetual</td><td>Quoted in USDT, with profit and loss settled in USDT</td></tr>
+<tr><td>Contract size</td><td>1 contract = 1 PEARL</td><td>A short of 100 contracts is price exposure equal to selling 100 PEARL</td></tr>
+<tr><td>Initial margin</td><td>2.00%, plus opening and closing commission</td><td>Corresponds to a maximum of 50x leverage</td></tr>
+<tr><td>Maintenance margin</td><td>1.00%, plus closing commission and funding</td><td>The position is liquidated when margin falls to this level</td></tr>
+<tr><td>Funding</td><td>Settled every 8 hours</td><td>When the rate is negative, shorts pay longs</td></tr>
+<tr><td>Mark method</td><td>FairPrice</td><td>Liquidation is judged on a fair price instead of the last trade, which reduces damage from brief price spikes</td></tr>
+<tr><td>Tick size</td><td>0.0001 USDT</td><td></td></tr>
+<tr><td>Minimum order</td><td>1 contract</td><td>Small miners can hedge precisely too</td></tr>
+<tr><td>Maximum order size</td><td>1,000,000 contracts</td><td></td></tr>
+<tr><td>Base risk limit</td><td>300,000 USDT</td><td>Beyond this position size, margin requirements rise step by step</td></tr>
+<tr><td>Auto-deleveraging</td><td>Enabled</td><td>In extreme markets, part of a profitable position may be reduced by the system under its rules</td></tr>
+</table></div>
+<p class="note">Parameters are taken from the <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> contract specification, 2026-12-12. For the live funding rate, mark price and open interest, see the BigONE futures page.</p>
+
+<h3>How to open a short on BigONE</h3>
+<ol>
+<li>Transfer USDT from your spot account to your futures account.</li>
+<li>Open futures trading and select the PEARLUSDT perpetual.</li>
+<li>Set the leverage first. For hedging, 3x to 5x is advisable. Do not use the high default.</li>
+<li>Choose Sell/Short and enter the number of contracts. A limit order lets you set the price. A market order fills immediately.</li>
+<li>After the fill, the positions panel shows your average entry price, liquidation price and unrealised profit and loss. Pay most attention to how far the liquidation price is from the current price.</li>
+<li>To close, choose Buy/Close Short and enter the number of contracts to close.</li>
+</ol>
+
+<h2>On-chain PEARL contracts</h2>
+<p>On-chain contracts need no account registration or identity verification. You connect your own wallet to trade, and funds are held by smart contracts. As of late November 2026, three on-chain markets offered perpetuals on Pearl.</p>
+<div class="tw wide"><table>
+<tr><th>Platform</th><th>Market name</th><th>Max leverage</th><th>Margin mode</th><th>Funding interval</th><th>Notes</th></tr>
+<tr><td>Hyperliquid</td><td>io:PRL</td><td>3x</td><td>Isolated only, USDC margin</td><td>Hourly</td><td>A HIP-3 market deployed by the third party Entropy, which also supplies the price. It is not an official Hyperliquid listing. Trading began in September 2026 and it has the largest open interest</td></tr>
+<tr><td>Lighter</td><td>PRL</td><td>About 3x</td><td>Cross or isolated</td><td>Hourly</td><td>Listed September 29, 2026</td></tr>
+<tr><td>Aster</td><td>PEARLUSDT</td><td>About 2x</td><td>To be added</td><td>To be added</td><td>Listed October 10, 2026. Very low volume</td></tr>
+</table></div>
+<p class="note">Figures are third-party statistics from around November 26, 2026. Leverage caps and listing status may have changed. Check the platform page before trading.</p>
+<h3>Watch the ticker on on-chain contracts</h3>
+<p>The market names on Hyperliquid and Lighter still use the old ticker PRL, and they do refer to Pearl. Aster, however, has two markets: PEARLUSDT is Pearl, while PRLUSDT is a different project, Perle. Check the price before placing an order. Pearl trades at a dollar or two and Perle at a few cents, so they are easy to tell apart. The background is in <a href="#trade-ticker">the ticker change</a>.</p>
+
+<h2>BigONE or on-chain: how to choose</h2>
+<div class="tw wide"><table>
+<tr><th></th><th>BigONE</th><th>On chain (Hyperliquid, Lighter, Aster)</th></tr>
+<tr><td>Max leverage</td><td>50x</td><td>2x to 3x</td></tr>
+<tr><td>Margin</td><td>USDT</td><td>Mostly USDC</td></tr>
+<tr><td>Funding interval</td><td>Every 8 hours</td><td>Hourly on Hyperliquid and Lighter</td></tr>
+<tr><td>Onboarding</td><td>Register an account and complete verification</td><td>Connect a wallet</td></tr>
+<tr><td>Custody</td><td>The exchange</td><td>Smart contracts. You hold your own keys</td></tr>
+<tr><td>Fit with selling coins</td><td>Deposit mined coins, sell spot and close the hedge in the same account</td><td>There is no on-chain PEARL spot market, so closing the hedge and selling coins happen in two places</td></tr>
+</table></div>
+<p>For miners who already send their coins to <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> to sell, hedging on the same platform is the least effort, since transfers between spot and futures do not wait for on-chain confirmations. Those who prefer to keep custody of their funds and want only low leverage can choose an on-chain market.</p>
+
+<h2>How miners hedge with futures</h2>
+<p>Suppose you have one RTX 4090 that mines about 3.3 coins a day at current difficulty, so you expect about 98 coins over the next 30 days. You are worried the price will fall during the month. You can do the following:</p>
+<ol>
+<li>Open a short of 98 PEARLUSDT contracts now. At a price of $1.60 the position is worth about $157. At 5x leverage that needs about $31 of margin. It is wise to post more margin to push the liquidation price further away.</li>
+<li>Each time you mine a batch and sell some coins on spot, close the same number of short contracts.</li>
+<li>After a month the short is fully closed. If the price fell in the meantime, the profit on the short makes up for what you lost on spot sales. If it rose, the extra from spot sales is offset by the loss on the short. The result is that you sold the month's output at roughly the price when you opened the position.</li>
+</ol>
+<p>Three points matter. First, hedging is for locking in income, not for making more. You also give up the upside if the price rises. Second, actual output will fall short of expectations as difficulty rises, so err on the side of fewer contracts. Hedging 60 to 70 percent of expected output is reasonable. Third, when the price jumps, the short shows a loss, and without enough margin it gets liquidated. Keep leverage low and leave spare funds in the account.</p>
+
+<h2>Risk notice</h2>
+<ul>
+<li>PEARL is a small-cap coin with violent price swings. Depth on every contract market is limited, and large orders move the price noticeably.</li>
+<li>At high leverage, a move of a few percent is enough for liquidation. Readers without futures experience should practise with the minimum size first.</li>
+<li>The funding rate can stay negative for long periods. Holding a short then costs money continuously. Hedging has a cost.</li>
+<li>On-chain contracts also carry smart contract risk and oracle risk. io:PRL on Hyperliquid is deployed and priced by a third party.</li>
+</ul>
+<p class="note">This site is run by an individual hashrate enthusiast. <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> sponsors the site. The content is independent. This page is not investment advice.</p>
+</article>
+
+<article class="pg" id="trade-ticker" data-s="trade" data-n="Ticker change: PRL to PEARL" data-u="/trade/ticker-prl-vs-pearl" data-t="Pearl Ticker Changed From PRL to PEARL: Dates, Reasons and What It Means for Holders">
+<h1>Pearl's Ticker Changed From PRL to PEARL</h1>
+<p class="lead">PRL and PEARL are the same coin. In October 2026 the Pearl project asked exchanges to change the ticker from PRL to PEARL, and the major exchanges now use PEARL consistently. This site uses PEARL throughout as well.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>2026-10-18</td><td>SafeTrade completes the rename at the project's request, with the pair offline for a few minutes</td></tr>
+<tr><td>2026-10-19</td><td>Ourbit announces that its spot and futures tickers change from PRL to PEARL</td></tr>
+<tr><td>2026-10-19</td><td><a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> publishes its rename announcement. Pairs become PEARL/USDT and WPRL/PEARL</td></tr>
+<tr><td>From 2026-10-23</td><td>Gate, Kraken, Coinbase and MEXC list in turn, using PEARL from the start</td></tr>
+</table></div>
+<h2>Why it changed</h2>
+<p>Exchange announcements say only "at the request of the project team". The background is that on large exchanges such as Coinbase, Binance and Bybit, the ticker PRL belongs to another project on Solana called Perle. With two coins sharing a ticker, Pearl could not list on those exchanges as PRL, and users could easily buy the wrong one.</p>
+<h2>Impact on holders</h2>
+<ul>
+<li>On-chain assets are unaffected and no swap is needed. Wallet addresses still start with <code>prl1</code>.</li>
+<li><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a>: only the ticker and pair names changed. Balances are unchanged and users did not need to do anything. Deposits, withdrawals and trading were suspended for about two hours during the migration, open orders were cancelled automatically, and everything resumed under PEARL.</li>
+<li>Miners who use an exchange API or an automated selling script need to change the pair from PRL to PEARL. Pairs under the old ticker are no longer in use.</li>
+</ul>
+<h2>Where you will still see PRL</h2>
+<div class="tw wide"><table>
+<tr><th>Place</th><th>Written as</th><th>Meaning</th></tr>
+<tr><td><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a>, Kraken, Coinbase, Gate, MEXC, SafeTrade</td><td>PEARL</td><td>This is Pearl</td></tr>
+<tr><td>WhatToMine and other mining data sites</td><td>Some pages and URLs still say PRL</td><td>Refers to Pearl. Not yet updated</td></tr>
+<tr><td>Coin names in some pools and miners</td><td>May still say PRL</td><td>Refers to Pearl</td></tr>
+<tr><td>PRL on Coinbase, Binance, Bybit</td><td>PRL</td><td>This is Perle, a different coin</td></tr>
+<tr><td>WPRL</td><td>WPRL</td><td>Wrapped PRL, a wrapped token under third-party custody. Its name did not change. <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> lists a WPRL/PEARL pair</td></tr>
+</table></div>
+<p>Pearl and Perle differ in price by a factor of several dozen (on November 26, Perle was about $0.067 and Pearl about $1.96). How to tell them apart: Pearl is its own blockchain, has no contract address, and its deposit addresses start with <code>prl1</code>.</p>
+</article>
+
+<article class="pg" id="trade-deposit" data-s="trade" data-n="Deposits and withdrawals" data-u="/trade/deposit-withdraw" data-t="Pearl Deposits and Withdrawals: Confirmations, Arrival Time, Fees and Maturity">
+<h1>Deposits and Withdrawals</h1>
+<p class="lead">Pearl targets one block every 194 seconds. A deposit to <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> needs 10 confirmations and arrives in about half an hour. The withdrawal fee is 0.02 PEARL. Newly mined coins must first mature for 100 blocks, about 5.4 hours, before they can be moved.</p>
+<div class="tw wide"><table>
+<tr><th>Exchange</th><th class="n">Deposit confirmations</th><th class="n">Approx. arrival</th><th class="n">Minimum deposit</th><th class="n">Withdrawal fee</th></tr>
+<tr><td><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a></td><td class="n">10</td><td class="n">about 32 min</td><td class="n">0.00000001 PEARL</td><td class="n">0.02 PEARL</td></tr>
+<tr><td>Kraken</td><td class="n">To be added</td><td class="n">To be added</td><td class="n">To be added</td><td class="n">To be added</td></tr>
+<tr><td>Coinbase</td><td class="n">To be added</td><td class="n">To be added</td><td class="n">To be added</td><td class="n">To be added</td></tr>
+</table></div>
+<ul>
+<li>Coins a pool pays you are already mature and can be moved straight away. For a block you mine solo, the reward waits 100 blocks.</li>
+<li>The PEARL deposit address on <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> is fixed. Deposits below the minimum are not credited and cannot be returned.</li>
+<li>Do not send any other asset to a PEARL deposit address. It cannot be recovered.</li>
+</ul>
+<p class="note"><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> figures confirmed on 2026-12-12. Arrival time is estimated from the target block interval. Actual blocks come slightly faster.</p>
+</article>
+
+<article class="pg" id="trade-price" data-s="trade" data-n="Price and market cap" data-u="/trade/price" data-t="Pearl (PEARL) Price, Market Cap, Circulating Supply and Historical Highs and Lows">
+<h1>Price and Market Cap</h1>
+<p class="lead">On December 11 Pearl traded at about $1.54 with roughly $4.2 million in 24-hour volume. About 405 million coins have been mined out of a cap of 2.1 billion.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th>Event</th><th class="n">Price $</th></tr>
+<tr><td>2026-05-29</td><td>Peak of the first mining rush</td><td class="n">about 1.65</td></tr>
+<tr><td>2026-07-23</td><td>All-time low</td><td class="n">about 0.14</td></tr>
+<tr><td>2026-10-21</td><td>New high at the time</td><td class="n">about 2.46</td></tr>
+<tr><td>2026-11-23</td><td>All-time high (secondary source, to be verified)</td><td class="n">about 2.48</td></tr>
+<tr><td>2026-12-11</td><td>Snapshot</td><td class="n">1.54</td></tr>
+</table></div>
+<p>When reading market cap, check how circulating supply is defined. In early October, different data sources disagreed on circulating supply by about 63 million coins, for reasons that are unclear. On the futures side, <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> lists a PEARLUSDT perpetual, and there are three on-chain markets on Hyperliquid, Lighter and Aster. Leverage and depth vary widely. See <a href="#trade-perps">PEARL perpetual futures</a>.</p>
+</article>
+
+<article class="pg" id="wiki-what-is" data-s="wiki" data-n="What is Pearl" data-u="/wiki/what-is-pearl" data-t="What Is Pearl: PEARL and Proof of Useful Work Explained">
+<h1>What Is Pearl</h1>
+<p class="lead">Pearl is a Layer 1 blockchain derived from Bitcoin code (btcd) that replaces Bitcoin's hashing with matrix multiplication. Matrix multiplication is the core operation of AI models, so GPUs running AI can take part in mining at the same time.</p>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Mainnet launch</td><td>2026-04-27</td></tr>
+<tr><td>Consensus</td><td>Proof of Useful Work (PoUW), algorithm name pearlhash</td></tr>
+<tr><td>Supply</td><td>2.1 billion, no halving, reward declines block by block</td></tr>
+<tr><td>Block time</td><td>194 seconds target</td></tr>
+<tr><td>Premine</td><td>No premine, developer tax or treasury at the code level</td></tr>
+<tr><td>Team</td><td>Pearl Research Labs</td></tr>
+<tr><td>Ticker</td><td>PEARL (<a href="#trade-ticker">about the former ticker</a>)</td></tr>
+</table></div>
+<p>Read on: <a href="#wiki-pouw">how mining works</a>, <a href="#wiki-tokenomics">tokenomics</a>, <a href="#wiki-controversies">controversies</a>.</p>
+</article>
+
+<article class="pg" id="wiki-pouw" data-s="wiki" data-n="How PoUW mining works" data-u="/wiki/proof-of-useful-work" data-t="Proof of Useful Work (PoUW) Explained: How Pearl Mines With Matrix Multiplication">
+<h1>Proof of Useful Work and pearlhash</h1>
+<p class="lead">A miner computes the product of two matrices on a GPU. The protocol cuts the result into many small pieces, each of which counts as one lottery ticket. If a ticket's hash is below the network target, it produces a block. The more you compute, the more tickets you get.</p>
+<ol>
+<li><b>Choose matrices.</b> Usually model weights and the data flowing through the model.</li>
+<li><b>Add noise.</b> The protocol adds random noise to both inputs so miners cannot cheat with trivial matrices such as all zeros. The miner can cheaply subtract the noise afterwards to recover the true result.</li>
+<li><b>Commit and prove.</b> The miner commits to the matrices with BLAKE3 and wraps the commitment in a zero-knowledge proof. On-chain verification is cheap and model weights are not revealed.</li>
+</ol>
+<p>The theory comes from a 2025 paper by Komargodski and Weinstein, which claims that generating the proof adds almost no overhead to the multiplication. Hashrate is measured in TH/s, which cannot be compared with TH/s on other algorithms.</p>
+<p>Whether the work is actually "useful" is disputed. The protocol allows, but does not require, the matrices to come from real AI workloads. See <a href="#wiki-controversies">Controversies</a>.</p>
+</article>
+
+<article class="pg" id="wiki-tokenomics" data-s="wiki" data-n="Tokenomics" data-u="/wiki/tokenomics" data-t="Pearl Tokenomics: 2.1 Billion Supply, No Premine, Early Output and Team Holdings">
+<h1>Tokenomics</h1>
+<p class="lead">The supply is 2.1 billion with no premine and no investor allocation. Everything is issued through mining. However, launch difficulty was 1, and the first 40,000 blocks were mined in about 6 days, producing roughly 121.7 million coins.</p>
+<ul>
+<li>About 391 million coins had been mined by November 26, or 18.6% of the cap. By the formula the figure is about 405 million on December 12.</li>
+<li>About 0.97 to 1 million new coins are issued per day at present, worth roughly $1.5 million at current prices.</li>
+<li>Team disclosure: as of November 9, the team, shareholders and the company together held about 98 million coins, around 4.6% of the cap. The team committed to locking at least half for six months (until around May 2027), but about 26 million coins are held directly by shareholders and fall outside that commitment.</li>
+<li>PEARL is used for block rewards and transaction fees. It carries no staking or dividend rights.</li>
+</ul>
+<p>The output schedule is in <a href="#network-emission">Emission curve</a>.</p>
+</article>
+
+<article class="pg" id="wiki-team" data-s="wiki" data-n="Team" data-u="/wiki/team" data-t="Who Is Behind Pearl: Pearl Research Labs, Omri Weinstein and the Paper's Authors">
+<h1>Team</h1>
+<p class="lead">Pearl is developed by Pearl Research Labs. Its co-founders are Omri Weinstein (CEO) and Ilan Komargodski, both theoretical computer scientists and the authors of the founding PoUW paper.</p>
+<ul>
+<li>Weinstein: PhD from Princeton, faculty position at the Hebrew University, and reportedly previously at Nvidia and Vast Data.</li>
+<li>Rafael Pass wrote the economic analysis of PoUW. There is also the Hawkeye paper co-authored with Dan Boneh.</li>
+<li>The project is a member of Nvidia Inception.</li>
+<li>Funding: on October 25 media reported a raise of about $130 million (Lightspeed, Ribbit, Square Peg). Pearl has not confirmed it.</li>
+<li>The company's legal structure and headcount are undisclosed. There is no public third-party code audit report. The October security hardening release credited Zellic and 12 reporters.</li>
+</ul>
+</article>
+
+<article class="pg" id="wiki-together-ai" data-s="wiki" data-n="Together AI partnership" data-u="/wiki/together-ai" data-t="What Is the Partnership Between Pearl and Together AI">
+<h1>Together AI Partnership</h1>
+<p class="lead">On May 15, 2026, Together AI launched a Pearl inference endpoint based on Gemma 4 31B, priced more than 25% below its standard rate, with the difference subsidised by mined PEARL. It is Pearl's only commercial partnership so far.</p>
+<p>The logic: GPUs serving inference mine as a by-product, and the mining income lets the inference be sold more cheaply. Whether that holds depends on whether anyone pays for the inference. On November 26 the Pearl website said the endpoint was live, while Together's model page at the time showed a waitlist.</p>
+</article>
+
+<article class="pg" id="wiki-history" data-s="wiki" data-n="Timeline" data-u="/wiki/history" data-t="Pearl Timeline: From the Paper to Mainnet to the Coinbase Listing">
+<h1>Timeline</h1>
+<p class="lead">From the paper in April 2025 to listings on Coinbase and Kraken in November 2026, Pearl took a year and a half.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>2025-04-14</td><td>PoUW paper posted on arXiv</td></tr>
+<tr><td>2026-04-27</td><td>Mainnet genesis block</td></tr>
+<tr><td>Around 2026-05-03</td><td>First 40,000 blocks mined</td></tr>
+<tr><td>2026-05-15</td><td>Together AI partnership announced</td></tr>
+<tr><td>Late May 2026</td><td>GPU mining rush, with rental arbitrage widespread</td></tr>
+<tr><td>2026-06-12</td><td>MoE hard fork</td></tr>
+<tr><td>2026-06-25</td><td><a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> announces its Pearl spot listing</td></tr>
+<tr><td>2026-07-23</td><td>Price low of about $0.14</td></tr>
+<tr><td>2026-08-11</td><td>Hard fork at block 99,000</td></tr>
+<tr><td>2026-09-14</td><td>FP8 upgrade proposal published</td></tr>
+<tr><td>2026-10-13</td><td>Node v1.5.0 security hardening</td></tr>
+<tr><td>2026-10-18</td><td>At the project's request, exchanges begin <a href="#trade-ticker">changing the ticker to PEARL</a></td></tr>
+<tr><td>2026-10-23</td><td>Gate lists PEARL</td></tr>
+<tr><td>2026-11-09</td><td>Team discloses holdings and lock-up commitment</td></tr>
+<tr><td>2026-11-13</td><td>Kraken and Coinbase open USD pairs</td></tr>
+<tr><td>2026-11-17</td><td>FP8 activated on testnet</td></tr>
+<tr><td>2026-11-24</td><td>MEXC listing</td></tr>
+</table></div>
+</article>
+
+<article class="pg" id="wiki-controversies" data-s="wiki" data-n="Controversies" data-u="/wiki/controversies" data-t="Pearl Controversies: Low-Difficulty Launch, the Usefulness Gap and Hashrate Concentration">
+<h1>Controversies</h1>
+<p class="lead">Four main controversies surround Pearl: the large output of the first six days, whether mining is really "useful", the concentration of hashrate and upgrade authority, and limited disclosure.</p>
+<h2>Low-difficulty launch</h2>
+<p>Launch difficulty was 1. The first 40,000 blocks were mined in under 6 days, where the target pace would have taken about 90, and produced roughly 121.7 million coins. The whitepaper's position is that a low initial difficulty is fair to early miners and provides resources for the core team's research and development. The holdings the team later disclosed are in <a href="#wiki-tokenomics">Tokenomics</a>.</p>
+<h2>The usefulness gap</h2>
+<p>In a June 2026 paper, researcher Abhinaba Basu mined with random matrices unrelated to AI, and the pool accepted the shares all the same. One pool he analysed held about 21% of the network, and its main mining program contained no machine learning code. His conclusion was that the protocol permits but does not enforce useful computation. In November, Blockworks Research estimated that fewer than 1% of blocks corresponded to a real AI model. The supporting argument comes from Rafael Pass's economic model, which holds that the cost of most attacks remains tied to the block reward.</p>
+<h2>Concentration</h2>
+<p>A single pool holds close to half the hashrate. All forks are written and scheduled by Pearl Research Labs with no miner vote.</p>
+<h2>Disclosure</h2>
+<p>The company structure and funding have not been formally disclosed, and there is no public third-party audit report.</p>
+</article>
+
+<article class="pg" id="wiki-vs" data-s="wiki" data-n="Compared with other coins" data-u="/wiki/vs/bittensor" data-t="Pearl vs Bittensor, and How It Compares With Other AI Compute Coins">
+<h1>Pearl Compared With Other Coins</h1>
+<p class="lead">Pearl is proof of work: anyone with a GPU can mine, with no staking and no registration. Bittensor is an incentive network built on subnets and staking. The way you take part and where returns come from are entirely different.</p>
+<div class="tw wide"><table>
+<tr><th></th><th>Pearl</th><th>Bittensor (TAO)</th></tr>
+<tr><td>How to take part</td><td>GPU mining. Connect to a pool and go</td><td>Act as a miner or validator in a subnet, which requires registration and staking</td></tr>
+<tr><td>Issuance</td><td>Declines block by block, no halving</td><td>Has halvings, the first in December 2025</td></tr>
+<tr><td>Market cap (late November)</td><td>About $770 million</td><td>About $2.15 billion</td></tr>
+</table></div>
+<p class="note">Comparison pages for Nockchain, Qubic and Kaspa are still to be written, one page per comparison with the same structure: mining hardware, earnings, issuance and liquidity.</p>
+</article>
+
+<article class="pg" id="wiki-glossary" data-s="wiki" data-n="Glossary" data-u="/wiki/glossary" data-t="Pearl Mining Glossary">
+<h1>Glossary</h1>
+<p class="lead">Terms you will meet in guides and on pool pages.</p>
+<div class="tw wide"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>PoUW</td><td>Proof of Useful Work. The mining computation itself can be AI computation</td></tr>
+<tr><td>pearlhash</td><td>The name miners and pools use for the Pearl algorithm</td></tr>
+<tr><td>TH/s</td><td>Pearl's hashrate unit. Not comparable with TH/s on other algorithms</td></tr>
+<tr><td>NoisyGEMM</td><td>Matrix multiplication with added noise, the core operation of Pearl mining</td></tr>
+<tr><td>FP8</td><td>8-bit floating point precision. A pending upgrade that may retire older cards</td></tr>
+<tr><td>MoE</td><td>Mixture of Experts models, support for which was added in the June hard fork</td></tr>
+<tr><td>PPS+ / PPLNS / PROP</td><td>Pool reward methods. PPS+ gives the steadiest income</td></tr>
+<tr><td>Maturity</td><td>Newly mined coins can be spent only after 100 blocks</td></tr>
+<tr><td>Dev fee</td><td>The fee a miner's developer takes from your hashrate</td></tr>
+<tr><td>WPRL</td><td>Wrapped PRL, a wrapped token under third-party custody</td></tr>
+<tr><td>grain</td><td>The smallest unit of PEARL. 1 PEARL = 100,000,000 grain</td></tr>
+<tr><td>oyster / prlctl</td><td>The two programs of the official command-line wallet. See <a href="#wallet-cli">Command-line wallet</a></td></tr>
+</table></div>
+</article>
+<article class="pg" id="faq" data-s="faq" data-n="All questions" data-u="/faq/" data-t="Pearl Mining FAQ: Every Common Question Answered">
+<h1>Pearl FAQ</h1>
+<p class="lead">The 50 questions miners ask most often. Each has its own page, and the first paragraph gives the answer directly.</p>
+<div id="faqidx" class="wide"></div>
+</article>
+
+<article class="pg" id="faq-worth-it" data-s="faq" data-c="Profitability" data-hot="1">
+<h1>Is Pearl still worth mining?</h1>
+<p class="lead">If you already own the card and pay less than $0.20 per kWh, there is still a profit. Buying or renting cards specifically to mine it does not add up at present.</p>
+<p>Each TH/s currently earns about ${{usd_per_th}} per day, so an RTX 4090 grosses a few dollars a day against less than a dollar of electricity. Network hashrate is still rising, though, and the FP8 upgrade may disqualify RTX 30 and 40 series cards, so estimate payback conservatively. Run your own numbers in the <a href="#mining-calculator">calculator</a> first.</p>
+</article>
+
+<article class="pg" id="faq-daily-yield" data-s="faq" data-c="Profitability" data-hot="1">
+<h1>How much PEARL does a 5090, 4090 or 3080 mine per day?</h1>
+<p class="lead">Based on data from {{date}}: about {{d5090}} coins for an RTX 5090, about {{d4090}} for an RTX 4090, and about {{d3080}} for an RTX 3080.</p>
+<p>The calculation is hashrate in TH/s multiplied by {{yield}}. That factor falls as difficulty rises. On November 26 the same cards mined 4.27, 3.15 and about 1 coin. The full table is in <a href="#hardware-ranking">GPU ranking</a>.</p>
+</article>
+
+<article class="pg" id="faq-breakeven-power" data-s="faq" data-c="Profitability">
+<h1>Below what electricity price does Pearl mining break even?</h1>
+<p class="lead">In the December 11 snapshot, the break-even was about $0.37 per kWh for the RTX 30 series and about $0.47 to $0.61 per kWh for the RTX 40 and 50 series, before pool fee and dev fee.</p>
+<p>The calculation is daily revenue divided by daily kWh consumed. The more efficient the card, the higher its break-even. After deducting about 3% in fees and leaving room for rising difficulty, a practical rule is to pay no more than half the break-even price.</p>
+</article>
+
+<article class="pg" id="faq-why-drop" data-s="faq" data-c="Profitability">
+<h1>Why did Pearl mining earnings fall so fast?</h1>
+<p class="lead">Mainly because network hashrate grew quickly. It roughly quadrupled between June and November, so the same card receives a smaller share of the coins.</p>
+<p>By the end of October, revenue per TH/s was about 84% below the late May peak. The block reward itself also declines block by block, but that is a much smaller factor: in half a year the reward only went from about 3,230 to about 2,100.</p>
+</article>
+
+<article class="pg" id="faq-payback" data-s="faq" data-c="Profitability">
+<h1>How long does it take to pay back a card bought for Pearl?</h1>
+<p class="lead">On a static calculation at current earnings, a new card generally takes more than a year to pay back, and the static method is optimistic.</p>
+<p>An example: an RTX 5080 at about $2.70 of daily profit and a $1,000 card price comes to about 370 days, and rising difficulty stretches that further. Treating Pearl as extra income only makes sense when the card has other uses anyway, such as gaming, AI, or switching to other coins. Enter your hardware cost in the <a href="#mining-calculator">calculator</a> to see it directly.</p>
+</article>
+
+<article class="pg" id="faq-difficulty-trend" data-s="faq" data-c="Profitability">
+<h1>Will Pearl difficulty keep rising?</h1>
+<p class="lead">In the short term it is still rising. Between October 6 and December 11, difficulty went from about 34.8 million to about 67.6 million.</p>
+<p>Difficulty follows price. When the price rises, rented cards and new miners come in, and within weeks difficulty absorbs the excess earnings. The event that could lower difficulty is activation of the FP8 upgrade on mainnet. One research firm estimates that about two thirds of current hashrate would no longer qualify.</p>
+</article>
+
+<article class="pg" id="faq-vs-other-coins" data-s="faq" data-c="Profitability">
+<h1>Does Pearl pay better than other GPU coins?</h1>
+<p class="lead">There is no fixed answer. It changes daily. The most direct way is to check the day's ranking for your card on a profitability comparison site such as WhatToMine.</p>
+<p>Pearl favours newer Nvidia architectures. RTX 40 and 50 series cards have a larger relative advantage on it than on traditional algorithms, while older cards and AMD cards may do better on other coins. Item-by-item comparison pages against specific coins are still to come.</p>
+</article>
+
+<article class="pg" id="faq-my-gpu" data-s="faq" data-c="Hardware" data-hot="1">
+<h1>Can my graphics card mine Pearl?</h1>
+<p class="lead">Nvidia RTX 2000 series and newer, AMD RX 6600 to 6950, and Intel Arc all can, using third-party miners connected to community pools. GTX cards and older AMD cards cannot.</p>
+<p>Nvidia RTX 30 series and up are the most efficient, because the algorithm relies on tensor cores. The official miner supports only H100 and H200, which does not concern ordinary miners. Note that the <a href="#faq-fp8">FP8 upgrade</a> may change this list.</p>
+</article>
+
+<article class="pg" id="faq-amd" data-s="faq" data-c="Hardware">
+<h1>Can AMD cards mine Pearl?</h1>
+<p class="lead">Yes, but only the RX 6000 series (RDNA2, RX 6600 to 6950), using SRBMiner-MULTI or BzMiner. They are less efficient than Nvidia cards of the same class.</p>
+<p>Some guides say AMD is not supported. That was true earlier. Measured hashrates for individual AMD models are still to be added.</p>
+</article>
+
+<article class="pg" id="faq-intel-arc" data-s="faq" data-c="Hardware">
+<h1>Can Intel Arc mine Pearl?</h1>
+<p class="lead">Yes, with ARCMiner or BzMiner.</p>
+<p>In BzMiner, add <code>--intel 1</code> to enable it. Hashrate data for Arc models is still scarce and will be added.</p>
+</article>
+
+<article class="pg" id="faq-vram" data-s="faq" data-c="Hardware">
+<h1>Is 8 GB of video memory enough to mine Pearl?</h1>
+<p class="lead">Yes. The 8 GB RTX 5060 appears in a pool's reference hashrate table at about 88 TH/s and 101 W.</p>
+<p>Pearl hashrate depends mainly on core performance, and the memory clock can even be locked very low to save power. No official statement of a minimum memory requirement was found. Whether cards with 6 GB or less work remains to be verified.</p>
+</article>
+
+<article class="pg" id="faq-nvidia-edge" data-s="faq" data-c="Hardware">
+<h1>Why do Nvidia cards have the edge on Pearl?</h1>
+<p class="lead">Because Pearl's computation is matrix multiplication, which runs directly on the tensor cores of RTX cards. That hardware was designed for AI workloads in the first place.</p>
+<p>This is also why GTX cards cannot mine it and why the gap between RTX generations is so wide: a 5090 has more than three times the hashrate of a 3090.</p>
+</article>
+
+<article class="pg" id="faq-gpu-wear" data-s="faq" data-c="Hardware">
+<h1>Does mining Pearl wear out the card, and how do I control power?</h1>
+<p class="lead">As with any GPU mining, the main risk is sustained high temperature. The advantage with Pearl is that power can be cut substantially with almost no loss of hashrate.</p>
+<p>The method is to cap the power limit and lock the memory clock low. One record shows an RTX 3080 going from 227 W to 159 W. Keep the core below 70°C. See <a href="#hardware-overclock">Overclocking and power tuning</a>.</p>
+</article>
+
+<article class="pg" id="faq-cpu-asic" data-s="faq" data-c="Hardware">
+<h1>Can a CPU mine Pearl, and are there ASICs?</h1>
+<p class="lead">There are no ASICs at present. A CPU can multiply matrices in principle, but it is orders of magnitude behind a GPU and has no practical value.</p>
+<p>No mainstream chart lists a Pearl ASIC. Since valid work has to resemble the matrix multiplication of real AI models, the design target for a dedicated chip is essentially an AI accelerator itself.</p>
+</article>
+
+<article class="pg" id="faq-h100" data-s="faq" data-c="Hardware">
+<h1>How much does an H100 mine per day?</h1>
+<p class="lead">An estimate from November 26 was about 7.7 PEARL per day, roughly $15 at the time.</p>
+<p>That is below the market rental price of an H100, so it only makes sense for data centers with idle cards. The H100's advantages are that it can serve inference at the same time with the official miner, and that it is unaffected by the FP8 upgrade. See <a href="#hardware-datacenter">Data center cards</a>.</p>
+</article>
+
+<article class="pg" id="faq-fp8" data-s="faq" data-c="Hardware" data-hot="1">
+<h1>Will RTX 30 and 40 series cards still mine Pearl after the FP8 upgrade?</h1>
+<p class="lead">They are at risk of being retired. The reference miner in the FP8 proposal accepts only H100/H200, B200/B300, the RTX 50 series and the RTX PRO 6000. A community proposal to add the RTX 40 series was not adopted. No mainnet activation date has been set.</p>
+<ul>
+<li>The proposal was published on September 14 and activated on testnet on November 17.</li>
+<li>Kairos Research estimates that about two thirds of current hashrate would no longer qualify.</li>
+<li>The SRBMiner developer warned in September that consumer cards could become largely useless. HeroMiners has said RTX 50 series cards would remain usable.</li>
+</ul>
+<p>What this means for miners: buying a 30 or 40 series card for Pearl now is a high-risk decision. Owners of 50 series cards could even benefit from lower difficulty after the upgrade.</p>
+</article>
+
+<article class="pg" id="faq-rent-worth" data-s="faq" data-c="Renting GPUs">
+<h1>Is renting cloud GPUs to mine Pearl worth it?</h1>
+<p class="lead">Mostly not at present. In late October an RTX 4090 rented for about $8.69 per day and grossed about $7.36 per day, and revenue has fallen further since.</p>
+<p>Renting was profitable in late May. That window has closed. Details are in <a href="#mining-cloud-gpu">Mining on rented cloud GPUs</a>.</p>
+</article>
+
+<article class="pg" id="faq-rent-pitfalls" data-s="faq" data-c="Renting GPUs">
+<h1>What are the pitfalls of mining on rented cards?</h1>
+<p class="lead">Three: cheap interruptible instances can be reclaimed at any moment, platform terms may prohibit mining, and you must not put a wallet on a rented machine.</p>
+<ul>
+<li>Calculating returns at the interruptible price overstates them. The price of a reliable instance is the real cost.</li>
+<li>Some cloud platforms explicitly prohibit mining and will ban the account without refunding the balance. Read the terms first.</li>
+<li>The miner needs only a receiving address. Never upload a seed phrase or wallet file to a rented machine.</li>
+</ul>
+</article>
+
+<article class="pg" id="faq-how-to-mine" data-s="faq" data-c="Setup" data-hot="1">
+<h1>How do I mine Pearl?</h1>
+<p class="lead">Five steps: check your card, create a wallet to get an address starting with prl1p, download a pearlhash miner, enter the pool address and wallet address, then start it and lower the power draw.</p>
+<p>The full steps are in the <a href="#mining-start">beginner guide</a>, and command formats are in <a href="#software-compare">Miner software comparison</a>.</p>
+</article>
+
+<article class="pg" id="faq-best-miner" data-s="faq" data-c="Setup">
+<h1>Which Pearl miner is best?</h1>
+<p class="lead">Nvidia users should start with SRBMiner-MULTI or BzMiner. Rigs that mix AMD and Intel cards should use BzMiner.</p>
+<p>Each miner's hashrate changes from version to version. Hashrate on the 5090 roughly doubled over a few months. The practical method is to run two miners for 24 hours each and compare the average hashrate on the pool side, which already reflects dev fee and reject rate, not the figure shown locally.</p>
+</article>
+
+<article class="pg" id="faq-closed-source" data-s="faq" data-c="Setup">
+<h1>Are closed-source Pearl miners safe?</h1>
+<p class="lead">It cannot be verified, so treat them as untrusted software: download only from the author's official release page, and run them on a machine that holds no wallet and is not signed in to any exchange.</p>
+<p>Established miners such as SRBMiner and BzMiner have years of reputation behind them and carry relatively low risk. Newly appeared "high hashrate" miners that circulate only in chat groups carry the highest risk, and malware disguised as a miner has already been seen.</p>
+</article>
+
+<article class="pg" id="faq-official-vs-third" data-s="faq" data-c="Setup">
+<h1>What is the difference between the official miner and third-party miners?</h1>
+<p class="lead">The official miner mines while serving AI model inference, supports only H100 and H200, and mines solo to your own node. Third-party miners perform only the matrix operations mining requires, support consumer cards, and connect to community pools.</p>
+<p>The vast majority of hashrate comes from third-party miners, which is also the source of the "usefulness" dispute. See <a href="#wiki-controversies">Controversies</a>.</p>
+</article>
+
+<article class="pg" id="faq-troubleshoot" data-s="faq" data-c="Setup">
+<h1>Zero hashrate, high reject rate, or cannot connect to the pool: what do I do?</h1>
+<p class="lead">Update the miner and the GPU driver first. After every Pearl fork, all shares from old miner versions become invalid, and this is the most common cause.</p>
+<p>Next, switch to the pool's nearest server or its SSL port. The item-by-item table is in <a href="#mining-troubleshooting">Troubleshooting</a>.</p>
+</article>
+
+<article class="pg" id="faq-dual-ai" data-s="faq" data-c="Setup">
+<h1>Can I mine Pearl and serve AI inference at the same time for two incomes?</h1>
+<p class="lead">In theory that is exactly what Pearl was designed for. In practice it holds only with the official miner on H100 or H200, and only if someone is buying your inference. Consumer cards cannot do it.</p>
+<p>The matrices a third-party miner computes correspond to no AI task, so there is no second income. The only publicly known paid inference channel is a single endpoint at Together AI.</p>
+</article>
+
+<article class="pg" id="faq-best-pool" data-s="faq" data-c="Pools">
+<h1>Which Pearl pool is best?</h1>
+<p class="lead">There is no single answer. For automatic exchange into USDT or BTC, choose Kryptex. If you only want PEARL, choose the lowest-latency pool among those charging 1%, such as HeroMiners, Peryn or LuckyPool.</p>
+<p>Kryptex already holds close to half the network's hashrate. For network security, spreading out to other pools is better. The comparison table is in <a href="#pools-compare">Pool comparison</a>.</p>
+</article>
+
+<article class="pg" id="faq-pool-fees" data-s="faq" data-c="Pools">
+<h1>What do Pearl pools charge?</h1>
+<p class="lead">Community pools mostly charge 1%, within a range of 0 to 3%, with a few at 5%. The official pool charges 20%.</p>
+<p>Compare the reward method along with the fee. 1% under PPS+ is not equivalent to 1% under PPLNS, because under PPS+ the pool absorbs the luck. Also remember the miner software's own dev fee of 0 to 2%.</p>
+</article>
+
+<article class="pg" id="faq-solo" data-s="faq" data-c="Pools">
+<h1>How much hashrate makes solo mining Pearl realistic?</h1>
+<p class="lead">You need roughly 100 RTX 4090s to find a block every {{solo100}} days on average. A single 4090 needs about {{solo1}} days on average.</p>
+<p>A block pays about {{reward}} PEARL. With too little hashrate, solo mining is a lottery ticket: the expected value matches a pool, but you may earn nothing for a very long time. See <a href="#mining-solo-vs-pool">Solo or pool</a>.</p>
+</article>
+
+<article class="pg" id="faq-payout" data-s="faq" data-c="Pools">
+<h1>How often does the pool pay, and how do I check a missing payout?</h1>
+<p class="lead">Pools pay automatically once your balance reaches the payout threshold, which varies by pool. On Kryptex it is 1 PEARL. If a payout has not arrived, first check that you reached the threshold, then look up your address in a block explorer.</p>
+<p>Blocks found by the pool need 100 blocks to mature, about 5.4 hours, so there is a normal delay before "unconfirmed balance" becomes "payable balance".</p>
+</article>
+
+<article class="pg" id="faq-auto-exchange" data-s="faq" data-c="Pools">
+<h1>What is a pool's automatic exchange?</h1>
+<p class="lead">The pool sells the PEARL you mine on your behalf and pays you in USDT or BTC. You skip depositing and selling yourself, at the cost of letting the pool decide the exchange price and timing.</p>
+<p>The main pool publicly offering this is Kryptex. It suits miners who are bearish on the price or need steady cash flow for electricity. Miners who are bullish should receive PEARL directly.</p>
+</article>
+
+<article class="pg" id="faq-wallet" data-s="faq" data-c="Wallet and selling">
+<h1>How do I create a Pearl wallet?</h1>
+<p class="lead">Download the desktop wallet from the official GitHub repository, create a wallet, write down the 12-word seed phrase, and you get a receiving address starting with prl1p.</p>
+<p>Steps and precautions are in <a href="#wallet-create">Create a wallet</a>.</p>
+</article>
+
+<article class="pg" id="faq-mine-to-exchange" data-s="faq" data-c="Wallet and selling">
+<h1>Can I mine straight to an exchange address?</h1>
+<p class="lead">Yes. Taking <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> as the example: the PEARL deposit address is fixed, the minimum deposit is only 0.00000001 PEARL, every pool payout is credited, and funds arrive after 10 confirmations.</p>
+<ul>
+<li>Copy the address from the PEARL deposit page on <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> and use it as the wallet parameter in your miner.</li>
+<li>Let the pool send one payout and confirm it is credited before relying on the setup.</li>
+<li>Send only PEARL. Other assets sent to this address cannot be recovered.</li>
+<li>Deposits are delayed while the exchange wallet is under maintenance. Watch the announcements.</li>
+<li>For coins you plan to hold long term, mining to your own wallet is still advisable.</li>
+</ul>
+<p>Kryptex's mining guide also states that a BigONE address can be used to receive coins, which can then be traded on BigONE. Other exchanges may have a much higher minimum deposit, so check before mining directly to them. The step-by-step version is in <a href="#trade-mine-to-bigone">Mine straight to a BigONE deposit address</a>.</p>
+</article>
+
+<article class="pg" id="faq-prl-vs-pearl" data-s="faq" data-c="Wallet and selling" data-hot="1">
+<h1>Are PRL and PEARL the same coin?</h1>
+<p class="lead">Yes. PRL is Pearl's former ticker. It was changed to PEARL in October 2026 at the project's request, and holders did not need to do anything.</p>
+<p>Be aware that PRL on exchanges such as Coinbase and Binance is now a different coin, Perle. The timeline and impact are in <a href="#trade-ticker">the ticker change</a>.</p>
+</article>
+
+<article class="pg" id="faq-where-sell" data-s="faq" data-c="Wallet and selling" data-hot="1">
+<h1>Where do I sell the Pearl I mine?</h1>
+<p class="lead">On Coinbase, Kraken or <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>. All three use the ticker PEARL. The first two offer US dollar pairs, and BigONE offers PEARL/USDT.</p>
+<p>For stablecoins choose <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a>, which also has a perpetual contract with up to 50x leverage and flexible savings at 4% annualised. For fiat withdrawals choose Kraken or Coinbase. A comparison of the three is in <a href="#trade-where-to-sell">Where to sell</a>.</p>
+<p><b><a href="{{bigone_pearl_url}}" rel="sponsored noopener">Open the PEARL page on BigONE</a></b> for the current price and the trading entry.</p>
+</article>
+
+<article class="pg" id="faq-deposit-time" data-s="faq" data-c="Wallet and selling">
+<h1>How long does a Pearl deposit to an exchange take?</h1>
+<p class="lead">It depends on how many confirmations the exchange requires. Pearl produces a block about every 3 minutes, so N confirmations take roughly 3 × N minutes.</p>
+<p>For example, <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> requires 10 confirmations, about half an hour. A comparison across exchanges is in <a href="#trade-deposit">Deposits and withdrawals</a>.</p>
+</article>
+
+<article class="pg" id="faq-wrong-token" data-s="faq" data-c="Wallet and selling">
+<h1>I mixed up Pearl and Perle. What if I bought or deposited the wrong one?</h1>
+<p class="lead">A wrong purchase can simply be sold and re-bought, costing you the spread and fees. A wrong deposit generally will not go through: Pearl is its own blockchain with addresses starting with prl1, while Perle is a Solana token with a completely different address format.</p>
+<p>The real risks are two. One is searching for PRL on an exchange and buying Perle. The other is buying imitation tokens with Pearl in the name on Ethereum, Solana or Base. The latter is essentially unrecoverable.</p>
+</article>
+
+<article class="pg" id="faq-tax" data-s="faq" data-c="Wallet and selling">
+<h1>Do I have to pay tax on Pearl mining income?</h1>
+<p class="lead">Most countries treat mining proceeds as taxable income, usually valued at the market price on the day the coins are received, with a further capital gain or loss when they are later sold. The specific rules differ by country.</p>
+<p>From day one, keep a record of the time, amount and price of every pool payout. Country-by-country pages are still to be written. This site does not give tax advice.</p>
+</article>
+
+<article class="pg" id="faq-ledger" data-s="faq" data-c="Wallet and selling">
+<h1>Can I store Pearl on a Ledger or Trezor?</h1>
+<p class="lead">Not at present. Neither has an app that supports native PEARL.</p>
+<p>For long-term holding, the only option is the official desktop wallet with the seed phrase kept offline. WPRL (Wrapped PRL) can be placed in a hardware wallet, but it is a wrapped token under third-party custody, which adds a layer of counterparty risk.</p>
+</article>
+
+<article class="pg" id="faq-what-is" data-s="faq" data-c="Project">
+<h1>What is Pearl, in one sentence?</h1>
+<p class="lead">Pearl is a blockchain mined by GPUs performing AI matrix computation, launched in April 2026, with a supply of 2.1 billion issued entirely through mining.</p>
+<p>The full introduction is in <a href="#wiki-what-is">What is Pearl</a>.</p>
+</article>
+
+<article class="pg" id="faq-useful" data-s="faq" data-c="Project">
+<h1>Is "Proof of Useful Work" actually useful?</h1>
+<p class="lead">It can be by design, but in practice most mining produces no AI output. A study in November estimated that fewer than 1% of blocks corresponded to a real AI model.</p>
+<p>The protocol allows miners to use matrices from real AI workloads but does not require it, and random matrices work just as well with less effort. Usefulness depends on whether enough paid inference demand appears in future. See <a href="#wiki-controversies">Controversies</a>.</p>
+</article>
+
+<article class="pg" id="faq-supply" data-s="faq" data-c="Project">
+<h1>What is Pearl's total supply, was there a premine, and how much does the team hold?</h1>
+<p class="lead">The supply is 2.1 billion and the code contains no premine. As of November 9, the team, shareholders and the company together held about 98 million coins, around 4.6% of the supply, mined during the early low-difficulty phase.</p>
+<p>At least half of that is committed to a lock-up until around May 2027. See <a href="#wiki-tokenomics">Tokenomics</a>.</p>
+</article>
+
+<article class="pg" id="faq-halving" data-s="faq" data-c="Project">
+<h1>Does Pearl have a halving, and how does the block reward change?</h1>
+<p class="lead">There is no halving. The reward falls slightly with every block: about 3,230 PEARL at block 1, about {{reward}} PEARL now, and about 807 PEARL by the end of 2029.</p>
+<p>You can look up the reward at any height on the <a href="#network-emission">Emission curve</a> page.</p>
+</article>
+
+<article class="pg" id="faq-first-six-days" data-s="faq" data-c="Project">
+<h1>What happened with the 120 million coins mined in the first 6 days?</h1>
+<p class="lead">Mainnet launched with difficulty set to 1, so blocks came far faster than target. The first 40,000 blocks were mined in about 6 days and produced roughly 121.7 million coins. At the target pace this would have taken around 90 days.</p>
+<p>In October those coins still made up more than a third of everything mined. The official explanation is that it favoured early miners and provided resources for the team's research and development. It is not a premine at the code level, but in effect the earliest participants received a very large share.</p>
+</article>
+
+<article class="pg" id="faq-team" data-s="faq" data-c="Project">
+<h1>Who is the Pearl team, and can they be trusted?</h1>
+<p class="lead">The developer is Pearl Research Labs. Its two co-founders, Omri Weinstein and Ilan Komargodski, are cryptography and complexity theory academics with public track records.</p>
+<p>The academic background is real. Disclosure at the company level is thin, and funding is known only from unconfirmed media reports. See <a href="#wiki-team">Team</a>. Whether to trust the project is a judgement you need to make yourself, taking the <a href="#wiki-controversies">controversies</a> into account.</p>
+</article>
+
+<article class="pg" id="faq-together" data-s="faq" data-c="Project">
+<h1>What is the relationship between Together AI and Pearl?</h1>
+<p class="lead">Together AI is Pearl's only commercial partner. It offers a discounted inference endpoint subsidised by Pearl, with a discount of more than 25%.</p>
+<p>See <a href="#wiki-together-ai">Together AI partnership</a>.</p>
+</article>
+
+<article class="pg" id="faq-vs-bittensor" data-s="faq" data-c="Project">
+<h1>What is the difference between Pearl and Bittensor?</h1>
+<p class="lead">Pearl is a mined coin: plug in a card, connect to a pool, and you earn. Bittensor requires providing a service in a specific subnet and taking part in staking and ranking. The barriers and mechanics are different.</p>
+<p>The comparison table is in <a href="#wiki-vs">Compared with other coins</a>.</p>
+</article>
+
+<article class="pg" id="faq-bitcoin-fork" data-s="faq" data-c="Project">
+<h1>Is Pearl a Bitcoin fork?</h1>
+<p class="lead">In code, yes. In ledger, no. Pearl's base layer is adapted from btcd, the Go implementation of Bitcoin, and keeps the UTXO ledger structure, but it starts from its own genesis block and shares no history with Bitcoin.</p>
+<p>The main changes are replacing hash mining with matrix multiplication, switching issuance to a block-by-block decline, and using only Taproot addresses.</p>
+</article>
+
+<article class="pg" id="faq-upgrade-needed" data-s="faq" data-c="Project">
+<h1>Do I need to update my miner for the latest upgrade?</h1>
+<p class="lead">Yes. Pearl forks activate at a fixed height and are mandatory. A miner that has not been updated keeps submitting invalid shares, and you may not even notice.</p>
+<p>Make it a habit to check the miner's release page and pool announcements once a week. The thing to watch right now is the mainnet schedule for FP8. The timeline is in <a href="#network-upgrades">Upgrades and security notices</a>.</p>
+</article>
+
+<article class="pg" id="faq-security" data-s="faq" data-c="Project">
+<h1>Has Pearl had a security incident?</h1>
+<p class="lead">There is no publicly confirmed incident involving loss of funds. On October 13 an urgent security hardening release (node v1.5.0) was published with a request for all nodes to upgrade, followed by three more fix releases within a week.</p>
+<p>The project published no advisory with vulnerability details. It credited 12 reporters and the security firm Zellic.</p>
+</article>
+
+<article class="pg" id="faq-sell-pressure" data-s="faq" data-c="Project">
+<h1>Where does selling pressure on Pearl mainly come from?</h1>
+<p class="lead">Two places: roughly one million newly mined coins every day, and the 120 million early coins mined in the first six days.</p>
+<p>New output is worth about $1.5 million a day at current prices, around a third of daily trading volume, and miners must sell part of it to pay for power and rent. On an annual basis, new issuance approaches 90% of existing supply. The date around May 2027 when the lock-up commitment on half the team's holdings ends is another point to watch.</p>
+</article>
+
+<article class="pg" id="faq-fake-tokens" data-s="faq" data-c="Project">
+<h1>How do I tell real Pearl from fake tokens?</h1>
+<p class="lead">Real Pearl is its own blockchain. It has no contract address and its addresses start with prl1. Any "Pearl" that comes with an Ethereum, Solana or Base contract address is not it.</p>
+<p>On price trackers, look for <code>pearl-2</code> on CoinGecko and 41876 on CoinMarketCap. More in <a href="#wallet-security">Security and scams</a>.</p>
+</article>
+
+<article class="pg" id="sources" data-s="about" data-n="Sources and notes" data-u="/about" data-t="About This Site, Data Sources and Disclaimer">
+<h1>Sources and Notes</h1>
+<p class="lead">Pearl Miner Wiki is an independent reference for people who mine Pearl, run by an individual hashrate enthusiast. Network figures and the price are refreshed daily. Other figures carry the date they were recorded.</p>
+<h2>Data sources</h2>
+<ul>
+<li>Network data (network hashrate, block height, block reward, pool fee): the <a href="https://pool.kryptex.com/prl">Kryptex pool</a> public API, refreshed daily</li>
+<li>Price: <a href="https://big.one">BigONE</a> PEARL/USDT, refreshed daily</li>
+<li>GPU hashrates: <a href="https://whattomine.com/coins/469-prl-pearl/gpus">WhatToMine GPU table</a>, <a href="https://pearlcoinguide.com/pearl-hashrate-by-gpu/">pearlcoinguide</a>, <a href="https://redpearlminer.com/pearl-hashrate">redpearlminer</a>, <a href="https://github.com/pearlfortune/pearl-miner/blob/main/README.md">PearlFortune reference table</a></li>
+<li>Pools and miners: <a href="https://pool.kryptex.com/zh-cn/articles/pearl-mining-pools-zh-cn">Kryptex pool comparison (Chinese)</a>, <a href="https://pool.kryptex.com/articles/how-to-mine-pearl-en">Kryptex mining guide</a>, <a href="https://miningboard.com/guides/how-to-mine-pearl-coin">MiningBoard</a></li>
+<li>Project, upgrades, risks: <a href="https://pearlcoinguide.com/">pearlcoinguide</a>, <a href="https://www.datawallet.com/zh/crypto/pearl-explained">Datawallet</a>, <a href="https://hashrateindex.com/blog/pearl-prl-ai-compute-cryptocurrency/">Hashrate Index</a>, <a href="https://www.coinperps.com/learn/what-is-pearl-prl">CoinPerps</a>, <a href="https://0xarchive.io/markets/prl">0xArchive</a>, <a href="https://www.odaily.news/zh-CN/post/5211051">Odaily</a></li>
+<li>Real-machine setup notes: <a href="https://github.com/zus12873/pearl-prl-mining-guide">zus12873/pearl-prl-mining-guide</a> (WSL2, PeakMiner, command-line wallet, cash-out record)</li>
+<li>Exchange listings: <a href="https://blog.kraken.com/product/asset-listings/pearl-is-available-for-trading">Kraken announcement</a>, <a href="https://www.coincarp.com/exchange/announcement/bigone-59352496044185-bigone-lists-pearl-prl-usdt-trading/">BigONE listing announcement (republished)</a>, <a href="https://www.coincarp.com/exchange/announcement/bigone-63390600556953-announcement-on-pearl-token-ticker-/">BigONE ticker change announcement (republished)</a>, <a href="https://big.one/en/price/pearl">BigONE PEARL page</a>, <a href="https://safetrade.com/announcements/prl-to-pearl-ticker-change">SafeTrade ticker change announcement</a></li>
+</ul>
+<h2>Still to be verified</h2>
+<ul>
+<li>Fees of each pool (the Kryptex fee is read from the pool API daily, while the others still come mainly from one pool's comparison article)</li>
+<li>Dev fee and open-source status of each miner</li>
+<li>The Coinbase listing date and the November all-time high (from secondary sources)</li>
+<li>Deposit confirmations, minimum deposit and withdrawal fee on Kraken and Coinbase (<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> is confirmed)</li>
+<li>Measured hashrates for individual AMD and Intel Arc models</li>
+</ul>
+<h2>Disclaimer</h2>
+<p>This site is run by an individual hashrate enthusiast and is not an official Pearl website. Nothing here is investment, tax or legal advice. Mining returns change with difficulty and price, and figures on each page carry a date. <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> sponsors the site. Sponsorship does not influence the content.</p>
+</article>

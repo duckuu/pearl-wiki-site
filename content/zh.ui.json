@@ -100,5 +100,7 @@
   "never": "无法回本",
   "none": "无"
  },
- "yi": "亿"
+ "yi": "亿",
+ "llms_intro": "数据日期 {date}。全文见 {url}",
+ "llms_full_intro": "来源 {url} ，数据日期 {date}，生成日期 {today}。"
 }
