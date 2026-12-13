@@ -52,6 +52,8 @@ TOK = {
     'd3080': '%.1f' % byname['RTX 3080']['prl'],
     'kfee_pps': pct(data['kryptex_fee_pps']), 'kfee_solo': pct(data['kryptex_fee_solo']),
 }
+import hashlib
+VER = hashlib.md5((rd(J('static', 'site.js')) + rd(J('static', 'site.css'))).encode('utf-8')).hexdigest()[:8]
 def lp(k, text, d=2, o=0, r=0):
     # 随 BigONE 实时价格变动的数字：显示值 = k * 价格 - o。页面加载后由 site.js 刷新
     return '<span class="lp" data-k="%.8g" data-d="%d"%s%s>%s</span>' % (k, d, ' data-o="%.6g"' % o if o else '', ' data-r="%d"' % r if r else '', text)
@@ -277,7 +279,7 @@ def render(L, p):
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index,follow,max-snippet:-1">
 {ver}<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={av}">
 {ld}
 </head>
 <body>
@@ -302,10 +304,10 @@ def render(L, p):
 </main>
 </div>
 <p class="foot">{spo_foot}<br>{name} · {foot} · {upd} {today}{contact}</p>
-{extra_js}<script src="{root}assets/site.js" defer></script>
+{extra_js}<script src="{root}assets/site.js?v={av}" defer></script>
 {track}</body>
 </html>
-'''.format(hl=ui['htmllang'], root=root, lang=lang, title=esc(p['title']), desc=esc(desc), url=url, hreflang=hreflang,
+'''.format(av=VER, hl=ui['htmllang'], root=root, lang=lang, title=esc(p['title']), desc=esc(desc), url=url, hreflang=hreflang,
            ogtype='website' if p['id'] == 'home' else 'article', name=esc(name), ogl=ui['oglocale'], ver=ver, ld=jsonld(L, p), tape=tape,
            home=link(by['home']), tagline=esc(cfg['tagline'].get(lang, '')), spo_top=spo(ui['sponsor']), langsw=langsw,
            ph=esc(ui['search_ph']), none=esc(ui['search_none']), tabs=tabs, solo=' solo' if not side else '', thissec=esc(ui['this_section']),
