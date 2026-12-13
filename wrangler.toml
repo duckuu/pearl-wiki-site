@@ -1,6 +1,10 @@
-# 仅在 Cloudflare 以 Workers 方式部署时使用；以 Pages 方式部署时会被忽略。
+# Cloudflare 以 Workers 方式部署时使用。
+# 部署前先运行 build.py 生成 dist/，所以后台的 Build command 留空也能成功。
 name = "pearl-wiki-site"
 compatibility_date = "2026-11-01"
+
+[build]
+command = "python3 build.py"
 
 [assets]
 directory = "./dist"
