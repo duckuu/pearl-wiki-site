@@ -1,0 +1,7 @@
+# 仅在 Cloudflare 以 Workers 方式部署时使用；以 Pages 方式部署时会被忽略。
+name = "pearl-wiki-site"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
