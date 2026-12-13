@@ -12,7 +12,8 @@
     "url": "https://big.one",
     "logo": "assets/img/bigone-light.png",
     "logo_dark": "assets/img/bigone-dark.png",
-    "logo_suffix": "Global Exchange"
+    "logo_suffix": "Global Exchange",
+    "pearl_url": "https://big.one/en/price/pearl"
   },
   "contact_email": "",
   "verification": {

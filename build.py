@@ -52,6 +52,8 @@ TOK = {
     'd3080': '%.1f' % byname['RTX 3080']['prl'],
     'kfee_pps': pct(data['kryptex_fee_pps']), 'kfee_solo': pct(data['kryptex_fee_solo']),
 }
+TOK['bigone_url'] = cfg['sponsor']['url']
+TOK['bigone_pearl_url'] = cfg['sponsor'].get('pearl_url', cfg['sponsor']['url'])
 
 def table(cols, body, num_from=1):
     th = ''.join('<th%s>%s</th>' % (' class="n"' if i >= num_from else '', esc(c)) for i, c in enumerate(cols))

@@ -1,7 +1,7 @@
 <article class="pg" id="home" data-s="home" data-n="首页" data-u="/" data-t="Pearl (PEARL) 挖矿百科：收益、显卡算力、矿池、教程">
 <h1>Pearl (PEARL) 矿工百科</h1>
 <p class="lead">Pearl 是 2026 年 4 月 27 日上线主网的 Layer 1 公链，用 GPU 做矩阵乘法挖矿（有用工作量证明）。本站把矿工会问的问题集中在一处：能不能挖、赚不赚、怎么配、在哪卖、靠不靠谱。</p>
-<p class="note">页面顶部黑底一行的全网数据来自 Kryptex 矿池公开接口，币价来自 BigONE，每天更新一次。当前数据日期 {{date}}。</p>
+<p class="note">页面顶部黑底一行的全网数据来自 Kryptex 矿池公开接口，币价来自 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>，每天更新一次。当前数据日期 {{date}}。</p>
 <h2>从这里开始</h2>
 <ul>
 <li><a href="#mining-start">新手 10 分钟上手</a>，然后用<a href="#mining-calculator">收益计算器</a>算自己的卡</li>
@@ -42,7 +42,7 @@
 <h3>第 2 步：创建钱包，拿到收款地址</h3>
 <p>你需要一个 Pearl 地址来收币。地址是一串以 <code>prl1</code> 开头的字符，长度 63 位。有两种方式拿到地址。</p>
 <p>第一种是安装官方桌面钱包，自己保管助记词。币完全在你自己手里，适合打算长期持有的人。详细安装步骤见<a href="#wallet-create">创建钱包</a>。</p>
-<p>第二种是使用交易所的充值地址。例如在 BigONE 注册账号后，进入资产页面，选择充值，搜索 PEARL，就能看到一个固定的充值地址。矿池打过来的币会直接进入交易所账户，卖出很方便，适合挖到就卖的人。步骤见<a href="#trade-sell-guide">在 BigONE 卖出 PEARL</a>。</p>
+<p>第二种是使用交易所的充值地址。例如在 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 注册账号后，进入资产页面，选择充值，搜索 PEARL，就能看到一个固定的充值地址。矿池打过来的币会直接进入交易所账户，卖出很方便，适合挖到就卖的人。步骤见<a href="#trade-sell-guide">在 BigONE 卖出 PEARL</a>。</p>
 <p>不管用哪种，拿到地址后先复制保存到一个文本文件里，后面要用。</p>
 
 <h3>第 3 步：选择矿池</h3>
@@ -112,7 +112,7 @@ pause</pre>
 <div class="stat"><b id="o-be"></b><span>电价盈亏线 $/kWh</span></div>
 <div class="stat"><b id="o-pay"></b><span>静态回本</span></div>
 </div>
-<p class="note">默认币价取自 BigONE，每 TH/s 日产出按 Kryptex 矿池接口的全网算力和区块奖励计算，数据日期 {{date}}，都可以自己改。显卡算力预设取自 WhatToMine。静态回本假设币价和难度不变，实际难度一直在涨，只能当上限参考。</p>
+<p class="note">默认币价取自 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>，每 TH/s 日产出按 Kryptex 矿池接口的全网算力和区块奖励计算，数据日期 {{date}}，都可以自己改。显卡算力预设取自 WhatToMine。静态回本假设币价和难度不变，实际难度一直在涨，只能当上限参考。</p>
 </article>
 
 <article class="pg" id="mining-profitability" data-s="mining" data-n="当前收益" data-u="/mining/profitability" data-t="Pearl 挖矿现在赚钱吗：当前收益和历史变化">
@@ -548,7 +548,7 @@ tmux capture-pane -t pearl -p -S -40                 不进入会话，抓取最
 </ul>
 
 <h2>打款了但钱包或交易所没显示</h2>
-<p>用矿池打款记录里的交易编号到区块浏览器查询。已经上链的话，钱包没显示多半是钱包还没同步完；交易所没显示是确认数还不够，BigONE 需要 10 个确认。区块浏览器上查不到这笔交易，再去联系矿池。</p>
+<p>用矿池打款记录里的交易编号到区块浏览器查询。已经上链的话，钱包没显示多半是钱包还没同步完；交易所没显示是确认数还不够，<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 需要 10 个确认。区块浏览器上查不到这笔交易，再去联系矿池。</p>
 
 <h2>电脑变卡、死机或重启</h2>
 <ul>
@@ -666,7 +666,7 @@ bzminer -a pearl -p stratum+tcp://矿池地址:端口 -w 钱包地址/矿机名 
 <p class="lead">社区矿池费率多在 1% 到 3%。选池主要看三点：费率和结算方式、离你最近的服务器、是否需要自动兑换成 USDT 或 BTC。</p>
 <div class="tw wide"><table>
 <tr><th>矿池</th><th>费率</th><th>结算</th><th>付款</th><th>备注</th></tr>
-<tr><td>Kryptex</td><td>PPS+ {{kfee_pps}}%，SOLO {{kfee_solo}}%（矿池接口，{{date}}）；2026 年 9 月为 PPS+ 2%</td><td>PPS+、SOLO</td><td>PEARL 或 BTC/USDT/ETH/LTC</td><td>起付 1 PEARL；8 个地区节点含新加坡、香港；份额最大；BigONE 合作矿池</td></tr>
+<tr><td>Kryptex</td><td>PPS+ {{kfee_pps}}%，SOLO {{kfee_solo}}%（矿池接口，{{date}}）；2026 年 9 月为 PPS+ 2%</td><td>PPS+、SOLO</td><td>PEARL 或 BTC/USDT/ETH/LTC</td><td>起付 1 PEARL；8 个地区节点含新加坡、香港；份额最大；<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 合作矿池</td></tr>
 <tr><td>Peryn</td><td>1%</td><td>PPLNS</td><td>PEARL</td><td>份额第二，约 19%</td></tr>
 <tr><td>HeroMiners</td><td>1%</td><td>PPS+、SOLO</td><td>PEARL</td><td>多币种矿池，多地区节点</td></tr>
 <tr><td>LuckyPool</td><td>1%</td><td>PROP、SOLO</td><td>PEARL</td><td>全球节点</td></tr>
@@ -711,10 +711,10 @@ bzminer -a pearl -p stratum+tcp://矿池地址:端口 -w 钱包地址/矿机名 
 
 <h3>第 4 步：设置起付额</h3>
 <p>起付额是余额累积到多少才给你打款。在 Kryptex 上，进入个人面板的设置（Settings）可以修改，最低是 1 PEARL。修改时矿池会要求你输入矿机的 IP 地址来验证身份，防止别人拿着你的公开地址乱改设置。</p>
-<p>起付额设多少合适：如果打到自己的钱包，设低一点没有坏处，Kryptex 的打款手续费由矿池承担。如果打到交易所，要确认起付额高于交易所的最小充值额；BigONE 的最小充值额是 0.00000001 PEARL，所以没有这个顾虑。</p>
+<p>起付额设多少合适：如果打到自己的钱包，设低一点没有坏处，Kryptex 的打款手续费由矿池承担。如果打到交易所，要确认起付额高于交易所的最小充值额；<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 的最小充值额是 0.00000001 PEARL，所以没有这个顾虑。</p>
 
 <h3>第 5 步：确认到账</h3>
-<p>打款后，面板的打款记录（Payouts）里会出现一条记录和一个交易编号。把交易编号或你的地址粘贴到 Pearl 区块浏览器里，可以看到这笔转账的确认数。打到交易所的话，要等交易所要求的确认数满了才会显示在账户里，BigONE 是 10 个确认，约半小时。</p>
+<p>打款后，面板的打款记录（Payouts）里会出现一条记录和一个交易编号。把交易编号或你的地址粘贴到 Pearl 区块浏览器里，可以看到这笔转账的确认数。打到交易所的话，要等交易所要求的确认数满了才会显示在账户里，<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 是 10 个确认，约半小时。</p>
 
 <h2>长期不挖，矿池里的零头会被清掉</h2>
 <p>Kryptex 的规则是，不再活跃的地址留在矿池里的余额，90 天后会被删除。如果你打算停挖，而确认余额还不到 1 PEARL 的起付额，最好再挖一会儿把它凑够，让矿池打出来。已经打到你钱包里的币不受这条规则影响。其他矿池也有类似规定，停挖前看一眼各自的说明。</p>
@@ -859,7 +859,7 @@ curl -s "https://pool.kryptex.com/prl/api/v3/miner/workers/你的地址"</pre>
 <p>Linux 服务器、WSL 和矿机系统上没法运行桌面钱包，可以用官方的命令行钱包，功能相同，见<a href="#wallet-cli">命令行钱包</a>。</p>
 
 <h2>不想自己保管：用交易所地址</h2>
-<p>如果你挖到就卖，不打算长期持有，可以不装钱包，直接用交易所的 PEARL 充值地址收币。BigONE 的充值地址是固定的，最小充值额极低，矿池的每一笔打款都能入账。代价是币由交易所托管，账户安全取决于你的邮箱、密码和两步验证。做法见<a href="#trade-sell-guide">在 BigONE 卖出 PEARL</a>。</p>
+<p>如果你挖到就卖，不打算长期持有，可以不装钱包，直接用交易所的 PEARL 充值地址收币。<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 的充值地址是固定的，最小充值额极低，矿池的每一笔打款都能入账。代价是币由交易所托管，账户安全取决于你的邮箱、密码和两步验证。做法见<a href="#trade-sell-guide">在 BigONE 卖出 PEARL</a>。</p>
 </article>
 
 <article class="pg" id="wallet-cli" data-s="wallet" data-n="命令行钱包" data-u="/wallet/cli" data-t="Pearl 命令行钱包教程：oyster 和 prlctl 创建钱包、生成地址、查余额、转账">
@@ -964,7 +964,7 @@ done</pre>
 <p class="lead">Pearl 相关的骗局主要有四类：同名假币、假钱包和带毒矿工、索要助记词的"领币"页面、冒充官方的群和矿池。</p>
 <ul>
 <li><b>同名代币：</b>Perle（Solana 上的 PRL）、Parallel Governance、Oyster Pearl，以及 Solana、Base 上各种叫 Pearl 的代币，都不是这条链的币。</li>
-<li><b>WPRL：</b>WPRL 是 Wrapped PRL，由第三方托管发行的包装代币，不是链上原生的 PEARL。BigONE 有 WPRL/PEARL 交易对。持有它要承担托管方的风险。</li>
+<li><b>WPRL：</b>WPRL 是 Wrapped PRL，由第三方托管发行的包装代币，不是链上原生的 PEARL。<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 有 WPRL/PEARL 交易对。持有它要承担托管方的风险。</li>
 <li><b>矿工软件：</b>多数第三方矿工闭源，只从作者的发布页下载，建议放在不存钱包的机器上跑。</li>
 <li><b>助记词：</b>任何要你输入助记词才能"领取 PEARL"的页面都是骗局。</li>
 <li><b>看着像官方的服务：</b>pool.pearlresearch.ai 需要 GitHub 组织登录且没有公开条款；compute.pearlresearch.ai 的云挖矿和网页钱包未经验证。使用前自己核实。</li>
@@ -973,10 +973,10 @@ done</pre>
 
 <article class="pg" id="trade-where-to-sell" data-s="trade" data-n="在哪卖 / 在哪买" data-u="/trade/where-to-sell" data-t="挖出来的 Pearl 在哪卖：Coinbase、Kraken、BigONE 对比">
 <h1>挖出来的 Pearl 在哪卖</h1>
-<p class="lead">本站只列三家：Coinbase、Kraken 和 BigONE。前两家是美元交易对，BigONE 是 USDT 交易对，上线最早。</p>
+<p class="lead">本站只列三家：Coinbase、Kraken 和 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>。前两家是美元交易对，BigONE 是 USDT 交易对，上线最早。</p>
 <div class="tw wide"><table>
 <tr><th>交易所</th><th>代号</th><th>交易对</th><th>上线时间</th><th>适合</th></tr>
-<tr><td>BigONE</td><td>PEARL</td><td>PEARL/USDT、PEARL/USDC、WPRL/PEARL</td><td>2026-06-25 公告上线</td><td>想换成稳定币的矿工</td></tr>
+<tr><td><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a></td><td>PEARL</td><td>PEARL/USDT、PEARL/USDC、WPRL/PEARL</td><td>2026-06-25 公告上线</td><td>想换成稳定币的矿工</td></tr>
 <tr><td>Kraken</td><td>PEARL</td><td>美元交易对</td><td>2026-11-13</td><td>要出金到美元、欧元的用户</td></tr>
 <tr><td>Coinbase</td><td>PEARL</td><td>美元交易对</td><td>2026-11-13（二手来源）</td><td>美国用户</td></tr>
 </table></div>
@@ -988,18 +988,19 @@ done</pre>
 <li><b>合约。</b>有 PEARLUSDT 永续合约，最高 50 倍杠杆，1 张等于 1 PEARL。想锁定币价的矿工可以用它对冲未来产出，参数和用法见<a href="#trade-perps">PEARL 永续合约</a>。没有借币。</li>
 <li><b>活期理财。</b>稳健理财里有 PEARL 活期产品，年化 4%，1 PEARL 起，可以开启自动参与，挖到的币暂时不卖时可以放进去。</li>
 <li><b>矿池直接打款。</b>PEARL 充值地址固定不变，可以填进矿工软件直接收矿池打款。最小充值额是 0.00000001 PEARL，矿池的任何一笔正常打款都会入账。</li>
-<li><b>合作矿池。</b>Kryptex 矿池是 BigONE 的合作方。Kryptex 的 Pearl 挖矿教程写明 Pearl 可以在 BigONE 交易，也可以使用 BigONE 的充值地址作为挖矿收款地址。</li>
-<li><b>活动。</b>不定期有面向 PEARL 充值的活动，例如 2026 年 12 月 1 日至 7 日的充值 PEARL 送 NOCK。当前活动以 BigONE 公告为准。</li>
+<li><b>合作矿池。</b>Kryptex 矿池是 <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 的合作方。Kryptex 的 Pearl 挖矿教程写明 Pearl 可以在 BigONE 交易，也可以使用 BigONE 的充值地址作为挖矿收款地址。</li>
+<li><b>活动。</b>不定期有面向 PEARL 充值的活动，例如 2026 年 12 月 1 日至 7 日的充值 PEARL 送 NOCK。当前活动以 <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 公告为准。</li>
 <li><b>充提参数。</b>充值 10 个确认到账，约半小时；最小充值 0.00000001 PEARL；提现手续费 0.02 PEARL。</li>
 <li><b>现货手续费。</b>0.2%，达到 VIP 4 后降到 0.1%。</li>
 </ul>
+<p><b><a href="{{bigone_pearl_url}}" rel="sponsored noopener">打开 BigONE 的 PEARL 页面</a></b>，查看当前价格和交易入口。</p>
 <h2>卖币前核对三件事</h2>
 <ol>
 <li>代号：三家的代号都是 PEARL。搜到 PRL 的话，那是另一个币 Perle。见<a href="#trade-ticker">代号说明</a>。</li>
 <li>网络：只走 Pearl 原生链，地址以 <code>prl1</code> 开头。</li>
 <li>先小额试充一笔，到账后再转大额。</li>
 </ol>
-<p class="note">本站由个人算力爱好者运营。BigONE 为本站赞助方（赞助位示例），内容独立。</p>
+<p class="note">本站由个人算力爱好者运营。<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 为本站赞助方（赞助位示例），内容独立。</p>
 </article>
 
 <article class="pg" id="trade-sell-guide" data-s="trade" data-n="在 BigONE 卖出 PEARL" data-u="/trade/how-to-sell-on-bigone" data-t="怎么把挖到的 Pearl 卖掉：BigONE 充值、卖出 PEARL/USDT、提现全流程">
@@ -1019,9 +1020,10 @@ done</pre>
 </table></div>
 <p class="note">以上于 2026-12-12 确认。</p>
 
+<p><b><a href="{{bigone_pearl_url}}" rel="sponsored noopener">打开 BigONE 的 PEARL 页面</a></b>，查看当前价格和交易入口。</p>
 <h3>第 1 步：注册并完成安全设置</h3>
 <ol>
-<li>在 BigONE 官网或 App 用邮箱或手机号注册。</li>
+<li>在 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 官网或 App 用邮箱或手机号注册。</li>
 <li>按提示完成身份验证。</li>
 <li>在安全设置里开启两步验证（2FA）。没有开启两步验证通常无法提现，而且这是保护账户最有效的一道措施，建议注册后马上做。</li>
 </ol>
@@ -1054,20 +1056,20 @@ done</pre>
 
 <h3>第 5 步：提走 USDT，或者留在平台</h3>
 <p>要把 USDT 转到别处，进入"资产"，点"提现"，选择 USDT，选择网络，填入对方地址和数量，通过两步验证后提交。网络一定要和收款方支持的网络一致，选错网络币会丢失。USDT 走 TRC-20 网络的提现费通常远低于以太坊网络，具体费用以提现页显示的为准。</p>
-<p>如果暂时不卖，BigONE 的稳健理财里有 PEARL 活期产品，年化 4%，1 PEARL 起，随存随取，可以开启自动参与。</p>
+<p>如果暂时不卖，<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 的稳健理财里有 PEARL 活期产品，年化 4%，1 PEARL 起，随存随取，可以开启自动参与。</p>
 
 <h2>想锁定币价：用合约对冲</h2>
-<p>矿工的收入是未来陆续挖到的币，币价下跌时收入会缩水。BigONE 有 PEARLUSDT 永续合约，1 张等于 1 PEARL。有经验的矿工会按未来一段时间的预计产量开等量的空单，这样币价下跌时合约的盈利可以弥补卖币少收的部分。</p>
+<p>矿工的收入是未来陆续挖到的币，币价下跌时收入会缩水。<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 有 PEARLUSDT 永续合约，1 张等于 1 PEARL。有经验的矿工会按未来一段时间的预计产量开等量的空单，这样币价下跌时合约的盈利可以弥补卖币少收的部分。</p>
 <p>合约带杠杆，操作不当会爆仓亏光保证金，不熟悉的读者不要轻易尝试，更不要用高杠杆。合约参数和链上合约的对比见<a href="#trade-perps">PEARL 永续合约</a>。</p>
 
 <h2>其他交易所</h2>
 <p>Coinbase 和 Kraken 也可以卖出 PEARL，它们提供美元交易对，适合需要直接提现到银行账户的用户，流程大同小异。三家的对比见<a href="#trade-where-to-sell">在哪卖</a>。</p>
-<p class="note">本站由个人算力爱好者运营，BigONE 为本站赞助方，内容独立。交易有风险，本页不构成投资建议。</p>
+<p class="note">本站由个人算力爱好者运营，<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 为本站赞助方，内容独立。交易有风险，本页不构成投资建议。</p>
 </article>
 
 <article class="pg" id="trade-perps" data-s="trade" data-n="PEARL 永续合约" data-u="/trade/perpetual-futures" data-t="PEARL 永续合约在哪交易：BigONE 合约参数、链上合约一览和矿工对冲方法">
 <h1>PEARL 永续合约：BigONE 参数和链上合约一览</h1>
-<p class="lead">永续合约让你在不持有 PEARL 的情况下做多或做空，矿工主要用它来锁定未来产出的卖价。中心化交易所里 BigONE 提供 PEARLUSDT 永续合约，最高 50 倍杠杆；链上有 Hyperliquid、Lighter 和 Aster 三个市场，杠杆上限只有 2 到 3 倍。这一页列出各家的参数，并说明矿工怎么用合约对冲。</p>
+<p class="lead">永续合约让你在不持有 PEARL 的情况下做多或做空，矿工主要用它来锁定未来产出的卖价。中心化交易所里 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 提供 PEARLUSDT 永续合约，最高 50 倍杠杆；链上有 Hyperliquid、Lighter 和 Aster 三个市场，杠杆上限只有 2 到 3 倍。这一页列出各家的参数，并说明矿工怎么用合约对冲。</p>
 
 <h2>永续合约是什么</h2>
 <p>现货是一手交钱一手交币。合约不交割币，买卖双方只结算价差：你开空单之后币价下跌，合约账户就盈利；币价上涨，合约账户就亏损。永续合约没有到期日，可以一直持有。</p>
@@ -1089,7 +1091,7 @@ done</pre>
 <tr><td>基础风险限额</td><td>300,000 USDT</td><td>仓位超过这个规模后，保证金要求逐步提高</td></tr>
 <tr><td>自动减仓</td><td>启用</td><td>极端行情下，盈利方的仓位可能被系统按规则减掉一部分</td></tr>
 </table></div>
-<p class="note">参数取自 BigONE 合约说明书，2026-12-12。实时的资金费率、标记价格和未平仓量请在 BigONE 合约页面查看。</p>
+<p class="note">参数取自 <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 合约说明书，2026-12-12。实时的资金费率、标记价格和未平仓量请在 BigONE 合约页面查看。</p>
 
 <h3>在 BigONE 开一张空单的步骤</h3>
 <ol>
@@ -1123,7 +1125,7 @@ done</pre>
 <tr><td>资金托管</td><td>交易所</td><td>智能合约，自己掌握私钥</td></tr>
 <tr><td>和卖币的衔接</td><td>挖到的币充进来就能卖现货、平合约，在同一个账户里完成</td><td>链上没有 PEARL 现货，平仓和卖币要在两个地方操作</td></tr>
 </table></div>
-<p>对矿工来说，如果币本来就打到 BigONE 卖，在同一个平台上做对冲最省事，现货和合约之间划转不需要等链上确认。习惯自己保管资金、只想用低杠杆的人可以选链上市场。</p>
+<p>对矿工来说，如果币本来就打到 <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 卖，在同一个平台上做对冲最省事，现货和合约之间划转不需要等链上确认。习惯自己保管资金、只想用低杠杆的人可以选链上市场。</p>
 
 <h2>矿工怎么用合约对冲</h2>
 <p>假设你有一张 RTX 4090，按现在的难度每天大约挖 3.3 枚，未来 30 天预计挖出约 98 枚。你担心这一个月里币价下跌，可以这样做：</p>
@@ -1141,7 +1143,7 @@ done</pre>
 <li>资金费率可能长时间为负，这种情况下持有空单需要持续付费，对冲是有成本的。</li>
 <li>链上合约另有智能合约风险和预言机风险。Hyperliquid 上的 io:PRL 由第三方部署并提供价格。</li>
 </ul>
-<p class="note">本站由个人算力爱好者运营，BigONE 为本站赞助方，内容独立。本页不构成投资建议。</p>
+<p class="note">本站由个人算力爱好者运营，<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 为本站赞助方，内容独立。本页不构成投资建议。</p>
 </article>
 
 <article class="pg" id="trade-ticker" data-s="trade" data-n="代号改名：PRL 到 PEARL" data-u="/trade/ticker-prl-vs-pearl" data-t="Pearl 代号从 PRL 改为 PEARL：时间、原因和对持币人的影响">
@@ -1151,7 +1153,7 @@ done</pre>
 <tr><th>时间</th><th>事件</th></tr>
 <tr><td>2026-10-18</td><td>SafeTrade 应项目方要求完成更名，交易对短暂停机几分钟</td></tr>
 <tr><td>2026-10-19</td><td>Ourbit 公告现货和合约代号由 PRL 改为 PEARL</td></tr>
-<tr><td>2026-10-19</td><td>BigONE 发布更名公告，交易对改为 PEARL/USDT 和 WPRL/PEARL</td></tr>
+<tr><td>2026-10-19</td><td><a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 发布更名公告，交易对改为 PEARL/USDT 和 WPRL/PEARL</td></tr>
 <tr><td>2026-10-23 起</td><td>Gate、Kraken、Coinbase、MEXC 陆续上线，直接使用 PEARL</td></tr>
 </table></div>
 <h2>为什么改</h2>
@@ -1159,36 +1161,36 @@ done</pre>
 <h2>对持币人的影响</h2>
 <ul>
 <li>链上资产不受影响，不需要任何兑换操作。钱包地址仍以 <code>prl1</code> 开头。</li>
-<li>BigONE：只改代号和交易对名称，余额不变，用户无需操作。迁移期间充提和交易暂停约两小时，未成交挂单被自动撤销，之后以 PEARL 恢复。</li>
+<li><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a>：只改代号和交易对名称，余额不变，用户无需操作。迁移期间充提和交易暂停约两小时，未成交挂单被自动撤销，之后以 PEARL 恢复。</li>
 <li>使用交易所 API 或自动卖币脚本的矿工需要把交易对从 PRL 改成 PEARL，旧代号的交易对已不再使用。</li>
 </ul>
 <h2>哪里还会看到 PRL</h2>
 <div class="tw wide"><table>
 <tr><th>场所</th><th>写法</th><th>说明</th></tr>
-<tr><td>BigONE、Kraken、Coinbase、Gate、MEXC、SafeTrade</td><td>PEARL</td><td>就是 Pearl</td></tr>
+<tr><td><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a>、Kraken、Coinbase、Gate、MEXC、SafeTrade</td><td>PEARL</td><td>就是 Pearl</td></tr>
 <tr><td>WhatToMine 等矿业数据站</td><td>部分页面和网址仍写 PRL</td><td>指的是 Pearl，尚未跟着改</td></tr>
 <tr><td>部分矿池和矿工软件的币种名</td><td>可能仍写 PRL</td><td>指的是 Pearl</td></tr>
 <tr><td>Coinbase、Binance、Bybit 上的 PRL</td><td>PRL</td><td>是 Perle，另一个币</td></tr>
-<tr><td>WPRL</td><td>WPRL</td><td>Wrapped PRL，第三方托管的包装代币，名称未变；BigONE 有 WPRL/PEARL 交易对</td></tr>
+<tr><td>WPRL</td><td>WPRL</td><td>Wrapped PRL，第三方托管的包装代币，名称未变；<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 有 WPRL/PEARL 交易对</td></tr>
 </table></div>
 <p>Pearl 和 Perle 价格相差几十倍（11 月 26 日 Perle 约 0.067 美元，Pearl 约 1.96 美元）。判断方法：Pearl 是独立公链，没有合约地址，充值地址以 <code>prl1</code> 开头。</p>
 </article>
 
 <article class="pg" id="trade-deposit" data-s="trade" data-n="充值和提币" data-u="/trade/deposit-withdraw" data-t="Pearl 充值提币：确认数、到账时间、手续费、成熟期">
 <h1>充值和提币</h1>
-<p class="lead">Pearl 目标 194 秒出一个块。充到 BigONE 需要 10 个确认，约半小时到账，提现手续费 0.02 PEARL。新挖出的币要先等 100 个区块（约 5.4 小时）成熟才能转出。</p>
+<p class="lead">Pearl 目标 194 秒出一个块。充到 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 需要 10 个确认，约半小时到账，提现手续费 0.02 PEARL。新挖出的币要先等 100 个区块（约 5.4 小时）成熟才能转出。</p>
 <div class="tw wide"><table>
 <tr><th>交易所</th><th class="n">充值确认数</th><th class="n">约到账时间</th><th class="n">最小充值</th><th class="n">提现手续费</th></tr>
-<tr><td>BigONE</td><td class="n">10</td><td class="n">约 32 分钟</td><td class="n">0.00000001 PEARL</td><td class="n">0.02 PEARL</td></tr>
+<tr><td><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a></td><td class="n">10</td><td class="n">约 32 分钟</td><td class="n">0.00000001 PEARL</td><td class="n">0.02 PEARL</td></tr>
 <tr><td>Kraken</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td></tr>
 <tr><td>Coinbase</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td></tr>
 </table></div>
 <ul>
 <li>矿池打款给你的是已成熟的币，可以直接转。solo 挖到的块，奖励要等 100 个区块。</li>
-<li>BigONE 的 PEARL 充值地址固定不变。低于最小充值额的充值不会入账，也无法退回。</li>
+<li><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 的 PEARL 充值地址固定不变。低于最小充值额的充值不会入账，也无法退回。</li>
 <li>不要向 PEARL 充值地址充任何其他资产，否则无法找回。</li>
 </ul>
-<p class="note">BigONE 数据于 2026-12-12 确认。到账时间按目标出块间隔估算，实际出块略快。</p>
+<p class="note"><a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 数据于 2026-12-12 确认。到账时间按目标出块间隔估算，实际出块略快。</p>
 </article>
 
 <article class="pg" id="trade-price" data-s="trade" data-n="价格和市值" data-u="/trade/price" data-t="Pearl (PEARL) 价格、市值、流通量和历史高低点">
@@ -1202,7 +1204,7 @@ done</pre>
 <tr><td>2026-11-23</td><td>历史高点（二手来源，待核）</td><td class="n">约 2.48</td></tr>
 <tr><td>2026-12-11</td><td>快照</td><td class="n">1.54</td></tr>
 </table></div>
-<p>看市值时注意流通量口径：10 月初不同数据源的流通量相差约 6,300 万枚，原因未明。合约市场方面，BigONE 有 PEARLUSDT 永续合约，链上有 Hyperliquid、Lighter、Aster 三个市场，杠杆和深度差别很大，见<a href="#trade-perps">PEARL 永续合约</a>。</p>
+<p>看市值时注意流通量口径：10 月初不同数据源的流通量相差约 6,300 万枚，原因未明。合约市场方面，<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 有 PEARLUSDT 永续合约，链上有 Hyperliquid、Lighter、Aster 三个市场，杠杆和深度差别很大，见<a href="#trade-perps">PEARL 永续合约</a>。</p>
 </article>
 
 <article class="pg" id="wiki-what-is" data-s="wiki" data-n="Pearl 是什么" data-u="/wiki/what-is-pearl" data-t="Pearl 是什么：一文看懂 PEARL 和有用工作量证明">
@@ -1274,7 +1276,7 @@ done</pre>
 <tr><td>2026-05-15</td><td>Together AI 合作公布</td></tr>
 <tr><td>2026 年 5 月下旬</td><td>GPU 挖矿热，租卡套利盛行</td></tr>
 <tr><td>2026-06-12</td><td>MoE 硬分叉</td></tr>
-<tr><td>2026-06-25</td><td>BigONE 公告上线 Pearl 现货</td></tr>
+<tr><td>2026-06-25</td><td><a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 公告上线 Pearl 现货</td></tr>
 <tr><td>2026-07-23</td><td>币价低点约 0.14 美元</td></tr>
 <tr><td>2026-08-11</td><td>区块 99,000 硬分叉</td></tr>
 <tr><td>2026-09-14</td><td>FP8 升级方案公布</td></tr>
@@ -1530,9 +1532,9 @@ done</pre>
 
 <article class="pg" id="faq-mine-to-exchange" data-s="faq" data-c="钱包和卖币">
 <h1>能直接挖到交易所地址吗</h1>
-<p class="lead">可以。以 BigONE 为例：PEARL 充值地址固定不变，最小充值额只有 0.00000001 PEARL，矿池的每一笔打款都能入账，10 个确认后到账。</p>
+<p class="lead">可以。以 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 为例：PEARL 充值地址固定不变，最小充值额只有 0.00000001 PEARL，矿池的每一笔打款都能入账，10 个确认后到账。</p>
 <ul>
-<li>在 BigONE 的 PEARL 充值页复制地址，填进矿工软件的钱包参数。</li>
+<li>在 <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 的 PEARL 充值页复制地址，填进矿工软件的钱包参数。</li>
 <li>先让矿池打一笔，确认入账后再长期使用。</li>
 <li>只充 PEARL。向这个地址充其他资产无法找回。</li>
 <li>交易所钱包维护期间充值会延迟，留意公告。</li>
@@ -1549,14 +1551,15 @@ done</pre>
 
 <article class="pg" id="faq-where-sell" data-s="faq" data-c="钱包和卖币" data-hot="1">
 <h1>挖出来的 Pearl 在哪卖</h1>
-<p class="lead">Coinbase、Kraken 或 BigONE，三家的代号都是 PEARL。前两家是美元交易对，BigONE 是 PEARL/USDT。</p>
-<p>要稳定币选 BigONE（另有最高 50 倍的永续合约和年化 4% 的活期理财），要法币出金选 Kraken 或 Coinbase。三家的对比见<a href="#trade-where-to-sell">在哪卖</a>。</p>
+<p class="lead">Coinbase、Kraken 或 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a>，三家的代号都是 PEARL。前两家是美元交易对，BigONE 是 PEARL/USDT。</p>
+<p>要稳定币选 <a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a>（另有最高 50 倍的永续合约和年化 4% 的活期理财），要法币出金选 Kraken 或 Coinbase。三家的对比见<a href="#trade-where-to-sell">在哪卖</a>。</p>
+<p><b><a href="{{bigone_pearl_url}}" rel="sponsored noopener">打开 BigONE 的 PEARL 页面</a></b>，查看当前价格和交易入口。</p>
 </article>
 
 <article class="pg" id="faq-deposit-time" data-s="faq" data-c="钱包和卖币">
 <h1>Pearl 充到交易所要多久到账</h1>
 <p class="lead">取决于交易所要求的确认数。Pearl 大约 3 分钟一个块，要求 N 个确认就是约 3×N 分钟。</p>
-<p>例如 BigONE 要求 10 个确认，约半小时。各家对比见<a href="#trade-deposit">充值和提币</a>。</p>
+<p>例如 <a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 要求 10 个确认，约半小时。各家对比见<a href="#trade-deposit">充值和提币</a>。</p>
 </article>
 
 <article class="pg" id="faq-wrong-token" data-s="faq" data-c="钱包和卖币">
@@ -1673,10 +1676,10 @@ done</pre>
 <li>各矿池费率（Kryptex 的费率每天从矿池接口读取，其余仍主要来自一家矿池的对比文章）</li>
 <li>各矿工软件的抽水比例和开源情况</li>
 <li>Coinbase 上线日期和 11 月历史高点（来自二手来源）</li>
-<li>Kraken、Coinbase 的充值确认数、最小充值、提币费（BigONE 已确认）</li>
+<li>Kraken、Coinbase 的充值确认数、最小充值、提币费（<a href="{{bigone_pearl_url}}" rel="sponsored noopener">BigONE</a> 已确认）</li>
 <li>AMD、Intel Arc 各型号的实测算力</li>
 </ul>
 <h2>声明</h2>
-<p>本站由个人算力爱好者运营，内容不构成投资、税务或法律意见。挖矿收益随难度和币价变化，页面数字均标注日期。BigONE 为赞助方（示例位），赞助不影响内容。</p>
+<p>本站由个人算力爱好者运营，内容不构成投资、税务或法律意见。挖矿收益随难度和币价变化，页面数字均标注日期。<a href="{{bigone_url}}" rel="sponsored noopener">BigONE</a> 为赞助方（示例位），赞助不影响内容。</p>
 <p class="note">上线时还需要：/sitemap.xml、/llms.txt（给 AI 搜索的纯文本摘要）、每页的 FAQPage 结构化数据、英文版。</p>
 </article>
