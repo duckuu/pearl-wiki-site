@@ -1,0 +1,27 @@
+{
+  "site_url": "https://pearlwiki.com",
+  "site_name": {
+    "zh": "Pearl 矿工百科"
+  },
+  "tagline": {
+    "zh": "PEARL 挖矿资料库"
+  },
+  "default_lang": "zh",
+  "sponsor": {
+    "name": "BigONE Global Exchange",
+    "url": "https://big.one",
+    "logo": "assets/img/bigone-light.png",
+    "logo_dark": "assets/img/bigone-dark.png",
+    "logo_suffix": "Global Exchange"
+  },
+  "contact_email": "",
+  "verification": {
+    "google": "",
+    "bing": "",
+    "yandex": ""
+  },
+  "analytics": {
+    "cloudflare_token": "",
+    "ga4_id": ""
+  }
+}

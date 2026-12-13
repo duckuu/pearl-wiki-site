@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "price_usd": 1.63,
+  "price_source": "BigONE PEARL/USDT",
+  "net_hashrate": 96816025353623550000,
+  "height": 155995,
+  "block_reward": 2100.79268037,
+  "block_time": 194,
+  "kryptex_fee_pps": 0.03,
+  "kryptex_fee_solo": 0.01,
+  "kryptex_minpay": 1.0,
+  "stale": false
+}

@@ -1,0 +1,1682 @@
+<article class="pg" id="home" data-s="home" data-n="首页" data-u="/" data-t="Pearl (PEARL) 挖矿百科：收益、显卡算力、矿池、教程">
+<h1>Pearl (PEARL) 矿工百科</h1>
+<p class="lead">Pearl 是 2026 年 4 月 27 日上线主网的 Layer 1 公链，用 GPU 做矩阵乘法挖矿（有用工作量证明）。本站把矿工会问的问题集中在一处：能不能挖、赚不赚、怎么配、在哪卖、靠不靠谱。</p>
+<p class="note">页面顶部黑底一行的全网数据来自 Kryptex 矿池公开接口，币价来自 BigONE，每天更新一次。当前数据日期 {{date}}。</p>
+<h2>从这里开始</h2>
+<ul>
+<li><a href="#mining-start">新手 10 分钟上手</a>，然后用<a href="#mining-calculator">收益计算器</a>算自己的卡</li>
+<li><a href="#hardware-ranking">显卡算力和能效排行</a></li>
+<li><a href="#trade-ticker">代号改成 PEARL 是怎么回事</a>，再看<a href="#trade-where-to-sell">挖出来在哪卖</a></li>
+<li><a href="#faq-fp8">FP8 升级后 30/40 系显卡还能不能挖</a></li>
+</ul>
+<h2>热门问答</h2>
+<ul class="ql" id="hot"></ul>
+<h2>全站目录</h2>
+<div id="dir" class="dir wide"></div>
+</article>
+
+<article class="pg" id="mining-start" data-s="mining" data-n="新手完整教程" data-u="/mining/start" data-t="怎么挖 Pearl (PEARL)：从零开始的完整新手教程，含每一步配置">
+<h1>从零开始挖 Pearl：完整新手教程</h1>
+<p class="lead">这篇教程面向第一次挖矿的人。你只需要一台装了 Nvidia RTX 显卡的 Windows 电脑，按顺序做完下面八步，大约一个小时后就能在矿池页面上看到自己的算力，第二天就能收到第一笔 PEARL。</p>
+
+<h2>开始之前：你需要准备什么</h2>
+<p>挖 Pearl 不需要专门的矿机，一台普通的游戏电脑就可以。动手之前先对照下面这张清单，缺哪样先补哪样，免得做到一半卡住。</p>
+<div class="tw wide"><table>
+<tr><th>项目</th><th>要求</th><th>说明</th></tr>
+<tr><td>显卡</td><td>Nvidia RTX 20 系或更新</td><td>RTX 30 系以上效果更好。GTX 系列不能挖。AMD RX 6000 系和 Intel Arc 也能挖，但软件不同，本文以 Nvidia 为例</td></tr>
+<tr><td>系统</td><td>Windows 10 或 11，64 位</td><td>多卡矿机建议用 HiveOS，见<a href="#mining-hiveos">HiveOS 教程</a></td></tr>
+<tr><td>显卡驱动</td><td>更新到最新版</td><td>驱动太旧是矿工软件一打开就闪退的常见原因</td></tr>
+<tr><td>网络</td><td>稳定即可</td><td>挖矿几乎不占带宽，但断网就没有收益</td></tr>
+<tr><td>电源和散热</td><td>电源留有余量，机箱通风良好</td><td>显卡会长时间满载运行，这和打游戏时断时续的负载不一样</td></tr>
+<tr><td>时间</td><td>约 1 小时</td><td>其中一半时间是等待下载和等矿池显示数据</td></tr>
+</table></div>
+<p>还要提前想清楚一件事：电费。显卡满载时一张 RTX 4090 的功耗在 300 到 400 瓦之间，一天大约 8 度电。电价高的地区可能挖到的币不够付电费。可以先在<a href="#mining-calculator">收益计算器</a>里填上自己的显卡和电价看一眼，再决定要不要继续。</p>
+
+<h2>整个流程是怎样的</h2>
+<p>挖矿这件事可以拆成四个角色。你的显卡负责计算；矿工软件指挥显卡计算并把结果交出去；矿池把很多人的算力合在一起去找区块，找到后按每个人的贡献分币；钱包是你收币的地方。你要做的就是把这四样东西接起来：在矿工软件里填上矿池的地址和你自己钱包的地址，然后让它跑起来。</p>
+
+<h3>第 1 步：确认显卡并更新驱动</h3>
+<p>在桌面上右键点击"此电脑"，选择"管理"，打开"设备管理器"，展开"显示适配器"，就能看到显卡型号。型号以 RTX 开头、数字是 20、30、40 或 50 开头的四位数，就可以挖。</p>
+<p>接着更新驱动。打开 Nvidia 官网的驱动下载页，选择自己的显卡型号，下载最新的驱动并安装，装完重启电脑。如果电脑上有 GeForce Experience 或 Nvidia App，也可以直接在里面点更新。</p>
+
+<h3>第 2 步：创建钱包，拿到收款地址</h3>
+<p>你需要一个 Pearl 地址来收币。地址是一串以 <code>prl1</code> 开头的字符，长度 63 位。有两种方式拿到地址。</p>
+<p>第一种是安装官方桌面钱包，自己保管助记词。币完全在你自己手里，适合打算长期持有的人。详细安装步骤见<a href="#wallet-create">创建钱包</a>。</p>
+<p>第二种是使用交易所的充值地址。例如在 BigONE 注册账号后，进入资产页面，选择充值，搜索 PEARL，就能看到一个固定的充值地址。矿池打过来的币会直接进入交易所账户，卖出很方便，适合挖到就卖的人。步骤见<a href="#trade-sell-guide">在 BigONE 卖出 PEARL</a>。</p>
+<p>不管用哪种，拿到地址后先复制保存到一个文本文件里，后面要用。</p>
+
+<h3>第 3 步：选择矿池</h3>
+<p>新手建议直接选一个大矿池，收益稳定，教程也多。选的时候主要看三点：手续费（多数是 1%）、有没有离你近的服务器、最低打款金额是多少。几个常见矿池的对比见<a href="#pools-compare">矿池对比</a>。</p>
+<p>本文后面的命令以 Kryptex 矿池为例，因为它有亚洲服务器（新加坡、香港），最低打款只要 1 PEARL。它的 PPS+ 模式费率目前是 {{kfee_pps}}%，比一些小矿池高，换来的是每天收益平稳。换成别的矿池，只需要替换命令里的矿池地址和端口，其余完全一样。怎么在矿池网站上查看收益、设置打款，见<a href="#pools-connect">连接矿池和查看收益</a>。</p>
+
+<h3>第 4 步：下载矿工软件</h3>
+<p>Nvidia 显卡最常用的是 SRBMiner-MULTI。只从作者 doktor83 在 GitHub 上的发布页下载，页面最上方标着 Latest 的就是最新版，Windows 用户下载文件名里带 win64 的 zip 压缩包。不要从网盘、论坛附件或聊天群里下载，那些版本可能被人改过。</p>
+<p>下载时杀毒软件和 Windows 安全中心大概率会报警甚至直接删除文件。这是因为矿工软件常被木马捆绑，杀毒软件对所有矿工程序一律报警，并不代表你下载的文件有问题。处理方法是：先暂时关闭实时防护，下载并解压，然后把解压出来的文件夹加入杀毒软件的排除项，再重新打开实时防护。</p>
+<p>解压位置有讲究：路径里不要有中文和空格，例如放在 <code>D:\miner\srbminer</code> 这样的位置。路径带中文是软件闪退的另一个常见原因。</p>
+
+<h3>第 5 步：创建启动文件</h3>
+<p>矿工软件没有图形界面，要靠一个 .bat 文件告诉它连哪个矿池、把币打到哪个地址。</p>
+<p>打开刚才解压的文件夹，在空白处右键，新建一个文本文档，把下面这行命令粘贴进去：</p>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet 你的钱包地址.矿机名
+pause</pre>
+<p>把"你的钱包地址"换成第 2 步拿到的地址，"矿机名"换成你给这台电脑起的名字，只能用英文字母和数字，不能有空格，例如 <code>home4090</code>。地址和矿机名之间是一个英文句点。最后一行 <code>pause</code> 的作用是万一程序出错，窗口不会立刻关掉，你能看到报错信息。</p>
+<p>保存后把文件名从"新建文本文档.txt"改成 <code>start.bat</code>。如果看不到 .txt 后缀，在文件夹窗口上方的"查看"菜单里勾选"文件扩展名"。改名时系统会提示可能导致文件不可用，点"是"。</p>
+<p>各个参数的含义和其他系统的写法，见 <a href="#mining-windows">Windows 详细配置</a>。</p>
+
+<h3>第 6 步：启动并确认在正常工作</h3>
+<p>右键点击 <code>start.bat</code>，选择"以管理员身份运行"。如果防火墙弹窗询问是否允许联网，点允许。</p>
+<p>会出现一个黑色的命令行窗口。正常情况下，几秒钟内它会显示已连接矿池，随后开始滚动显示每张显卡的算力，单位是 TH/s，并不时出现份额被接受的提示。看到算力数字和被接受的份额，就说明已经在挖了。</p>
+<p>如果窗口一闪就没了，或者一直报错，先不要着急，去<a href="#mining-troubleshooting">故障排查</a>按现象对照。最常见的三个原因是驱动太旧、路径有中文、虚拟内存太小。</p>
+
+<h3>第 7 步：在矿池网站上查看算力</h3>
+<p>打开矿池的 Pearl 页面，把你的钱包地址粘贴到搜索框里回车，就能进入你的个人面板。刚开始挖的时候面板是空的，一般要等 10 到 15 分钟才会显示数据。</p>
+<p>面板上有两个算力数字值得关注。一个是当前算力，波动很大，不用太在意；另一个是 24 小时平均算力，这个才是真正决定你收益的数字，应该和矿工软件窗口里显示的差不多。如果低很多，说明有份额被拒绝或者过期，见故障排查。</p>
+
+<h3>第 8 步：降低功耗</h3>
+<p>确认能正常挖之后，再花十分钟调一下显卡。Pearl 这个算法主要用显卡核心，对显存频率不敏感，所以可以把功耗上限压下来而算力几乎不掉。同样一张卡，调过和没调过，电费可以差两三成。具体做法见<a href="#hardware-overclock">超频和降功耗</a>。</p>
+
+<h2>币什么时候到账</h2>
+<p>矿池会在你的余额达到最低打款金额后自动打款。以 Kryptex 为例，每小时检查一次，最低 1 PEARL，手续费由矿池承担。一张 RTX 4090 一天大约挖 3 枚，所以开挖后半天左右就能收到第一笔。</p>
+<p>币到了钱包或交易所之后怎么换成钱，见<a href="#trade-sell-guide">在 BigONE 卖出 PEARL</a>。</p>
+
+<h2>新手最容易踩的坑</h2>
+<ul>
+<li><b>地址填错。</b>币会打到别人那里，找不回来。粘贴后核对开头的 <code>prl1</code> 和最后四位。</li>
+<li><b>矿工软件长期不更新。</b>Pearl 上线以来已经有过四次强制升级，每次升级后旧版软件提交的结果全部作废，而窗口里看起来一切正常。每周看一次软件发布页和矿池公告。</li>
+<li><b>把助记词存在电脑里或拍照。</b>矿工软件大多不开源，助记词要和挖矿的电脑隔离，抄在纸上。</li>
+<li><b>只看币数不算电费。</b>每个月对一次账：挖到的币按卖出价折算，减去这台机器的电费。</li>
+<li><b>买了错误的币。</b>大交易所上代号为 PRL 的是另一个项目 Perle，Pearl 的代号是 PEARL，见<a href="#trade-ticker">代号说明</a>。</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-calculator" data-s="mining" data-n="收益计算器" data-u="/mining/calculator" data-t="Pearl 挖矿收益计算器：按算力、功耗、电价算日利润">
+<h1>Pearl 挖矿收益计算器</h1>
+<p class="lead">填入算力、功耗和电价，得到每天挖多少 PEARL、扣掉电费和手续费后的利润，以及你的电价盈亏线。</p>
+<div class="grid form wide">
+<div><label for="c-gpu">显卡预设</label><select id="c-gpu"></select></div>
+<div><label for="c-n">数量</label><input id="c-n" type="number" value="1" min="1"></div>
+<div><label for="c-h">单卡算力 TH/s</label><input id="c-h" type="number" value="330"></div>
+<div><label for="c-w">单卡功耗 W</label><input id="c-w" type="number" value="370"></div>
+<div><label for="c-e">电价 $/kWh</label><input id="c-e" type="number" value="0.10" step="0.01"></div>
+<div><label for="c-f">矿池费 %</label><input id="c-f" type="number" value="1" step="0.1"></div>
+<div><label for="c-d">矿工抽水 %</label><input id="c-d" type="number" value="2" step="0.1"></div>
+<div><label for="c-p">币价 $</label><input id="c-p" type="number" value="1.54" step="0.01"></div>
+<div><label for="c-y">每 TH/s 日产出 PEARL</label><input id="c-y" type="number" value="0.00994" step="0.0001"></div>
+<div><label for="c-c">硬件总成本 $（可空）</label><input id="c-c" type="number" placeholder="用于算回本"></div>
+</div>
+<div class="grid wide" style="margin-top:14px">
+<div class="stat"><b id="o-prl"></b><span>日产出 PEARL（扣费后）</span></div>
+<div class="stat"><b id="o-rev"></b><span>日收入</span></div>
+<div class="stat"><b id="o-pow"></b><span>日电费</span></div>
+<div class="stat"><b id="o-pro"></b><span>日利润</span></div>
+<div class="stat"><b id="o-be"></b><span>电价盈亏线 $/kWh</span></div>
+<div class="stat"><b id="o-pay"></b><span>静态回本</span></div>
+</div>
+<p class="note">默认币价取自 BigONE，每 TH/s 日产出按 Kryptex 矿池接口的全网算力和区块奖励计算，数据日期 {{date}}，都可以自己改。显卡算力预设取自 WhatToMine。静态回本假设币价和难度不变，实际难度一直在涨，只能当上限参考。</p>
+</article>
+
+<article class="pg" id="mining-profitability" data-s="mining" data-n="当前收益" data-u="/mining/profitability" data-t="Pearl 挖矿现在赚钱吗：当前收益和历史变化">
+<h1>Pearl 挖矿现在赚钱吗</h1>
+<p class="lead">按 {{date}} 的数据，每 TH/s 每天约产出 {{yield}} PEARL，折合约 {{usd_per_th}} 美元。自有显卡在电价 0.10 美元/度时仍有利润，租卡大多不划算。</p>
+<!--GPU_PROFIT-->
+<p class="note">算力和功耗为 WhatToMine 数值；币价 {{price}} 美元、电价 0.10 美元/度，未扣矿池费和矿工抽水。本站按 {{date}} 的数据自动计算。</p>
+<h2>收益是怎么掉下来的</h2>
+<ul>
+<li>5 月下旬是高点。一个追踪站对 RTX 5090 的估算在几周内从约 33.8 美元/天降到约 17.2 美元/天。</li>
+<li>到 10 月 27 日，每 TH/s 的收入比高点低了约 84%。同期矿工软件效率提升，所以单卡收入的跌幅小于单位算力的跌幅。</li>
+<li>6 月到 11 月全网算力接近翻了两番，这是主要原因。</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-solo-vs-pool" data-s="mining" data-n="Solo 还是矿池" data-u="/mining/solo-vs-pool" data-t="Pearl Solo 挖矿还是矿池：爆块概率怎么算">
+<h1>Solo 还是矿池</h1>
+<p class="lead">几张卡的规模选矿池。按当前全网约 {{nethash_eh}} EH/s、每天约 {{blocks_day}} 个块计算，单张 RTX 4090 solo 平均要 {{solo1}} 天左右才出一个块。</p>
+<!--SOLO-->
+<p>一个块目前奖励约 {{reward}} PEARL，约合 {{reward_usd}} 美元。solo 的期望收益和矿池相同，差别只在波动。多数社区矿池同时提供 SOLO 模式，不需要自己跑节点。</p>
+</article>
+
+<article class="pg" id="mining-official-miner" data-s="mining" data-n="官方矿工" data-u="/mining/official-miner" data-t="Pearl 官方矿工 vllm-miner：H100/H200 边跑模型边挖矿">
+<h1>官方矿工（vllm-miner）</h1>
+<p class="lead">官方矿工在给 AI 模型做推理的同时 solo 挖到自己的节点，正式支持的只有 H100 和 H200。普通玩家用的是第三方 pearlhash 矿工。</p>
+<ul>
+<li>官方矿池费率据报道为 20%，只接受 H100/H200。</li>
+<li>FP8 方案中的参考矿工支持范围是 H100/H200、B200/B300、RTX 50 系和 RTX PRO 6000。社区请求加入 RTX 40 系和 A100，没有被采纳。</li>
+<li>11 月 26 日的一份估算是 H100 每天约 7.7 PEARL。</li>
+</ul>
+<p>相关：<a href="#faq-official-vs-third">官方矿工和第三方矿工的区别</a>、<a href="#faq-fp8">FP8 升级的影响</a>。</p>
+</article>
+
+<article class="pg" id="mining-cloud-gpu" data-s="mining" data-n="租云 GPU 挖矿" data-u="/mining/cloud-gpu" data-t="租云 GPU 挖 Pearl 划算吗：租金和产出对比">
+<h1>租云 GPU 挖 Pearl</h1>
+<p class="lead">目前大多不划算。10 月 27 日一张调校过的 RTX 4090 毛收入约 7.36 美元/天，而 Vast.ai 上稳定的 4090 租金约 8.69 美元/天；之后单位算力收入又继续下降。</p>
+<p>Pearl 早期的算力很大一部分来自按小时租的 RTX 4090 和 5090，当时租金远低于产出。有研究把 Vast.ai 入门级 GPU 租金上涨 38% 归因于 Pearl 挖矿。套利空间被租金上涨和难度上升两头挤掉了。</p>
+<h2>什么时候可以再看</h2>
+<ul>
+<li>币价明显上涨而难度还没跟上的那几天</li>
+<li>拿到低于市场价的闲置算力（自有机房、包月合同的空档）</li>
+<li>只想测试配置，不以赚钱为目的</li>
+</ul>
+<p>判断方法很简单：租金（美元/天）和<a href="#mining-calculator">计算器</a>里扣费后的日收入比大小，留出至少 20% 的余量应对难度上升。</p>
+</article>
+
+<article class="pg" id="mining-windows" data-s="mining" data-n="Windows 详细配置" data-u="/mining/windows" data-t="Windows 挖 Pearl 详细配置：SRBMiner 安装、bat 文件参数、开机自启">
+<h1>Windows 挖 Pearl 详细配置</h1>
+<p class="lead">这一页把 Windows 下的配置拆开讲：系统要先做哪些设置，启动文件里每个参数是什么意思，不同矿工软件的命令怎么写，以及怎么让电脑开机自动开挖。第一次挖矿的读者建议先看<a href="#mining-start">新手完整教程</a>，再回来查这一页。</p>
+
+<h2>先把系统设置好</h2>
+<p>有四项系统设置直接影响挖矿是否稳定，建议在下载软件之前先做完。</p>
+<h3>调大虚拟内存</h3>
+<p>矿工软件启动时会按显存大小申请内存，Windows 默认的虚拟内存往往不够，表现为启动时报显存或 CUDA 相关的错误。很多人以为是显卡坏了，其实是这个设置的问题。</p>
+<p>设置路径：在开始菜单搜索"查看高级系统设置"，在"高级"选项卡的"性能"一栏点"设置"，再进"高级"选项卡，在"虚拟内存"一栏点"更改"。取消勾选"自动管理"，选中系统盘，选择"自定义大小"，初始大小和最大值填同一个数。常见的做法是不小于所有显卡显存的总和，例如一张 24G 显存的卡就填 24000 以上，单位是 MB。设置后需要重启。</p>
+<h3>关闭睡眠</h3>
+<p>在"设置"的"系统"里找到"电源"，把"睡眠"设为"从不"。屏幕可以照常关闭，不影响挖矿。</p>
+<h3>处理杀毒软件</h3>
+<p>Windows 安全中心会删除矿工程序。打开"Windows 安全中心"，进入"病毒和威胁防护"，在"管理设置"里找到"排除项"，把你准备放矿工软件的文件夹加进去。只排除这一个文件夹，不要为了省事把整个实时防护关掉。</p>
+<h3>暂停自动更新重启</h3>
+<p>Windows 更新会在半夜自动重启电脑，重启后如果没有设置自启动，矿就停了。可以在"Windows 更新"里设置使用时段或暂停更新，并按本页最后一节配置开机自启。</p>
+
+<h2>下载和校验 SRBMiner-MULTI</h2>
+<p>从 GitHub 上 doktor83/SRBMiner-Multi 仓库的 Releases 页面下载最新版，Windows 包的文件名形如 <code>SRBMiner-Multi-3-9-4-win64.zip</code>，中间的数字是版本号。发布页上会给出压缩包的校验值，下载后可以核对一下，不一致就删掉重下。</p>
+<p>解压到一个纯英文路径的文件夹。解压出来的文件里，<code>SRBMiner-MULTI.exe</code> 是主程序，其余是它需要的组件，不要单独挪动。</p>
+
+<h2>启动文件逐项说明</h2>
+<p>在该文件夹里新建 <code>start.bat</code>，内容如下：</p>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet prl1p你的地址.rig01
+pause</pre>
+<div class="tw wide"><table>
+<tr><th>参数</th><th>含义</th><th>怎么填</th></tr>
+<tr><td><code>--disable-cpu</code></td><td>不使用 CPU 挖矿</td><td>保留。CPU 参与不会增加收益，只会让电脑变卡</td></tr>
+<tr><td><code>--algorithm pearlhash</code></td><td>指定挖 Pearl 的算法</td><td>固定写法，不要改</td></tr>
+<tr><td><code>--pool</code></td><td>矿池服务器地址和端口</td><td>选离你最近的服务器，见下表</td></tr>
+<tr><td><code>--wallet</code></td><td>收款地址和矿机名</td><td>地址后加英文句点再加矿机名。矿机名只用字母和数字</td></tr>
+<tr><td><code>--tls true</code></td><td>加密连接</td><td>可选。使用时端口要换成矿池的 SSL 端口</td></tr>
+<tr><td><code>pause</code></td><td>程序退出后保留窗口</td><td>保留，方便看报错</td></tr>
+</table></div>
+
+<h2>矿池地址怎么选</h2>
+<p>同一个矿池在不同地区有多台服务器，选延迟最低的一台，被拒绝的过期份额会少一些。以 Kryptex 为例，普通端口是 7048，SSL 端口是 8048：</p>
+<div class="tw wide"><table>
+<tr><th>地区</th><th>地址</th></tr>
+<tr><td>全球（自动）</td><td><code>prl.kryptex.network</code></td></tr>
+<tr><td>新加坡</td><td><code>prl-sg.kryptex.network</code></td></tr>
+<tr><td>香港</td><td><code>prl-hk.kryptex.network</code></td></tr>
+<tr><td>欧洲</td><td><code>prl-eu.kryptex.network</code></td></tr>
+<tr><td>北美</td><td><code>prl-us.kryptex.network</code></td></tr>
+<tr><td>南美</td><td><code>prl-br.kryptex.network</code></td></tr>
+<tr><td>俄罗斯</td><td><code>prl-ru.kryptex.network</code></td></tr>
+<tr><td>中东</td><td><code>prl-ae.kryptex.network</code></td></tr>
+</table></div>
+<p>不确定哪个快，可以在命令提示符里分别执行 <code>ping prl-sg.kryptex.network</code> 和 <code>ping prl-hk.kryptex.network</code>，比较返回的毫秒数。如果某个地址在你的网络下连不上，换另一个地区或者改用 SSL 端口。</p>
+<p>使用其他矿池时，地址和端口以该矿池网站为准。大多数矿池的网站上都有命令生成器，填入地址后直接复制即可。</p>
+
+<h2>其他矿工软件的命令</h2>
+<p>如果 SRBMiner 在你的机器上不稳定，或者想比较算力，可以换一个软件试试。连接的矿池和地址不变，只是命令格式不同。</p>
+<pre>PeakMiner（Nvidia）
+peakminer.exe --coin pearl -o prl-sg.kryptex.network:7048 -u 钱包地址/矿机名
+
+ForgeMiner（Nvidia）
+forge.exe --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet 钱包地址.矿机名
+
+BzMiner（Nvidia、AMD、Intel Arc）
+bzminer -a pearl -p stratum+tcp://prl-sg.kryptex.network:7048 -w 钱包地址/矿机名 --nvidia 1 --amd 1 --intel 1
+
+ARCMiner（Intel Arc）
+arc-miner.exe --pool stratum+tcp://prl-sg.kryptex.network:7048 --wallet 钱包地址 --worker 矿机名</pre>
+<p>注意分隔符的差别：SRBMiner 和 ForgeMiner 在地址和矿机名之间用句点，PeakMiner 和 BzMiner 用斜杠，ARCMiner 把两者分成两个参数。写错分隔符是连上矿池却查不到矿机的常见原因。</p>
+<p>比较两个软件时，各跑满 24 小时，以矿池面板上的平均算力为准。软件窗口里显示的数字没有扣除软件作者的抽水，也不反映被拒绝的份额。</p>
+
+<h2>Solo 模式</h2>
+<p>想独自挖块而不是和矿池里的其他人分成，在 Kryptex 上只需要在地址前面加上 <code>solo:</code>，写成 <code>--wallet solo:prl1p你的地址.rig01</code>。其他矿池的 solo 通常是一个单独的地址或端口。算力不大的话不建议这样做，原因见 <a href="#mining-solo-vs-pool">Solo 还是矿池</a>。</p>
+
+<h2>开机自动启动</h2>
+<p>停电恢复或系统重启后，让电脑自己接着挖：</p>
+<ol>
+<li>右键点击 <code>start.bat</code>，选择"创建快捷方式"。</li>
+<li>按下 Win 键加 R，输入 <code>shell:startup</code> 回车，会打开"启动"文件夹。</li>
+<li>把刚才的快捷方式拖进这个文件夹。</li>
+<li>为了重启后不卡在登录界面，可以给这台电脑设置自动登录。如果主板支持，在 BIOS 里把"来电自启"打开，停电恢复后电脑会自动开机。</li>
+</ol>
+
+<h2>更新软件</h2>
+<p>更新时下载新版压缩包，解压到一个新文件夹，把原来的 <code>start.bat</code> 复制过去即可。Pearl 网络每次强制升级之前，矿池和软件作者都会提前公告，届时必须换成支持新规则的版本。升级时间线见<a href="#network-upgrades">升级和安全公告</a>。</p>
+</article>
+
+<article class="pg" id="mining-hiveos" data-s="mining" data-n="HiveOS 配置" data-u="/mining/hiveos" data-t="HiveOS 挖 Pearl 教程：创建钱包、配置飞行表、自定义矿工">
+<h1>HiveOS 挖 Pearl 教程</h1>
+<p class="lead">HiveOS 是专门为矿机做的 Linux 系统，可以在网页上远程管理很多台机器，三张卡以上的矿机建议使用。在 HiveOS 里挖 Pearl 分三步：添加钱包、创建飞行表、把飞行表应用到矿机。HiveOS 的币种列表里可能没有 Pearl，需要手动填写，下面有具体做法。</p>
+
+<h2>前提</h2>
+<p>本文假设你的矿机已经装好 HiveOS 并且在网页后台里在线。如果还没有，先按 HiveOS 官方的安装指南把系统写入 U 盘或固态硬盘，开机后在后台添加矿机。</p>
+
+<h3>第 1 步：添加钱包</h3>
+<ol>
+<li>登录 HiveOS 后台，进入你的农场，点上方的"钱包"（Wallets）。</li>
+<li>点"添加钱包"（Add Wallet）。</li>
+<li>币种（Coin）一栏输入 PEARL。如果下拉列表里没有，直接手动输入这个名字并确认。部分矿池的模板仍使用旧代号 PRL，两种写法指的是同一个币，以你要导入的模板为准。</li>
+<li>地址（Address）一栏粘贴你的 Pearl 地址，以 <code>prl1</code> 开头。</li>
+<li>名称（Name）随意，例如"我的 Pearl 钱包"。点"创建"。</li>
+</ol>
+
+<h3>第 2 步：创建飞行表</h3>
+<p>飞行表（Flight Sheet）就是一份"挖什么币、用哪个钱包、连哪个矿池、用哪个软件"的配置。有两种创建方式。</p>
+<h3>方式一：导入矿池提供的模板（最省事）</h3>
+<ol>
+<li>打开矿池网站的 Pearl 页面，找到 HiveOS 标签页。以 Kryptex 为例，选择矿工软件和服务器地区后，页面会生成一段飞行表配置，点复制。</li>
+<li>回到 HiveOS 后台，进入"飞行表"（Flight Sheets），点"从剪贴板导入"（Import from Clipboard），粘贴。</li>
+<li>在钱包一栏选择第 1 步创建的钱包，点创建。</li>
+</ol>
+<h3>方式二：手动填写</h3>
+<ol>
+<li>在"飞行表"页面，币种选 PEARL，钱包选刚才创建的那个。</li>
+<li>矿池（Pool）一栏选择"在矿工中配置"（Configure in miner）。</li>
+<li>矿工（Miner）一栏选择 SRBMiner-Multi，然后点"设置矿工配置"（Setup Miner Config），按下表填写。</li>
+</ol>
+<div class="tw wide"><table>
+<tr><th>字段</th><th>填写内容</th></tr>
+<tr><td>Hash algorithm</td><td><code>pearlhash</code></td></tr>
+<tr><td>Wallet and worker template</td><td><code>%WAL%.%WORKER_NAME%</code></td></tr>
+<tr><td>Pool URL</td><td><code>prl-sg.kryptex.network:7048</code>（换成你的矿池和地区）</td></tr>
+<tr><td>Pass</td><td><code>x</code></td></tr>
+</table></div>
+<p>其中 <code>%WAL%</code> 和 <code>%WORKER_NAME%</code> 是占位符，HiveOS 会自动替换成钱包地址和矿机名，照抄即可，不要改成真实地址。有的矿池要求模板只写 <code>%WAL%</code>，以矿池的说明为准。</p>
+<p>填完后给飞行表起个名字，点"创建飞行表"。</p>
+
+<h3>内置版本太旧时：使用自定义矿工</h3>
+<p>Pearl 升级频繁，HiveOS 内置的 SRBMiner 版本有时跟不上。这种情况下，矿工一栏改选"自定义"（Custom），在配置里把矿工名填 <code>srbminer_custom</code>，安装地址（Installation URL）填 SRBMiner 发布页上给出的 HiveOS 专用包地址，格式如下，版本号以发布页最新的为准：</p>
+<pre>https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.4/srbminer_custom-3.9.4.tar.gz</pre>
+<p>其余字段和上表相同，另外在"额外配置参数"（Extra config arguments）里写：</p>
+<pre>--algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet %WAL%.%WORKER_NAME%</pre>
+
+<h3>第 3 步：应用到矿机</h3>
+<ol>
+<li>进入"矿机"（Workers）列表，勾选要挖 Pearl 的矿机。</li>
+<li>点右上角的火箭图标，选择刚才创建的飞行表，点"应用"。</li>
+<li>等一两分钟，矿机那一行会出现算力数字。点进矿机，可以看到每张卡的算力、温度和功耗。</li>
+</ol>
+
+<h2>在 HiveOS 里设置超频</h2>
+<p>进入矿机页面的"超频"（Overclocking）标签，可以给每张 Nvidia 显卡设置核心频率偏移、显存频率偏移、功耗上限和风扇转速。Pearl 的调校思路是限制功耗上限、显存不加甚至降低，详见<a href="#hardware-overclock">超频和降功耗</a>。设置可以保存成模板，一次应用到多台矿机。</p>
+
+<h2>常见问题</h2>
+<ul>
+<li><b>矿机显示在线但算力为 0。</b>点进矿机看矿工日志。提示找不到算法，说明内置的 SRBMiner 版本太旧，改用上面的自定义矿工。</li>
+<li><b>矿池上查不到矿机。</b>检查模板里地址和矿机名之间的分隔符是否符合该矿池的要求。</li>
+<li><b>份额全部被拒。</b>Pearl 刚升级过而矿工没有更新，换成最新版本。</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-linux" data-s="mining" data-n="Linux 和 Docker" data-u="/mining/linux" data-t="Linux 和 Docker 挖 Pearl：命令行配置、后台运行、开机自启">
+<h1>Linux 和 Docker 挖 Pearl</h1>
+<p class="lead">在 Ubuntu 这类 Linux 系统上挖 Pearl 有两种方式：直接运行矿工程序，或者用 Docker 容器。服务器和租来的云 GPU 通常是 Linux 环境，用 Docker 最省事，一条命令就能启动。</p>
+
+<h2>准备工作</h2>
+<p>先确认 Nvidia 驱动已经装好。在终端里执行：</p>
+<pre>nvidia-smi</pre>
+<p>如果能列出显卡型号、驱动版本和显存占用，说明驱动正常。如果提示找不到命令，需要先安装驱动。在 Ubuntu 上可以执行 <code>sudo ubuntu-drivers autoinstall</code> 然后重启。驱动版本建议不低于 525。</p>
+
+<h2>方式一：直接运行 SRBMiner-MULTI</h2>
+<ol>
+<li>到 GitHub 上 doktor83/SRBMiner-Multi 的发布页，复制最新 Linux 包的下载链接，文件名形如 <code>SRBMiner-Multi-3-9-4-Linux.tar.gz</code>。</li>
+<li>下载并解压：
+<pre>wget 下载链接
+tar -xzf SRBMiner-Multi-*-Linux.tar.gz
+cd SRBMiner-Multi-*</pre></li>
+<li>启动：
+<pre>./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet 你的地址.矿机名</pre></li>
+</ol>
+<p>看到算力数字和被接受的份额就是成功了。按 Ctrl 加 C 可以停止。</p>
+<h3>让它在后台持续运行</h3>
+<p>直接在终端里运行，关掉终端窗口或者断开 SSH，程序就停了。最简单的办法是用 screen：</p>
+<pre>sudo apt install screen
+screen -S pearl
+./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool prl-sg.kryptex.network:7048 --wallet 你的地址.矿机名</pre>
+<p>程序跑起来后，按 Ctrl 加 A 再按 D，就可以离开这个会话而不停止程序。之后随时用 <code>screen -r pearl</code> 回来查看。</p>
+
+<h2>方式二：Docker</h2>
+<p>需要先安装 Docker 和 NVIDIA Container Toolkit，后者让容器能够使用显卡。装好后用下面的命令验证容器里能否看到显卡：</p>
+<pre>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
+<p>能看到显卡列表，就可以启动矿工。以 PeakMiner 为例：</p>
+<pre>docker run -d --gpus all --restart=unless-stopped --name pearl-miner \
+  peakminer/peakminer:latest \
+  --coin pearl -o stratum+tcp://prl-sg.kryptex.network:7048 -u 你的地址/矿机名</pre>
+<p>几个参数的作用：<code>-d</code> 表示在后台运行；<code>--gpus all</code> 把所有显卡交给容器；<code>--restart=unless-stopped</code> 表示机器重启或程序崩溃后自动拉起，相当于自带了开机自启。</p>
+<p>常用的管理命令：</p>
+<pre>docker logs -f pearl-miner     查看实时输出
+docker stop pearl-miner        停止
+docker start pearl-miner       再次启动
+docker rm -f pearl-miner       删除容器，更新版本前使用
+docker pull peakminer/peakminer:latest   拉取新版本</pre>
+
+<h2>配置多个备用矿池地址</h2>
+<p>矿池的某台服务器偶尔会维护或断线。PeakMiner 可以在启动命令里连写多个 <code>-o</code>，按顺序作为备用，第一台连不上会自动换下一台：</p>
+<pre>./peakminer --coin pearl \
+  -o prl-hk.kryptex.network:7048 \
+  -o prl-sg.kryptex.network:7048 \
+  -o prl.kryptex.network:7048 \
+  -u '你的地址/矿机名' \
+  -f ~/pearl-mining/logs/peakminer.log --log-append</pre>
+<p>PeakMiner 运行时在本机的 4068 端口提供状态查询，执行 <code>curl -s http://127.0.0.1:4068/summary</code> 可以看到连接状态和算力。完整的实机配置过程见 <a href="#mining-wsl">WSL2 实测教程</a>，其中的步骤在原生 Linux 上同样适用。</p>
+
+<h2>在租来的云 GPU 上</h2>
+<p>云 GPU 平台一般直接给你一个带驱动的 Linux 环境或容器，上面两种方式都能用。有三点要特别注意：收款地址只填地址，助记词和钱包文件永远不要放到租来的机器上；按小时计费的实例要算清楚租金和产出，目前多数情况下是亏的，见<a href="#mining-cloud-gpu">租云 GPU 挖矿</a>；部分平台的条款禁止挖矿，违规会被封号。</p>
+</article>
+
+<article class="pg" id="mining-wsl" data-s="mining" data-n="WSL2 实测教程" data-u="/mining/wsl2" data-t="在 Windows 的 WSL2 里挖 Pearl：PeakMiner 加 Kryptex 实测配置（RTX 5080）">
+<h1>在 Windows 的 WSL2 里挖 Pearl：一台 RTX 5080 的实测配置</h1>
+<p class="lead">WSL2 是 Windows 自带的 Linux 环境。在里面可以直接运行 Linux 版矿工，放进 tmux 后台长期运行，还能通过 SSH 远程查看，而电脑照常用 Windows。这一页整理自一位矿工公开的实机记录：一张 RTX 5080，PeakMiner 连接 Kryptex 矿池，2026 年 9 月至 10 月验证，实测约 218 TH/s。</p>
+
+<h2>什么人适合用这种方式</h2>
+<p>只想点一下就开挖的新手，用 <a href="#mining-windows">Windows 详细配置</a>里的 .bat 文件更简单。WSL2 适合下面这几类读者：熟悉 Linux 命令行；这台电脑同时还要跑 AI 之类的 Linux 程序；想远程登录上去看日志、启停矿工；想用脚本监控算力和余额。</p>
+<p>需要知道的限制是，显卡驱动由 Windows 管理，风扇转速和超频仍然要在 Windows 这边用 MSI Afterburner 设置，WSL 里的矿工没有权限调。</p>
+
+<h2>准备</h2>
+<ul>
+<li>Windows 11，已安装 WSL2 和 Ubuntu。没装过的话，在管理员 PowerShell 里执行 <code>wsl --install</code>，重启后按提示设置 Ubuntu 的用户名和密码。</li>
+<li>一张 Nvidia RTX 显卡，Windows 上的显卡驱动更新到最新。</li>
+<li>一个 Pearl 收款地址，以 <code>prl1p</code> 开头。可以用官方桌面钱包、<a href="#wallet-cli">命令行钱包</a>或交易所充值地址。</li>
+</ul>
+
+<h3>第 1 步：更新 WSL</h3>
+<p>在 Windows 的 PowerShell 里执行：</p>
+<pre>wsl --update
+wsl --shutdown</pre>
+<p>第一条把 WSL 内核更新到最新，第二条关闭 WSL，让更新在下次打开时生效。</p>
+
+<h3>第 2 步：只在 Windows 上装显卡驱动</h3>
+<p>这是最容易出错的一步。在 Windows 上安装或升级 Nvidia 驱动就够了。<b>不要</b>在 WSL 的 Ubuntu 里再安装 Linux 版显卡驱动，也不要安装 <code>cuda</code> 或 <code>cuda-drivers</code> 软件包。WSL 里的显卡支持是 Windows 驱动直接提供的，在里面再装一套驱动会把它弄坏。矿工程序直接调用系统提供的 <code>libcuda.so</code>，不需要 CUDA 工具包。</p>
+
+<h3>第 3 步：在 WSL 里确认能看到显卡</h3>
+<p>打开 Ubuntu 终端，执行：</p>
+<pre>ls /usr/lib/wsl/lib/libcuda.so*
+/usr/lib/wsl/lib/nvidia-smi</pre>
+<p>第一条应该列出文件，第二条应该显示你的显卡型号和显存。注意在 WSL 里直接输入 <code>nvidia-smi</code> 可能提示找不到命令，因为它不在默认路径里，要像上面这样写完整路径。能看到显卡就说明环境没有问题。</p>
+
+<h3>第 4 步：安装基础工具</h3>
+<pre>sudo apt update &amp;&amp; sudo apt install -y curl ca-certificates tmux</pre>
+<p>tmux 用来让矿工在后台运行，关掉终端窗口也不会停。</p>
+
+<h3>第 5 步：下载并校验 PeakMiner</h3>
+<p>到 GitHub 上 peakminer/peakminer 仓库的 Releases 页面，找到最新版本，复制 Linux 版文件的下载链接，文件名形如 <code>peakminer-2.17.2-linux-x86_64</code>。发布说明里会给出这个文件的 SHA256 校验值。</p>
+<pre>mkdir -p ~/pearl-mining/logs
+cd ~/pearl-mining
+curl -fL -o peakminer 下载链接
+sha256sum peakminer
+chmod +x peakminer</pre>
+<p>把 <code>sha256sum</code> 输出的那串字符和发布说明里的校验值逐位对比。不一致就不要运行，删掉重新下载。矿工软件是骗子最喜欢动手脚的地方，这一步不要省。</p>
+<p>PeakMiner 会从你的算力里抽取 2% 作为开发费，这和矿池的手续费是分开算的。</p>
+
+<h3>第 6 步：写启动脚本</h3>
+<p>在 <code>~/pearl-mining</code> 目录下新建文件 <code>run.sh</code>，内容如下，把地址和矿机名换成你自己的：</p>
+<pre>#!/bin/bash
+cd ~/pearl-mining
+exec ./peakminer --coin pearl \
+  -o prl-hk.kryptex.network:7048 \
+  -o prl-sg.kryptex.network:7048 \
+  -o prl.kryptex.network:7048 \
+  -u 'prl1p你的地址/矿机名' \
+  -f ~/pearl-mining/logs/peakminer.log \
+  --log-append</pre>
+<p>然后执行 <code>chmod +x run.sh</code> 让它可以运行。</p>
+<p>这里连写了三个 <code>-o</code>，是三台备用服务器：矿工先连第一台，连不上或中途断线会自动换下一台。把离你最近的放在第一位。<code>-u</code> 后面是地址加斜杠再加矿机名，PeakMiner 用的是斜杠而不是句点。<code>-f</code> 和 <code>--log-append</code> 让输出同时写进日志文件，方便事后排查。</p>
+
+<h3>第 7 步：放进 tmux 运行</h3>
+<pre>tmux new-session -d -s pearl -c ~/pearl-mining ~/pearl-mining/run.sh</pre>
+<p>这条命令创建一个名为 pearl 的后台会话并在里面启动矿工。常用操作：</p>
+<div class="tw wide"><table>
+<tr><th>要做什么</th><th>命令</th></tr>
+<tr><td>进去看实时输出</td><td><code>tmux attach -t pearl</code></td></tr>
+<tr><td>退出查看但不停止矿工</td><td>先按 Ctrl 加 B，松开后按 D</td></tr>
+<tr><td>停止矿工</td><td><code>tmux kill-session -t pearl</code></td></tr>
+<tr><td>看有哪些会话在跑</td><td><code>tmux ls</code></td></tr>
+</table></div>
+<p>停止矿工请用上面的 <code>tmux kill-session</code>。不要用 <code>pkill -f peakminer</code>，这个写法会把你当前的命令行也一起匹配并杀掉，远程登录时会直接断线。</p>
+
+<h3>第 8 步：确认在正常工作</h3>
+<p>进入 tmux 会话，一分钟之内应该看到三样东西：一行 <code>connected prl-hk.kryptex.network:7048</code>，表示连上了矿池；一行带 <code>vardiff</code> 的信息，表示矿池在给你调整难度；以及周期性出现的算力行。</p>
+<p>真正说明份额被矿池收下的是 <code>accepted</code> 这个词。第一份份额有时要等得比预计时间久一些，不要着急重启。</p>
+
+<h2>监控命令</h2>
+<p>PeakMiner 在本机开了一个查询接口，不进 tmux 也能看状态：</p>
+<pre>curl -s http://127.0.0.1:4068/summary</pre>
+<p>返回内容里有 <code>"connected": true</code> 就表示连接正常。其他几条常用命令：</p>
+<pre>tail -n 30 ~/pearl-mining/logs/peakminer.log        查看最近的日志
+tmux capture-pane -t pearl -p -S -40                 不进入会话，抓取最近 40 行输出
+/usr/lib/wsl/lib/nvidia-smi --query-gpu=utilization.gpu,power.draw,temperature.gpu,fan.speed --format=csv,noheader</pre>
+<p>最后一条显示显卡占用率、功耗、温度和风扇转速。日志里的时间是 UTC 时间，比北京时间和新加坡时间晚 8 小时，核对的时候别看错。</p>
+<p>矿池那边的余额和打款，也可以用命令查询，见<a href="#pools-connect">连接矿池和查看收益</a>里的接口一节。</p>
+
+<h2>这台机器的实测数据</h2>
+<div class="tw wide"><table>
+<tr><th>项目</th><th>数值</th></tr>
+<tr><td>显卡</td><td>RTX 5080，单卡</td></tr>
+<tr><td>矿工</td><td>PeakMiner 2.17.2</td></tr>
+<tr><td>矿池</td><td>Kryptex，PPS+ 模式</td></tr>
+<tr><td>算力</td><td>约 218 TH/s，更早一次运行的中位数约 230 TH/s</td></tr>
+<tr><td>功耗</td><td>约 360 瓦，未做降功耗调校</td></tr>
+<tr><td>温度</td><td>约 75 度，风扇走驱动默认曲线</td></tr>
+<tr><td>记录日期</td><td>2026-09-27</td></tr>
+</table></div>
+<p>对照来看，算力榜单上 RTX 5080 的数字是 210 TH/s、220 瓦。这台机器算力相当，功耗高出不少，原因是没有限制功耗上限。按<a href="#hardware-overclock">超频和降功耗</a>里的办法在 Windows 上用 MSI Afterburner 压一下功耗，应该能省下一百瓦左右。</p>
+
+<h2>实际踩过的坑</h2>
+<div class="tw wide"><table>
+<tr><th>现象</th><th>原因</th><th>处理</th></tr>
+<tr><td>提示 <code>nvidia-smi: command not found</code></td><td>WSL 里它不在默认路径</td><td>用完整路径 <code>/usr/lib/wsl/lib/nvidia-smi</code></td></tr>
+<tr><td>日志里出现 <code>fan set … skipped</code></td><td>在启动参数里加了 <code>--gpu-fan</code>，但设置风扇需要管理员权限</td><td>不影响挖矿，可以忽略。要固定风扇转速就在 Windows 上用 MSI Afterburner</td></tr>
+<tr><td>校验值对不上</td><td>下载的文件不是官方发布的那个</td><td>停下，不要运行</td></tr>
+<tr><td>停矿工时自己的终端也断了</td><td>用了 <code>pkill -f</code></td><td>改用 <code>tmux kill-session -t pearl</code></td></tr>
+<tr><td>矿池余额一直不到账</td><td>确认余额不到 1 PEARL，或者还在成熟期内</td><td>继续挖，满 1 PEARL 后矿池自动打款</td></tr>
+<tr><td>想跑别的显卡任务</td><td>矿工占满了唯一的显卡</td><td>先停掉 pearl 会话，用完再启动</td></tr>
+</table></div>
+
+<h2>开机后自动恢复</h2>
+<p>WSL 不会随 Windows 自动启动，重启电脑后需要重新打开 Ubuntu 并执行第 7 步的命令。想做到无人值守，可以在 Windows 的任务计划程序里新建一个登录时触发的任务，操作填 <code>wsl.exe</code>，参数填 <code>-e bash -lc "tmux new-session -d -s pearl ~/pearl-mining/run.sh"</code>。</p>
+<p class="note">本页步骤整理自 GitHub 上公开的实机记录 zus12873/pearl-prl-mining-guide，验证日期 2026-09-27 至 2026-10-13。矿工版本更新很快，下载时以发布页最新版为准。</p>
+</article>
+
+<article class="pg" id="mining-troubleshooting" data-s="mining" data-n="故障排查" data-u="/mining/troubleshooting" data-t="Pearl 挖矿故障排查大全：闪退、算力为 0、份额被拒、连不上矿池、没有收益">
+<h1>挖矿故障排查</h1>
+<p class="lead">挖 Pearl 遇到的问题，十次里有八次出在这四个地方：矿工软件版本太旧、显卡驱动太旧、Windows 虚拟内存太小、杀毒软件删了文件。先把这四项检查一遍，再按下面的具体现象对照。</p>
+
+<h2>通用的第一步</h2>
+<p>不管什么现象，先做这三件事，能解决大部分问题：</p>
+<ol>
+<li>把矿工软件更新到发布页上的最新版本。</li>
+<li>把显卡驱动更新到最新版本并重启。</li>
+<li>看矿工窗口里最后几行输出。启动文件末尾有 <code>pause</code> 的话，出错时窗口会停住，报错信息就在那里。</li>
+</ol>
+
+<h2>软件一打开就关闭</h2>
+<p>双击后黑色窗口一闪而过。可能的原因，按出现频率排列：</p>
+<ul>
+<li><b>路径里有中文或空格。</b>把整个文件夹移到 <code>D:\miner</code> 这样的纯英文路径下。</li>
+<li><b>驱动太旧。</b>更新 Nvidia 驱动。</li>
+<li><b>杀毒软件删掉了主程序。</b>看文件夹里 <code>SRBMiner-MULTI.exe</code> 还在不在。不在的话，把文件夹加入排除项后重新解压。</li>
+<li><b>启动文件写错了。</b>命令必须在同一行；文件后缀必须是 .bat 而不是 .bat.txt。</li>
+<li><b>没有以管理员身份运行。</b>右键选择"以管理员身份运行"。</li>
+</ul>
+
+<h2>报显存不足或 CUDA 错误</h2>
+<p>启动时提示内存分配失败、out of memory 或 CUDA error。多数情况不是显卡的问题，而是 Windows 虚拟内存太小。按 <a href="#mining-windows">Windows 详细配置</a>里的方法把虚拟内存调到不小于显卡显存总和，重启再试。</p>
+<p>如果调整后仍然报错，关掉占用显存的其他程序，例如游戏、浏览器的硬件加速、其他 AI 软件，再试一次。</p>
+
+<h2>连不上矿池</h2>
+<p>窗口里反复显示连接失败或超时。</p>
+<ul>
+<li>检查矿池地址和端口有没有抄错，冒号是不是英文的。</li>
+<li>换一个地区的服务器地址。有些地区的网络无法直连某些服务器。</li>
+<li>改用 SSL 端口并加上 <code>--tls true</code>。</li>
+<li>检查防火墙是否拦截了矿工程序。第一次运行时的联网弹窗如果点了拒绝，需要到防火墙设置里手动放行。</li>
+<li>到矿池网站或它的公告频道看一下是不是矿池自己在维护。</li>
+</ul>
+
+<h2>份额全部被拒绝</h2>
+<p>已经连上矿池，算力也有，但提交的份额全部显示 rejected。这几乎可以肯定是 Pearl 刚进行了协议升级，而你的矿工软件还是旧版。Pearl 的升级在预定的区块高度强制生效，过了那个高度，旧版软件算出来的结果就不再被网络承认。下载最新版即可解决。</p>
+<p>这类升级在 2026 年 6 月到 8 月间发生过四次，以后还会有。养成每周看一次软件发布页的习惯，时间线见<a href="#network-upgrades">升级和安全公告</a>。</p>
+
+<h2>有一部分份额被拒绝</h2>
+<p>偶尔出现几个被拒或过期的份额是正常的，比例在 1% 到 2% 以内不用处理。比例更高时：</p>
+<ul>
+<li><b>过期份额（stale）多。</b>网络延迟高，换一个离你更近的服务器。</li>
+<li><b>无效份额（invalid）多。</b>通常是超频过头导致显卡算错了。把核心频率降一些，或者恢复默认设置观察。</li>
+</ul>
+
+<h2>矿池显示的算力比软件里低</h2>
+<p>先确认比较的是 24 小时平均算力，矿池的当前算力是按几分钟的份额估算的，本来就会上下波动两三成。如果 24 小时平均值长期低于软件显示值 5% 以上，原因可能是：软件显示的数字没有扣掉作者的抽水；有份额被拒绝；矿机中途掉线过。</p>
+
+<h2>算力突然大幅下降</h2>
+<ul>
+<li>显卡过热降频。看核心温度，超过 80 度就该清灰或加强通风。</li>
+<li>协议升级后旧版软件被惩罚。2026 年 8 月的一次升级曾让旧版矿工的有效算力下降一半以上。更新软件。</li>
+<li>其他程序在占用显卡，例如开了游戏或视频渲染。</li>
+<li>Windows 更新后驱动被替换成了系统自带的版本。重新安装官方驱动。</li>
+</ul>
+
+<h2>有算力但余额不涨</h2>
+<ul>
+<li>核对矿池面板搜索的地址和启动文件里的地址是否一致。</li>
+<li>PPLNS 和 PROP 方式的矿池要等矿池挖到块才分配，小矿池可能几个小时没有进账，属于正常波动。</li>
+<li>用了 SOLO 模式的话，没挖到块之前余额就是 0。</li>
+<li>看是否所有份额都被拒绝了，见上文。</li>
+</ul>
+
+<h2>余额够了但没有打款</h2>
+<ul>
+<li>确认余额是"可付余额"而不是"未确认余额"。矿池挖到的块要等 100 个区块成熟，约 5 个多小时。</li>
+<li>确认余额超过了你设置的起付额。</li>
+<li>矿池一般按固定间隔批量打款，例如每小时或每两小时一次。</li>
+</ul>
+
+<h2>打款了但钱包或交易所没显示</h2>
+<p>用矿池打款记录里的交易编号到区块浏览器查询。已经上链的话，钱包没显示多半是钱包还没同步完；交易所没显示是确认数还不够，BigONE 需要 10 个确认。区块浏览器上查不到这笔交易，再去联系矿池。</p>
+
+<h2>电脑变卡、死机或重启</h2>
+<ul>
+<li>挖矿时显卡是满载的，同时使用电脑会卡，这是正常现象。需要用电脑时可以暂停矿工。</li>
+<li>频繁死机或自动重启，先把超频恢复默认。恢复后稳定，说明超频过头。</li>
+<li>默认设置下仍然重启，多半是电源功率不够或老化，或者显卡供电线接触不良。</li>
+</ul>
+
+<h2>还是解决不了</h2>
+<p>到矿池的客服频道或 Pearl 的官方 Discord 提问。提问时附上显卡型号、驱动版本、矿工软件名称和版本、启动命令（遮住地址中间部分即可）和报错截图，这样别人才能帮上忙。提问过程中任何人向你索要助记词、让你下载"修复工具"或远程控制你的电脑，一律是骗子。</p>
+</article>
+
+<article class="pg" id="hardware-ranking" data-s="hardware" data-n="显卡算力排行" data-u="/hardware/gpu-ranking" data-t="Pearl 显卡算力排行：RTX 5090、4090、3080 算力和能效表">
+<h1>Pearl 显卡算力和能效排行</h1>
+<p class="lead">绝对算力最高的是 RTX 5090，约 415 TH/s；能效最好的是 RTX 5080 和 RTX 4090，每瓦约 0.9 TH/s。</p>
+<!--GPU_RANK-->
+<p class="note">算力和功耗取 WhatToMine 及引用它的榜单；PEARL/天和利润按 {{date}} 的数据（{{yield}} PEARL/TH/s、{{price}} 美元、电价 0.10 美元/度）计算，未扣矿池费和抽水。</p>
+<h2>为什么各家数字不一样</h2>
+<p>同一张 RTX 5090，不同来源给出 265 到 437 TH/s 不等。差别来自矿工版本、是否超频、是否已扣抽水。举例：一家矿池的参考表给 5090 约 437 TH/s、4090 约 348 TH/s；一个实测站给出 5090 中位数 366 TH/s、4090 约 289 TH/s（已扣 2% 抽水）。正式站每张卡要同时展示多个来源并标日期。</p>
+<p>另有一份个人实机记录可以参考：一张未做降功耗调校的 RTX 5080，用 PeakMiner 在 WSL2 里挖，2026 年 9 月 27 日实测约 218 TH/s、约 360 瓦、约 75 度。算力和榜单接近，功耗明显偏高，说明调不调功耗差别很大。详见 <a href="#mining-wsl">WSL2 实测教程</a>。</p>
+</article>
+
+<article class="pg" id="hardware-rtx-4090" data-s="hardware" data-n="单卡页示例：RTX 4090" data-u="/hardware/rtx-4090" data-t="RTX 4090 挖 Pearl：算力、功耗、日收益和回本">
+<h1>RTX 4090 挖 Pearl</h1>
+<p class="lead">RTX 4090 挖 Pearl 约 290 到 350 TH/s，功耗 280 到 440 W。按当前快照每天约 3.3 PEARL，电价 0.10 美元/度时日利润约 4 美元。</p>
+<div class="tw wide"><table>
+<tr><th>来源</th><th class="n">算力 TH/s</th><th class="n">功耗 W</th><th>备注</th></tr>
+<tr><td>WhatToMine</td><td class="n">330</td><td class="n">370</td><td>榜单默认值</td></tr>
+<tr><td>第三方榜单（10 月 27 日）</td><td class="n">308.2</td><td class="n">280</td><td>调校后，显存锁得很低</td></tr>
+<tr><td>矿池参考表</td><td class="n">348.4</td><td class="n">438</td><td>未调功耗</td></tr>
+<tr><td>实测站中位数</td><td class="n">288.9</td><td class="n">449</td><td>已扣 2% 抽水，样本 3 台</td></tr>
+</table></div>
+<p>调校空间主要在功耗：同一来源的 4090 在三周内从 326 W 降到 280 W，算力基本不变。电价盈亏线可在<a href="#mining-calculator">计算器</a>里直接看。</p>
+<p class="note">这是单卡页模板。正式站每张卡一页，结构相同：一句话答案、多来源算力表、调校参数、日收益、回本、相关问答。</p>
+</article>
+
+<article class="pg" id="hardware-datacenter" data-s="hardware" data-n="数据中心卡" data-u="/hardware/datacenter" data-t="H100、H200 挖 Pearl：数据中心 GPU 的收益和门槛">
+<h1>数据中心卡：H100、H200</h1>
+<p class="lead">H100 和 H200 是官方矿工唯一正式支持的卡，可以在提供 AI 推理的同时挖矿。11 月 26 日的估算是 H100 每天约 7.7 PEARL，约 15 美元。</p>
+<p>Pearl 对内存、存储和 CPU 的要求都很低，缺少后端高速网络、不适合做训练集群的服务器 GPU 反而适合拿来挖。按租金算，专门为 Pearl 租 H100 目前回不了本；有闲置数据中心卡的人才有意义。</p>
+<p>如果 FP8 升级在主网激活，数据中心卡和 RTX 50 系的相对优势会扩大，见<a href="#faq-fp8">FP8 的影响</a>。</p>
+</article>
+
+<article class="pg" id="hardware-overclock" data-s="hardware" data-n="超频和降功耗" data-u="/hardware/overclock" data-t="Pearl 挖矿超频和降功耗教程：MSI Afterburner 设置方法和调校思路">
+<h1>超频和降功耗</h1>
+<p class="lead">挖 Pearl 调显卡的目标是省电，不是冲高算力。这个算法主要消耗显卡核心的计算能力，对显存频率不敏感，所以可以把功耗上限压低、显存频率降下来，算力几乎不变，而功耗能降两三成。Windows 上用 MSI Afterburner 来调，HiveOS 在后台的超频页面里调。</p>
+
+<h2>为什么要调</h2>
+<p>显卡出厂设置是为游戏准备的，追求的是瞬间性能，功耗并不经济。挖矿是全年无休的持续负载，电费是最大的成本。同一来源的测试数据显示，RTX 4090 在三周内从 326 瓦调到 280 瓦，算力反而从 304.6 升到 308.2 TH/s；RTX 3080 从 227 瓦调到 159 瓦。按每度电 0.10 美元算，一张 3080 一年能省下约 60 美元电费。</p>
+<p>功耗降下来还有两个附带的好处：温度更低，风扇转速更低，显卡寿命更长，噪音也更小。</p>
+
+<h2>调校思路</h2>
+<p>和以前挖以太坊时"降核心、拉显存"的做法正好相反，Pearl 的思路是：</p>
+<ul>
+<li><b>功耗上限：</b>往下压，这是省电的主要手段。</li>
+<li><b>核心频率：</b>在功耗受限的前提下适当加一点，让显卡在同样的功耗下跑得更快。</li>
+<li><b>显存频率：</b>不加，甚至降低或锁定在较低的频率。</li>
+<li><b>风扇：</b>设置为让核心温度保持在 65 到 70 度左右。</li>
+</ul>
+
+<h2>在 Windows 上用 MSI Afterburner</h2>
+<h3>第 1 步：安装</h3>
+<p>从微星官网下载 MSI Afterburner 并安装。它适用于所有品牌的显卡，不限于微星。网上有不少仿冒的下载站，认准微星官网。</p>
+<h3>第 2 步：认识界面</h3>
+<p>主界面上有几个滑块，挖矿会用到四个：Power Limit（功耗上限，百分比）、Core Clock（核心频率偏移）、Memory Clock（显存频率偏移）、Fan Speed（风扇转速）。多卡的话，在设置里可以选择当前调的是哪一张卡。</p>
+<h3>第 3 步：先记录基准</h3>
+<p>在默认设置下让矿工跑十分钟，记下每张卡的算力、功耗和温度。之后每改一次设置都和这组数字比较。</p>
+<h3>第 4 步：压功耗</h3>
+<p>把 Power Limit 从 100% 降到 80%，点应用（对勾图标）。等几分钟，看算力变化。算力基本没掉，就继续每次降 5%，直到算力开始明显下降，然后回退一档。大多数显卡在 60% 到 75% 之间能找到最划算的位置。</p>
+<h3>第 5 步：调核心和显存</h3>
+<p>把 Memory Clock 往负方向拉，观察算力是否受影响，不受影响就保持在低位。然后把 Core Clock 每次加 25 到 50，观察算力是否提升、有没有出现无效份额。出现无效份额、花屏或矿工崩溃，说明加过头了，回退。</p>
+<h3>第 6 步：稳定性测试和保存</h3>
+<p>找到一组满意的参数后，至少连续跑 24 小时，确认没有崩溃、无效份额比例正常。然后在 Afterburner 里把这组参数保存到一个配置档位，并打开"开机自动应用"（界面上的 Startup 按钮），否则重启后会恢复默认。</p>
+
+<h2>在 HiveOS 上</h2>
+<p>进入矿机页面的"超频"标签，Nvidia 显卡可以设置核心频率偏移、显存频率偏移、功耗上限（单位是瓦，不是百分比）和风扇转速。新版 HiveOS 还支持直接锁定核心频率和显存频率到一个固定值，用来压功耗比设偏移量更直接。一家矿池公布的参考设置里，RTX 5080 在功耗上限 250 瓦并锁定频率后，功耗下降约 7%，算力不变。</p>
+
+<h2>SRBMiner 的备用内核</h2>
+<p>SRBMiner-MULTI 有一个 <code>--pearl-k2</code> 参数，启用另一套计算内核，在 RTX 3070、3070 Ti、4070 Ti、5070 Ti 等型号上可以配合更高的核心频率使用。这几个型号的用户可以在启动命令末尾加上它，和不加时各跑一段时间比较。</p>
+
+<h2>安全范围</h2>
+<ul>
+<li>核心温度长期控制在 70 度以下，不要超过 80 度。</li>
+<li>有显存温度读数的显卡，显存温度不要超过 95 度。Pearl 对显存压力小，一般不是问题。</li>
+<li>降低功耗上限本身没有风险，最坏的结果只是算力下降。提高核心频率才可能带来不稳定。</li>
+<li>不要修改电压上限，不要刷改过的显卡固件。这些对挖 Pearl 没有帮助。</li>
+</ul>
+
+<h2>各型号参考参数</h2>
+<p class="note">按型号整理的参数表正在收集中，计划给出每张卡的核心偏移、显存设置、功耗上限和对应的实测算力，并注明数据来源和日期。同一型号不同品牌、不同批次的显卡体质有差别，任何参数表都只能作为起点，最终还是要按上面的步骤自己试出来。</p>
+</article>
+
+<article class="pg" id="software-compare" data-s="software" data-n="矿工软件对比" data-u="/software/compare" data-t="Pearl 矿工软件对比：SRBMiner、BzMiner、PeakMiner 哪个好">
+<h1>Pearl 矿工软件对比</h1>
+<p class="lead">Nvidia 显卡首选 SRBMiner-MULTI 或 BzMiner；Intel Arc 用 ARCMiner 或 BzMiner；AMD RX 6000 系用 SRBMiner-MULTI 或 BzMiner。第三方矿工的抽水在 0 到 2% 之间，多数闭源。</p>
+<div class="tw wide"><table>
+<tr><th>软件</th><th>支持显卡</th><th>系统</th><th>备注</th></tr>
+<tr><td>SRBMiner-MULTI</td><td>Nvidia、AMD RX 6000</td><td>Windows、Linux</td><td>实测站记录的抽水为 2%</td></tr>
+<tr><td>BzMiner</td><td>Nvidia、AMD、Intel Arc</td><td>Windows、Linux</td><td>三家显卡通吃</td></tr>
+<tr><td>PeakMiner</td><td>Nvidia</td><td>Windows、Linux</td><td>抽水 2%；按端口自动选 TCP 或 SSL；可配置多个备用矿池；本机 4068 端口提供状态查询</td></tr>
+<tr><td>lpminer</td><td>Nvidia</td><td>Windows</td><td>配置最简单</td></tr>
+<tr><td>ARCMiner</td><td>Intel Arc</td><td>待确认</td><td>Arc 专用</td></tr>
+<tr><td>WildRig Multi</td><td>待确认</td><td>待确认</td><td>支持 pearlhash</td></tr>
+<tr><td>vllm-miner（官方）</td><td>H100、H200</td><td>Linux</td><td>边推理边 solo，见<a href="#mining-official-miner">官方矿工</a></td></tr>
+</table></div>
+<h2>命令格式</h2>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool 矿池地址:端口 --wallet 钱包地址.矿机名
+
+bzminer -a pearl -p stratum+tcp://矿池地址:端口 -w 钱包地址/矿机名 --nvidia 1 --amd 1 --intel 1</pre>
+<p class="note">各软件的确切抽水比例和开源情况待逐个核对后补全。下载只走作者的 GitHub 发布页。</p>
+</article>
+
+<article class="pg" id="pools-compare" data-s="pools" data-n="矿池对比" data-u="/pools/compare" data-t="Pearl 矿池对比：费率、起付额、结算方式、自动兑换">
+<h1>Pearl 矿池对比</h1>
+<p class="lead">社区矿池费率多在 1% 到 3%。选池主要看三点：费率和结算方式、离你最近的服务器、是否需要自动兑换成 USDT 或 BTC。</p>
+<div class="tw wide"><table>
+<tr><th>矿池</th><th>费率</th><th>结算</th><th>付款</th><th>备注</th></tr>
+<tr><td>Kryptex</td><td>PPS+ {{kfee_pps}}%，SOLO {{kfee_solo}}%（矿池接口，{{date}}）；2026 年 9 月为 PPS+ 2%</td><td>PPS+、SOLO</td><td>PEARL 或 BTC/USDT/ETH/LTC</td><td>起付 1 PEARL；8 个地区节点含新加坡、香港；份额最大；BigONE 合作矿池</td></tr>
+<tr><td>Peryn</td><td>1%</td><td>PPLNS</td><td>PEARL</td><td>份额第二，约 19%</td></tr>
+<tr><td>HeroMiners</td><td>1%</td><td>PPS+、SOLO</td><td>PEARL</td><td>多币种矿池，多地区节点</td></tr>
+<tr><td>LuckyPool</td><td>1%</td><td>PROP、SOLO</td><td>PEARL</td><td>全球节点</td></tr>
+<tr><td>PearlHash</td><td>1% 到 5%</td><td>待确认</td><td>PEARL</td><td>闭源</td></tr>
+<tr><td>PearlFortune</td><td>5%</td><td>待确认</td><td>PEARL</td><td>提供公开的网络统计和参考算力表</td></tr>
+<tr><td>官方矿池</td><td>20%</td><td>待确认</td><td>PEARL</td><td>只接受 H100/H200</td></tr>
+</table></div>
+<p class="note warn">这张表的大部分费率来自 Kryptex 自己的对比文章，存在利益相关，各池以自己官网为准。正式站需要逐个矿池核对并标注核对日期。</p>
+</article>
+
+<article class="pg" id="pools-connect" data-s="pools" data-n="连接矿池和查看收益" data-u="/pools/how-to-connect" data-t="Pearl 矿池怎么用：连接、查看算力和收益、设置起付额、看懂面板">
+<h1>连接矿池、查看收益和设置打款</h1>
+<p class="lead">矿池不需要注册账号，你的钱包地址就是账号。把矿池地址和钱包地址写进矿工软件的启动命令，挖上十几分钟后，在矿池网站上搜索自己的地址，就能看到算力、余额和打款记录。这一页说明面板上每个数字的含义，以及怎么设置打款。</p>
+
+<h2>矿池是怎么给你算钱的</h2>
+<p>你的显卡每隔一会儿会向矿池提交一份"份额"，证明它确实在干活。矿池根据你提交的有效份额数量来计算你的贡献。结算方式常见的有三种，直接影响收益的稳定程度。</p>
+<div class="tw wide"><table>
+<tr><th>方式</th><th>怎么算</th><th>特点</th></tr>
+<tr><td>PPS+</td><td>每提交一份有效份额就按固定价格计入余额，矿池运气好坏由矿池承担</td><td>收益最平稳，每天差不多，适合新手</td></tr>
+<tr><td>PPLNS</td><td>矿池挖到块后，按最近一段时间内各人的份额比例分配</td><td>每天波动较大，长期平均下来和 PPS+ 接近。频繁开关机会吃亏</td></tr>
+<tr><td>PROP</td><td>按每一轮出块期间的份额比例分配</td><td>和 PPLNS 类似，波动较大</td></tr>
+<tr><td>SOLO</td><td>只有你自己挖到块才有收入，整块奖励归你</td><td>可能很久没有任何收入，适合大算力</td></tr>
+</table></div>
+
+<h3>第 1 步：拿到矿池的连接信息</h3>
+<p>打开矿池的 Pearl 页面，通常会有一个"开始挖矿"或命令生成器的区域。在里面填入钱包地址和矿机名，选择矿工软件和服务器地区，页面会生成一行完整的命令，直接复制到启动文件里即可。手动拼写的话，需要三样东西：服务器地址、端口、地址和矿机名的分隔格式。</p>
+
+<h3>第 2 步：启动后在矿池上找到自己</h3>
+<p>矿工软件跑起来之后，回到矿池页面，在搜索框里粘贴你的钱包地址并回车。Kryptex 一般在开挖后 10 到 15 分钟显示数据，有的矿池一分钟左右就能看到。</p>
+<p>如果半小时后还是查不到，按顺序检查：矿工窗口里是否有份额被接受的提示；命令里的地址是否完整；连接的是不是这个矿池；地址和矿机名之间的分隔符对不对。</p>
+
+<h3>第 3 步：看懂面板</h3>
+<div class="tw wide"><table>
+<tr><th>面板上的项目</th><th>意思</th><th>怎么看</th></tr>
+<tr><td>当前算力</td><td>根据最近几分钟的份额估算</td><td>上下跳动是正常的，不用在意</td></tr>
+<tr><td>平均算力（24 小时）</td><td>一整天的平均值</td><td>应接近矿工软件显示的数字，收益按它算</td></tr>
+<tr><td>有效份额 / 无效份额</td><td>被接受和被拒绝的提交数量</td><td>无效比例长期超过 2% 就要排查</td></tr>
+<tr><td>未确认余额</td><td>已计入但矿池挖到的块尚未成熟的部分</td><td>新块需要 100 个区块成熟，约 5 个多小时</td></tr>
+<tr><td>可付余额</td><td>可以打款的金额</td><td>达到起付额后自动打出</td></tr>
+<tr><td>矿机列表</td><td>每台矿机的在线状态和算力</td><td>某台长时间离线说明它停了</td></tr>
+</table></div>
+
+<h3>第 4 步：设置起付额</h3>
+<p>起付额是余额累积到多少才给你打款。在 Kryptex 上，进入个人面板的设置（Settings）可以修改，最低是 1 PEARL。修改时矿池会要求你输入矿机的 IP 地址来验证身份，防止别人拿着你的公开地址乱改设置。</p>
+<p>起付额设多少合适：如果打到自己的钱包，设低一点没有坏处，Kryptex 的打款手续费由矿池承担。如果打到交易所，要确认起付额高于交易所的最小充值额；BigONE 的最小充值额是 0.00000001 PEARL，所以没有这个顾虑。</p>
+
+<h3>第 5 步：确认到账</h3>
+<p>打款后，面板的打款记录（Payouts）里会出现一条记录和一个交易编号。把交易编号或你的地址粘贴到 Pearl 区块浏览器里，可以看到这笔转账的确认数。打到交易所的话，要等交易所要求的确认数满了才会显示在账户里，BigONE 是 10 个确认，约半小时。</p>
+
+<h2>长期不挖，矿池里的零头会被清掉</h2>
+<p>Kryptex 的规则是，不再活跃的地址留在矿池里的余额，90 天后会被删除。如果你打算停挖，而确认余额还不到 1 PEARL 的起付额，最好再挖一会儿把它凑够，让矿池打出来。已经打到你钱包里的币不受这条规则影响。其他矿池也有类似规定，停挖前看一眼各自的说明。</p>
+
+<h2>用命令查询余额和打款</h2>
+<p>习惯用命令行或者想写脚本监控的读者，可以直接调用 Kryptex 的公开接口，把末尾换成自己的地址：</p>
+<pre>curl -s "https://pool.kryptex.com/prl/api/v1/miner/balance/你的地址"
+curl -s "https://pool.kryptex.com/prl/api/v1/miner/payouts/你的地址"
+curl -s "https://pool.kryptex.com/prl/api/v3/miner/workers/你的地址"</pre>
+<p>第一条返回余额，其中 <code>confirmed</code> 是已经成熟、计入起付额的部分，<code>unconfirmed</code> 是还在 100 个区块成熟期内的部分，<code>threshold</code> 是你的起付额。第二条返回打款记录，第三条返回各台矿机的状态。查询不需要登录，也不需要钱包在线。</p>
+
+<h2>自动兑换</h2>
+<p>有的矿池可以替你把挖到的 PEARL 自动卖掉，直接打 USDT 或 BTC 给你，Kryptex 提供这项功能，需要用它的账号而不是钱包地址来挖。好处是省去自己卖币，坏处是成交价格和时机由矿池决定。想自己掌握卖出时机的人，直接收 PEARL，再到交易所卖。</p>
+
+<h2>要不要分散到小矿池</h2>
+<p>Pearl 的算力目前集中在少数几个矿池，最大的一家接近全网一半。从你个人的收益看，同样费率和结算方式下，大池小池的长期期望是一样的，区别只在于 PPLNS 类的小池波动更大。从网络安全的角度看，算力分散一些更好。两方面自己权衡。各矿池的份额见<a href="#pools-share">算力分布</a>。</p>
+</article>
+
+<article class="pg" id="pools-share" data-s="pools" data-n="算力分布" data-u="/pools/hashrate-share" data-t="Pearl 矿池算力分布和集中度">
+<h1>矿池算力分布</h1>
+<p class="lead">Pearl 的算力集中度偏高。Kryptex 一家占 45% 左右，前五个出块地址合计超过 85%。</p>
+<ul>
+<li>MiningBoard 榜单：Kryptex 约 44.5%，Peryn 约 19.1%，pearlhash.xyz 约 8.6%，另有 60 多个小矿池。</li>
+<li>11 月下旬对最近 720 个块的统计：单一出款地址占 48.8%，前五合计 86.8%。</li>
+<li>10 月下旬浏览器数据：Kryptex 约 53%，前三合计约 82%。</li>
+</ul>
+<p>对矿工的实际意义：单一矿池接近半数算力是网络风险。费率相同的情况下，选份额小一些的矿池对网络更健康，收益期望不变。</p>
+</article>
+
+<article class="pg" id="network-stats" data-s="network" data-n="算力、难度、区块奖励" data-u="/network/hashrate" data-t="Pearl 全网算力、难度和区块奖励（实时）">
+<h1>全网算力、难度、区块奖励</h1>
+<p class="lead">{{date}}：全网算力约 {{nethash_eh}} EH/s，区块高度 {{height}}，区块奖励约 {{reward}} PEARL，目标出块间隔 194 秒，每天新增约 {{emission_wan}} 万枚。数据来自 Kryptex 矿池接口，每天更新。</p>
+<div class="tw wide"><table>
+<tr><th>日期</th><th class="n">算力 EH/s</th><th class="n">难度</th><th class="n">币价 $</th></tr>
+<tr><td>2026-10-06</td><td class="n">待补</td><td class="n">3,481 万</td><td class="n">待补</td></tr>
+<tr><td>2026-10-27</td><td class="n">71 到 89</td><td class="n">4,920 万</td><td class="n">1.73</td></tr>
+<tr><td>2026-12-11</td><td class="n">105.7</td><td class="n">6,764 万</td><td class="n">1.54</td></tr>
+</table></div>
+<p>难度在两个月里接近翻倍。目标出块间隔是 194 秒，实际一直偏快，说明算力持续流入。正式站这一页是三条时间序列图。</p>
+</article>
+
+<article class="pg" id="network-emission" data-s="network" data-n="发行曲线查询" data-u="/network/emission" data-t="Pearl 发行曲线：区块奖励怎么递减、已挖出多少、未来产出表">
+<h1>Pearl 发行曲线</h1>
+<p class="lead">Pearl 没有减半，区块奖励每个块都比上一个少一点。到区块 t 的累计发行量 = 21 亿 × t ÷ (t + 650,226)，在区块 650,226（按目标速度约 2029 年底）挖出一半。</p>
+<div class="grid form wide">
+<div><label for="e-t">区块高度</label><input id="e-t" type="number" value="155582"></div>
+</div>
+<div class="grid wide" style="margin-top:12px">
+<div class="stat"><b id="e-r"></b><span>该高度区块奖励 PEARL</span></div>
+<div class="stat"><b id="e-s"></b><span>累计已挖出</span></div>
+<div class="stat"><b id="e-p"></b><span>占 21 亿上限</span></div>
+<div class="stat"><b id="e-d"></b><span>按 194 秒出块的日新增</span></div>
+</div>
+<div class="tw wide" style="margin-top:14px"><table>
+<tr><th class="n">区块高度</th><th>按目标速度的大致时间</th><th class="n">区块奖励 PEARL</th><th class="n">累计发行</th><th class="n">占上限</th></tr>
+<tr><td class="n">155,582</td><td>2026 年 12 月（当前）</td><td class="n">2,103</td><td class="n">4.05 亿</td><td class="n">19.3%</td></tr>
+<tr><td class="n">200,000</td><td>2027 年 3 月</td><td class="n">1,889</td><td class="n">4.94 亿</td><td class="n">23.5%</td></tr>
+<tr><td class="n">300,000</td><td>2027 年 11 月</td><td class="n">1,512</td><td class="n">6.63 亿</td><td class="n">31.6%</td></tr>
+<tr><td class="n">400,000</td><td>2028 年 6 月</td><td class="n">1,238</td><td class="n">8.00 亿</td><td class="n">38.1%</td></tr>
+<tr><td class="n">650,226</td><td>2029 年 12 月</td><td class="n">807</td><td class="n">10.50 亿</td><td class="n">50.0%</td></tr>
+</table></div>
+<p class="note">表格由本站按公式计算，已用三个公开数据点核对（区块 1 奖励约 3,230、区块 122,062 累计约 3.319 亿、区块 155,582 奖励约 2,103）。实际出块比目标快，日期会提前。</p>
+</article>
+
+<article class="pg" id="network-upgrades" data-s="network" data-n="升级和安全公告" data-u="/network/upgrades" data-t="Pearl 共识升级和安全公告时间线：矿工要不要更新">
+<h1>升级和安全公告</h1>
+<p class="lead">Pearl 的升级没有矿工投票，由 Pearl Research Labs 定好区块高度直接激活。到期没更新的矿工和节点会产出无效份额，所以每次都必须跟。</p>
+<div class="tw wide"><table>
+<tr><th>时间</th><th>高度</th><th>内容</th><th>矿工影响</th></tr>
+<tr><td>2026-06-12</td><td>71,935</td><td>MoE 硬分叉</td><td>必须更新</td></tr>
+<tr><td>2026 年 7 月</td><td>91,630</td><td>仅限稠密模型的软分叉</td><td>更新矿工</td></tr>
+<tr><td>2026 年 8 月</td><td>96,251</td><td>排名惩罚软分叉</td><td>旧矿工算力被削 50% 到 87.5%</td></tr>
+<tr><td>2026-08-11</td><td>99,000</td><td>加盐噪声种子硬分叉</td><td>节点需 v1.4.1；旧矿工份额无效</td></tr>
+<tr><td>2026-10-13</td><td>无分叉高度</td><td>节点 v1.5.0 安全加固</td><td>要求全部运营者升级，矿工和矿池优先</td></tr>
+<tr><td>2026-10-21</td><td>无</td><td>节点 v1.5.3</td><td>当时的推荐版本</td></tr>
+<tr><td>2026-11-17</td><td>测试网 67,415</td><td>FP8 在测试网激活</td><td>主网日期未定，见<a href="#faq-fp8">FP8 影响</a></td></tr>
+</table></div>
+</article>
+
+<article class="pg" id="network-explorers" data-s="network" data-n="浏览器和官方链接" data-u="/network/explorers" data-t="Pearl 区块浏览器、官网、GitHub 等官方链接">
+<h1>区块浏览器和官方链接</h1>
+<p class="lead">认准这几个地址，别从搜索广告或群里的链接下载钱包和矿工。</p>
+<ul>
+<li>区块浏览器：explorer.pearlresearch.ai；社区浏览器 prlscan、pearltrack.io（后者提供按地址查询余额的接口）</li>
+<li>官网：pearlresearch.ai/network</li>
+<li>代码：github.com/pearl-research-labs/pearl</li>
+<li>X：x.com/prlnet　Discord：discord.gg/joinpearl</li>
+<li>截至 10 月下旬没有发现官方 Telegram，自称官方的 Telegram 群要当心</li>
+</ul>
+<p>行情站上的编号：CoinGecko 为 <code>pearl-2</code>，CoinMarketCap 为 41876。原生 Pearl 没有合约地址，任何"Pearl 合约地址"都不是它。</p>
+</article>
+
+<article class="pg" id="wallet-create" data-s="wallet" data-n="创建钱包" data-u="/wallet/create" data-t="Pearl 钱包怎么创建：官方钱包下载安装、助记词备份、收款地址">
+<h1>创建 Pearl 钱包：下载、安装和备份</h1>
+<p class="lead">Pearl 的官方钱包是一个桌面程序，从项目的 GitHub 仓库下载。安装后创建钱包，抄下助记词，就能得到一个以 <code>prl1</code> 开头的收款地址。整个过程大约十分钟，其中最重要的一步是把助记词抄在纸上保管好。</p>
+
+<h2>钱包、地址、助记词分别是什么</h2>
+<p>第一次接触的读者常把这三样东西搞混，先说清楚。</p>
+<p><b>地址</b>相当于银行卡号，是公开的，可以发给任何人，矿池就是往这个地址打币。Pearl 的地址以 <code>prl1</code> 开头，共 63 个字符。</p>
+<p><b>助记词</b>是 12 个英文单词，相当于这张卡的全部控制权。谁拿到这 12 个词，谁就能转走里面的币，而且无法追回。反过来，电脑坏了、钱包软件删了都不要紧，只要助记词还在，在任何一台电脑上重新安装钱包就能恢复。</p>
+<p><b>钱包软件</b>只是一个查看余额和发起转账的工具，币本身记在区块链上，不在软件里。</p>
+
+<h3>第 1 步：下载</h3>
+<p>打开 GitHub 上 pearl-research-labs/pearl 仓库的 Releases 页面。这个页面上有好几类发布，名字里带 pearl-wallet 的才是钱包，例如 pearl-wallet-v3.0.0。名字是 pearl-windows-amd64 之类的是节点和命令行工具，不是我们要的。</p>
+<p>在钱包那一条发布的 Assets 列表里，Windows 用户下载安装程序，文件名形如 <code>Pearl-Wallet-Setup-3.0.0.exe</code>。发布页同时提供 SHA-256 校验值，谨慎的读者可以核对。</p>
+<p>请只从这个官方仓库下载。搜索引擎广告和聊天群里的"Pearl 钱包"有不少是仿冒的，装上之后助记词会被偷走。</p>
+
+<h3>第 2 步：安装</h3>
+<p>杀毒软件可能会拦截安装程序或删除钱包文件。安装前先暂停实时防护，装完后把钱包的安装文件夹加入排除项，再恢复防护。</p>
+<p>双击安装程序，选择为当前用户还是所有用户安装，一路点"下一步"，确认安装位置后点"安装"，最后点"完成"。保持"运行 Pearl Wallet"的勾选，钱包会自动打开。</p>
+
+<h3>第 3 步：创建钱包</h3>
+<ol>
+<li>在欢迎界面点 Create A New Wallet。</li>
+<li>输入钱包名称，设置一个密码并再输入一遍确认，点 Create Wallet。这个密码是打开本机钱包用的，忘了密码就只能靠助记词恢复。</li>
+<li>屏幕上会显示助记词。拿纸笔按顺序抄下来，核对一遍拼写，然后点 I've Secured My Seed。</li>
+<li>钱包会让你填写其中几个指定位置的单词，用来确认你确实抄了。填好后点 Verify &amp; Continue。</li>
+</ol>
+
+<h3>第 4 步：找到收款地址</h3>
+<p>进入主界面后点 Receive，在 Your Receive Address 下面就是你的地址。点复制，把它粘贴到矿工软件的启动命令里。</p>
+<p>钱包同步区块需要一些时间，但你不需要等它同步完。地址在创建那一刻就已经有效，可以马上用来收币，只是余额要等同步完成后才显示得出来。也可以直接到区块浏览器里搜索自己的地址查看到账情况。</p>
+
+<h2>助记词怎么保管</h2>
+<ul>
+<li>手抄在纸上，至少两份，放在两个不同的地方。</li>
+<li>不要拍照，不要截图，不要存在网盘、备忘录、邮箱或聊天记录里。</li>
+<li>不要在任何网页上输入助记词。声称输入助记词就能"领取空投""验证钱包""解锁奖励"的页面全部是骗局。</li>
+<li>官方人员、矿池客服、交易所客服都不会向你索要助记词。</li>
+<li>跑矿工软件的电脑上最好不要装钱包。矿工软件大多不开源，把两者分开更稳妥。挖矿只需要地址，不需要钱包在线。</li>
+</ul>
+
+<h2>已知问题</h2>
+<ul>
+<li>Pearl 只使用 Taproot 地址，不存在其他格式。</li>
+<li>Ledger 和 Trezor 目前都不支持原生 PEARL，暂时无法用硬件钱包保管。</li>
+<li>使用 Apple 芯片的 Mac 上，有用户反馈钱包打开时提示"已损坏"，需要留意官方后续版本。</li>
+<li>发布包带有校验值，但没有 GPG 签名。</li>
+</ul>
+
+<h2>没有图形界面的机器</h2>
+<p>Linux 服务器、WSL 和矿机系统上没法运行桌面钱包，可以用官方的命令行钱包，功能相同，见<a href="#wallet-cli">命令行钱包</a>。</p>
+
+<h2>不想自己保管：用交易所地址</h2>
+<p>如果你挖到就卖，不打算长期持有，可以不装钱包，直接用交易所的 PEARL 充值地址收币。BigONE 的充值地址是固定的，最小充值额极低，矿池的每一笔打款都能入账。代价是币由交易所托管，账户安全取决于你的邮箱、密码和两步验证。做法见<a href="#trade-sell-guide">在 BigONE 卖出 PEARL</a>。</p>
+</article>
+
+<article class="pg" id="wallet-cli" data-s="wallet" data-n="命令行钱包" data-u="/wallet/cli" data-t="Pearl 命令行钱包教程：oyster 和 prlctl 创建钱包、生成地址、查余额、转账">
+<h1>Pearl 命令行钱包：oyster 和 prlctl</h1>
+<p class="lead">除了桌面钱包，Pearl 官方还提供一套命令行钱包，适合 Linux 服务器、WSL 和没有图形界面的矿机。它由两个程序组成：<code>oyster</code> 负责保管私钥和签名，<code>prlctl</code> 用来向它发指令。这一页讲怎么创建钱包、生成收款地址、查余额和转账，以及几个实际会遇到的报错。</p>
+
+<h2>先弄清三个程序</h2>
+<div class="tw wide"><table>
+<tr><th>程序</th><th>作用</th><th>挖矿需要吗</th></tr>
+<tr><td><code>oyster</code></td><td>钱包守护进程，保存私钥，给转账签名</td><td>生成地址和转账时需要运行，挖矿时可以关着</td></tr>
+<tr><td><code>prlctl</code></td><td>控制工具，向 oyster 发送命令</td><td>同上</td></tr>
+<tr><td><code>pearld</code></td><td>全节点，保存完整区块链</td><td>不需要。钱包可以用轻量模式直接连网络</td></tr>
+</table></div>
+<p>挖矿只需要一个地址，矿池按地址记账，钱包不必在线。只有要转出币的时候才需要把钱包启动起来。</p>
+
+<h3>第 1 步：下载并校验</h3>
+<p>在 GitHub 上 pearl-research-labs/pearl 仓库的 Releases 页面，找名字以 pearl-wallet 开头的最新发布，下载其中的 Linux 命令行包，文件名形如 <code>go-binaries-linux-amd64-2.0.7.tar.gz</code>，同时打开同一发布里的 <code>checksums.txt</code>。</p>
+<pre>mkdir -p ~/pearl-wallet &amp;&amp; cd ~/pearl-wallet
+curl -fL -o wallet.tar.gz 下载链接
+sha256sum wallet.tar.gz
+tar -xzf wallet.tar.gz</pre>
+<p>把 <code>sha256sum</code> 的输出和 <code>checksums.txt</code> 里对应的那一行对比，一致再解压。解压后会得到 <code>oyster</code>、<code>prlctl</code>、<code>pearld</code> 三个文件。</p>
+<p>版本一定要用新的。旧版命令行钱包会在网络硬分叉的高度停止同步，之后显示的余额是过时的：1.0.2 版停在 2026 年 6 月的分叉，1.1.0 版停在 8 月 11 日的分叉。另外，2.0.7 之前的发行版内置的是已经失效的节点发现域名，启动后找不到节点，需要手动指定，见第 3 步。</p>
+
+<h3>第 2 步：创建钱包</h3>
+<pre>cd ~/pearl-wallet
+./oyster -u 自定义用户名 -P '自定义密码' --create</pre>
+<p>这里的用户名和密码只是本机上 prlctl 连接 oyster 用的凭据，和资金安全无关，自己随便定，后面每条命令都要用同一组。接下来程序会依次提问：</p>
+<ol>
+<li><b>私钥口令。</b>自己设一个并牢记，以后每次转账都要用它解锁。</li>
+<li><b>是否对公开数据再加一层加密。</b>回答 <code>n</code>。如果答了 y，以后每次启动都要多带一个参数，容易忘。</li>
+<li><b>是否已有钱包种子。</b>新建钱包回答 <code>n</code>。</li>
+<li><b>屏幕显示助记词。</b>拿纸笔抄下来，不要截图，不要复制到任何地方。抄完输入 <code>OK</code>。</li>
+</ol>
+<p>看到 <code>The wallet has been created successfully.</code> 就创建好了。</p>
+<p>请分清三样东西：用户名和密码只在本机有效；私钥口令用来解锁转账；助记词是恢复钱包的最终手段。保护资金的是后两样。助记词一旦被别人看到，这个钱包就不能再用了，应当新建一个钱包并把币转走。</p>
+
+<h3>第 3 步：启动钱包</h3>
+<p>钱包需要连上 Pearl 网络才能工作。用轻量模式启动：</p>
+<pre>./oyster -u 用户名 -P '密码' --noservertls --usespv</pre>
+<p>保持这个窗口开着。看到日志里出现 <code>New valid peer</code> 和 <code>Syncing to block height</code> 就说明连上了。</p>
+<p>如果一直找不到节点，日志里出现 DNS 查找失败之类的提示，多半是你用的版本早于 2.0.7，它查询的旧域名已经停用。有两个办法：升级到 2.0.7 或更新的版本；或者手动告诉它节点的 IP 地址。先查出当前可用的节点：</p>
+<pre>for s in reef tide stream; do
+  curl -s "https://dns.google/resolve?name=$s.seeder.pearlnetwork.net&amp;type=A" \
+   | grep -o '"data":"[0-9.]*"' | grep -o '[0-9.]*' | head -2
+done</pre>
+<p>把输出的几个 IP 用 <code>--addpeer</code> 加到启动命令后面：</p>
+<pre>./oyster -u 用户名 -P '密码' --noservertls --usespv \
+  --addpeer=IP1 --addpeer=IP2 --addpeer=IP3</pre>
+
+<h3>第 4 步：生成收款地址</h3>
+<p>另开一个终端窗口：</p>
+<pre>cd ~/pearl-wallet
+./prlctl -u 用户名 -P '密码' -s localhost:44207 --notls getnewaddress</pre>
+<p>输出一串以 <code>prl1p</code> 开头的字符，这就是你的收款地址，填到矿工的启动命令里。拿到地址后可以在第一个窗口按 Ctrl 加 C 关掉 oyster，挖矿不受影响。</p>
+
+<h3>第 5 步：查余额</h3>
+<p>按第 3 步启动 oyster，等它同步完，然后：</p>
+<pre>./prlctl -u 用户名 -P '密码' -s localhost:44207 --notls --wallet getbalance</pre>
+<p>不想启动钱包的话，直接到区块浏览器里搜索你的地址也能看到余额。</p>
+
+<h3>第 6 步：转账</h3>
+<p>转账前钱包是锁着的，要先用私钥口令解锁一小段时间，转完再锁上。下面三条命令依次是：解锁 120 秒、转账、锁定。</p>
+<pre> ./prlctl -u 用户名 -P '密码' -s localhost:44207 --notls --wallet walletpassphrase '你的私钥口令' 120
+./prlctl -u 用户名 -P '密码' -s localhost:44207 --notls --wallet sendtoaddress "对方地址" 数量 0.0001
+./prlctl -u 用户名 -P '密码' -s localhost:44207 --notls --wallet walletlock</pre>
+<p>有三个细节要注意。</p>
+<p>第一，<code>sendtoaddress</code> 的第三个参数是手续费率，单位是每千字节多少 PEARL，必须填。这和比特币钱包不一样，比特币的同名命令在这个位置是备注。实测填 <code>0.0001</code> 可以正常转出，一笔 30 枚的转账实际手续费约为 0.000125 枚。</p>
+<p>第二，第一条命令前面故意留了一个空格。在 Ubuntu 的默认设置下，以空格开头的命令不会被记进命令历史，这样口令就不会留在历史文件里。</p>
+<p>第三，第一次往一个新地址转账，先转一小笔做测试，对方确认收到后再转大额。转账成功时屏幕上只会输出一串交易编号。</p>
+<p>转账后在区块浏览器里看到的转出金额可能比你实际转的多一点，那是钱包把找零转到了同一个钱包的另一个地址，不是丢了。以钱包里 <code>getbalance</code> 显示的余额为准。</p>
+
+<h2>常见报错</h2>
+<div class="tw wide"><table>
+<tr><th>报错</th><th>原因</th><th>处理</th></tr>
+<tr><td><code>-4: blockchain RPC is inactive</code></td><td>钱包没有连上网络</td><td>启动时带上 <code>--usespv</code>，连不上就加 <code>--addpeer</code></td></tr>
+<tr><td><code>DNS discovery failed … no such host</code></td><td>版本太旧，查询的节点域名已停用</td><td>升级到 2.0.7 以上，或按第 3 步手动添加节点</td></tr>
+<tr><td><code>401 Unauthorized</code></td><td>prlctl 用的用户名密码和启动 oyster 时的不一致</td><td>两边用同一组</td></tr>
+<tr><td><code>-13: Enter the wallet passphrase with walletpassphrase first</code></td><td>钱包处于锁定状态</td><td>先执行解锁命令</td></tr>
+<tr><td><code>invalid passphrase for master public key</code></td><td>创建钱包时对"公开数据加密"回答了 y</td><td>启动时加 <code>--walletpass</code> 参数，或用助记词重建钱包并回答 n</td></tr>
+<tr><td>提示 <code>.pearld/pearld.conf not found</code></td><td>prlctl 在找全节点的配置文件</td><td>无害，忽略</td></tr>
+<tr><td>余额长时间不变</td><td>钱包版本太旧，停在了某次硬分叉的高度</td><td>升级钱包程序</td></tr>
+</table></div>
+
+<h2>升级钱包程序</h2>
+<p>先停掉正在运行的 oyster，把旧的三个程序文件和主目录下的 <code>.oyster</code> 文件夹整个复制到一个备份目录，再把新版程序放到原位置，用原来的命令启动。<code>.oyster</code> 文件夹里是你的钱包数据，备份好它再动手。</p>
+
+<h2>几个基本参数</h2>
+<div class="tw wide"><table>
+<tr><th>项目</th><th>数值</th></tr>
+<tr><td>地址格式</td><td>以 <code>prl1p</code> 开头</td></tr>
+<tr><td>最小单位</td><td>1 PEARL = 100,000,000 grain</td></tr>
+<tr><td>节点之间通信端口</td><td>44108</td></tr>
+<tr><td>钱包本地接口端口</td><td>44207</td></tr>
+<tr><td>全节点本地接口端口</td><td>44107</td></tr>
+</table></div>
+<p class="note">本页命令整理自 GitHub 上公开的实机记录 zus12873/pearl-prl-mining-guide，在钱包发行版 v2.0.5 上验证，最后核对日期 2026-10-13。更新的版本以官方发布说明为准。</p>
+</article>
+
+<article class="pg" id="wallet-security" data-s="wallet" data-n="安全和骗局" data-u="/wallet/security" data-t="Pearl 钱包安全：假币、假钱包、假矿工和常见骗局">
+<h1>安全和常见骗局</h1>
+<p class="lead">Pearl 相关的骗局主要有四类：同名假币、假钱包和带毒矿工、索要助记词的"领币"页面、冒充官方的群和矿池。</p>
+<ul>
+<li><b>同名代币：</b>Perle（Solana 上的 PRL）、Parallel Governance、Oyster Pearl，以及 Solana、Base 上各种叫 Pearl 的代币，都不是这条链的币。</li>
+<li><b>WPRL：</b>WPRL 是 Wrapped PRL，由第三方托管发行的包装代币，不是链上原生的 PEARL。BigONE 有 WPRL/PEARL 交易对。持有它要承担托管方的风险。</li>
+<li><b>矿工软件：</b>多数第三方矿工闭源，只从作者的发布页下载，建议放在不存钱包的机器上跑。</li>
+<li><b>助记词：</b>任何要你输入助记词才能"领取 PEARL"的页面都是骗局。</li>
+<li><b>看着像官方的服务：</b>pool.pearlresearch.ai 需要 GitHub 组织登录且没有公开条款；compute.pearlresearch.ai 的云挖矿和网页钱包未经验证。使用前自己核实。</li>
+</ul>
+</article>
+
+<article class="pg" id="trade-where-to-sell" data-s="trade" data-n="在哪卖 / 在哪买" data-u="/trade/where-to-sell" data-t="挖出来的 Pearl 在哪卖：Coinbase、Kraken、BigONE 对比">
+<h1>挖出来的 Pearl 在哪卖</h1>
+<p class="lead">本站只列三家：Coinbase、Kraken 和 BigONE。前两家是美元交易对，BigONE 是 USDT 交易对，上线最早。</p>
+<div class="tw wide"><table>
+<tr><th>交易所</th><th>代号</th><th>交易对</th><th>上线时间</th><th>适合</th></tr>
+<tr><td>BigONE</td><td>PEARL</td><td>PEARL/USDT、PEARL/USDC、WPRL/PEARL</td><td>2026-06-25 公告上线</td><td>想换成稳定币的矿工</td></tr>
+<tr><td>Kraken</td><td>PEARL</td><td>美元交易对</td><td>2026-11-13</td><td>要出金到美元、欧元的用户</td></tr>
+<tr><td>Coinbase</td><td>PEARL</td><td>美元交易对</td><td>2026-11-13（二手来源）</td><td>美国用户</td></tr>
+</table></div>
+<h2>BigONE</h2>
+<ul>
+<li><b>上线最早。</b>2026 年 6 月 25 日公告上线，价格历史在三家里最长。10 月 19 日应项目方要求把代号改为 PEARL，余额不变，见<a href="#trade-ticker">改名说明</a>。</li>
+<li><b>现货。</b>PEARL/USDT、PEARL/USDC，卖出后直接拿到稳定币，适合用稳定币付电费和租金的矿工。</li>
+<li><b>WPRL/PEARL。</b>WPRL 是 Wrapped PRL，由第三方托管发行的包装代币，可以在这个交易对和 PEARL 互换。</li>
+<li><b>合约。</b>有 PEARLUSDT 永续合约，最高 50 倍杠杆，1 张等于 1 PEARL。想锁定币价的矿工可以用它对冲未来产出，参数和用法见<a href="#trade-perps">PEARL 永续合约</a>。没有借币。</li>
+<li><b>活期理财。</b>稳健理财里有 PEARL 活期产品，年化 4%，1 PEARL 起，可以开启自动参与，挖到的币暂时不卖时可以放进去。</li>
+<li><b>矿池直接打款。</b>PEARL 充值地址固定不变，可以填进矿工软件直接收矿池打款。最小充值额是 0.00000001 PEARL，矿池的任何一笔正常打款都会入账。</li>
+<li><b>合作矿池。</b>Kryptex 矿池是 BigONE 的合作方。Kryptex 的 Pearl 挖矿教程写明 Pearl 可以在 BigONE 交易，也可以使用 BigONE 的充值地址作为挖矿收款地址。</li>
+<li><b>活动。</b>不定期有面向 PEARL 充值的活动，例如 2026 年 12 月 1 日至 7 日的充值 PEARL 送 NOCK。当前活动以 BigONE 公告为准。</li>
+<li><b>充提参数。</b>充值 10 个确认到账，约半小时；最小充值 0.00000001 PEARL；提现手续费 0.02 PEARL。</li>
+<li><b>现货手续费。</b>0.2%，达到 VIP 4 后降到 0.1%。</li>
+</ul>
+<h2>卖币前核对三件事</h2>
+<ol>
+<li>代号：三家的代号都是 PEARL。搜到 PRL 的话，那是另一个币 Perle。见<a href="#trade-ticker">代号说明</a>。</li>
+<li>网络：只走 Pearl 原生链，地址以 <code>prl1</code> 开头。</li>
+<li>先小额试充一笔，到账后再转大额。</li>
+</ol>
+<p class="note">本站由个人算力爱好者运营。BigONE 为本站赞助方（赞助位示例），内容独立。</p>
+</article>
+
+<article class="pg" id="trade-sell-guide" data-s="trade" data-n="在 BigONE 卖出 PEARL" data-u="/trade/how-to-sell-on-bigone" data-t="怎么把挖到的 Pearl 卖掉：BigONE 充值、卖出 PEARL/USDT、提现全流程">
+<h1>把挖到的 PEARL 卖掉：BigONE 全流程</h1>
+<p class="lead">从矿池打款到拿到 USDT，一共五步：注册并完成验证、拿到 PEARL 充值地址、把币转进来、在现货市场卖出、提走 USDT。第一次做大约需要半小时，其中大部分时间是等充值确认。</p>
+
+<h2>先了解几个数字</h2>
+<div class="tw wide"><table>
+<tr><th>项目</th><th>BigONE 的参数</th></tr>
+<tr><td>代号</td><td>PEARL</td></tr>
+<tr><td>现货交易对</td><td>PEARL/USDT、PEARL/USDC</td></tr>
+<tr><td>充值到账</td><td>10 个网络确认，约半小时</td></tr>
+<tr><td>最小充值</td><td>0.00000001 PEARL</td></tr>
+<tr><td>提现手续费</td><td>0.02 PEARL</td></tr>
+<tr><td>现货手续费</td><td>0.2%，VIP 4 及以上降到 0.1%</td></tr>
+<tr><td>充值地址</td><td>固定不变</td></tr>
+</table></div>
+<p class="note">以上于 2026-12-12 确认。</p>
+
+<h3>第 1 步：注册并完成安全设置</h3>
+<ol>
+<li>在 BigONE 官网或 App 用邮箱或手机号注册。</li>
+<li>按提示完成身份验证。</li>
+<li>在安全设置里开启两步验证（2FA）。没有开启两步验证通常无法提现，而且这是保护账户最有效的一道措施，建议注册后马上做。</li>
+</ol>
+<p>进入网站前核对一下域名，从搜索广告点进去的仿冒站是交易所用户被盗的主要途径之一。把正确的网址存成书签，以后都从书签进。</p>
+
+<h3>第 2 步：拿到 PEARL 充值地址</h3>
+<ol>
+<li>登录后进入"资产"，点"充值"。</li>
+<li>在币种列表里搜索 PEARL。注意是 PEARL，不要选成名字相近的其他币。</li>
+<li>网络选择 PEARL，页面会显示你的充值地址，以 <code>prl1</code> 开头。</li>
+<li>点地址旁边的复制图标。</li>
+</ol>
+<p>这个地址是固定的，以后每次充值都用它。也可以把它直接填进矿工软件，让矿池把币打到交易所，省去中间一步。</p>
+<p>充值页上有两条提示要认真看：这个地址只能接收 PEARL，充入其他任何资产都无法找回；低于最小充值额的转账不会入账也无法退回。</p>
+
+<h3>第 3 步：把币转进来</h3>
+<p>如果币在你自己的官方钱包里：打开钱包，点 Send，粘贴刚才复制的充值地址，输入数量，确认发送。第一次建议先转一小笔，到账后再转剩下的。使用命令行钱包的读者，转账命令见<a href="#wallet-cli">命令行钱包</a>。</p>
+<p>如果是矿池直接打款：不需要任何操作，矿池打款后等待确认即可。</p>
+<p>转出后，Pearl 网络大约每三分钟出一个块，10 个确认约需半小时。期间可以在"资产"的充值记录里看到这笔充值和当前确认数。超过一个小时仍未到账，先到区块浏览器查这笔转账是否已经上链，再联系客服并提供交易编号。</p>
+
+<h3>第 4 步：卖出</h3>
+<ol>
+<li>进入"现货交易"，搜索并打开 PEARL/USDT 交易对。</li>
+<li>在下单区域选择"卖出"。</li>
+<li>选择下单方式。<b>限价单</b>是自己定一个价格，市场价格到了才成交，可能要等，但价格由你掌握。<b>市价单</b>是按当前市场上的买单立即成交，快，但数量大的时候成交均价会比你看到的价格低一些。</li>
+<li>输入数量，确认下单。</li>
+</ol>
+<p>一位矿工公开的变现记录里有个教训值得一提：他在一个深度很薄的盘口用市价单一次卖掉四十多枚，成交均价比当时看到的报价低了两成多，损失远大于手续费。小币种的买盘很浅，市价单会把买盘一路吃下去。</p>
+<p>给新手的建议：数量不大时，用限价单，价格填在盘口"买一"价附近，一般很快就能成交，又不会吃亏太多。数量大时分成几笔卖。成交后 USDT 会出现在现货账户里。</p>
+
+<h3>第 5 步：提走 USDT，或者留在平台</h3>
+<p>要把 USDT 转到别处，进入"资产"，点"提现"，选择 USDT，选择网络，填入对方地址和数量，通过两步验证后提交。网络一定要和收款方支持的网络一致，选错网络币会丢失。USDT 走 TRC-20 网络的提现费通常远低于以太坊网络，具体费用以提现页显示的为准。</p>
+<p>如果暂时不卖，BigONE 的稳健理财里有 PEARL 活期产品，年化 4%，1 PEARL 起，随存随取，可以开启自动参与。</p>
+
+<h2>想锁定币价：用合约对冲</h2>
+<p>矿工的收入是未来陆续挖到的币，币价下跌时收入会缩水。BigONE 有 PEARLUSDT 永续合约，1 张等于 1 PEARL。有经验的矿工会按未来一段时间的预计产量开等量的空单，这样币价下跌时合约的盈利可以弥补卖币少收的部分。</p>
+<p>合约带杠杆，操作不当会爆仓亏光保证金，不熟悉的读者不要轻易尝试，更不要用高杠杆。合约参数和链上合约的对比见<a href="#trade-perps">PEARL 永续合约</a>。</p>
+
+<h2>其他交易所</h2>
+<p>Coinbase 和 Kraken 也可以卖出 PEARL，它们提供美元交易对，适合需要直接提现到银行账户的用户，流程大同小异。三家的对比见<a href="#trade-where-to-sell">在哪卖</a>。</p>
+<p class="note">本站由个人算力爱好者运营，BigONE 为本站赞助方，内容独立。交易有风险，本页不构成投资建议。</p>
+</article>
+
+<article class="pg" id="trade-perps" data-s="trade" data-n="PEARL 永续合约" data-u="/trade/perpetual-futures" data-t="PEARL 永续合约在哪交易：BigONE 合约参数、链上合约一览和矿工对冲方法">
+<h1>PEARL 永续合约：BigONE 参数和链上合约一览</h1>
+<p class="lead">永续合约让你在不持有 PEARL 的情况下做多或做空，矿工主要用它来锁定未来产出的卖价。中心化交易所里 BigONE 提供 PEARLUSDT 永续合约，最高 50 倍杠杆；链上有 Hyperliquid、Lighter 和 Aster 三个市场，杠杆上限只有 2 到 3 倍。这一页列出各家的参数，并说明矿工怎么用合约对冲。</p>
+
+<h2>永续合约是什么</h2>
+<p>现货是一手交钱一手交币。合约不交割币，买卖双方只结算价差：你开空单之后币价下跌，合约账户就盈利；币价上涨，合约账户就亏损。永续合约没有到期日，可以一直持有。</p>
+<p>为了让合约价格贴近现货价格，多空双方每隔一段时间要互相支付一笔"资金费"。合约价格高于现货时，做多的一方付钱给做空的一方，反过来也一样。资金费率是浮动的，持仓时间长的人要把它算进成本或收益里。</p>
+<p>合约用保证金交易。起始保证金 2% 意味着用 2 美元的保证金可以开 100 美元的仓位，也就是 50 倍杠杆。杠杆越高，币价朝不利方向走一点点就会触发强制平仓，保证金全部损失。</p>
+
+<h2>BigONE PEARLUSDT 永续合约</h2>
+<div class="tw wide"><table>
+<tr><th>项目</th><th>参数</th><th>说明</th></tr>
+<tr><td>合约名称</td><td>PEARLUSDT 永续</td><td>用 USDT 计价，盈亏也用 USDT 结算</td></tr>
+<tr><td>合约大小</td><td>1 张 = 1 PEARL</td><td>开 100 张空单相当于卖出 100 枚 PEARL 的价格敞口</td></tr>
+<tr><td>起始保证金</td><td>2.00%，另加开仓和平仓佣金</td><td>对应最高 50 倍杠杆</td></tr>
+<tr><td>维持保证金</td><td>1.00%，另加平仓佣金和资金费率</td><td>保证金率跌到这个水平会被强制平仓</td></tr>
+<tr><td>资金费率</td><td>每 8 小时结算一次</td><td>费率为负时，做空的一方付费给做多的一方</td></tr>
+<tr><td>标记方法</td><td>FairPrice（合理价格）</td><td>用合理价格而不是最新成交价判断强平，减少插针造成的误伤</td></tr>
+<tr><td>最小价格变化</td><td>0.0001 USDT</td><td></td></tr>
+<tr><td>最小下单</td><td>1 张</td><td>小矿工也能精确对冲</td></tr>
+<tr><td>单笔最大委托</td><td>1,000,000 张</td><td></td></tr>
+<tr><td>基础风险限额</td><td>300,000 USDT</td><td>仓位超过这个规模后，保证金要求逐步提高</td></tr>
+<tr><td>自动减仓</td><td>启用</td><td>极端行情下，盈利方的仓位可能被系统按规则减掉一部分</td></tr>
+</table></div>
+<p class="note">参数取自 BigONE 合约说明书，2026-12-12。实时的资金费率、标记价格和未平仓量请在 BigONE 合约页面查看。</p>
+
+<h3>在 BigONE 开一张空单的步骤</h3>
+<ol>
+<li>把 USDT 从现货账户划转到合约账户。</li>
+<li>进入合约交易，选择 PEARLUSDT 永续。</li>
+<li>先设置杠杆倍数。对冲用途建议 3 到 5 倍，不要用默认的高倍数。</li>
+<li>选择"卖出开空"，填入张数。限价单可以自己定价，市价单立即成交。</li>
+<li>成交后在持仓栏里可以看到开仓均价、强平价格和未实现盈亏。重点看强平价格离当前价格有多远。</li>
+<li>平仓时选择"买入平空"，填入要平掉的张数。</li>
+</ol>
+
+<h2>链上有哪些 PEARL 合约</h2>
+<p>链上合约不需要注册账号和身份验证，用自己的钱包连接就能交易，资金由智能合约托管。截至 2026 年 11 月下旬，有三个链上市场可以交易 Pearl 的永续合约。</p>
+<div class="tw wide"><table>
+<tr><th>平台</th><th>市场名称</th><th>最高杠杆</th><th>保证金模式</th><th>资金费结算</th><th>备注</th></tr>
+<tr><td>Hyperliquid</td><td>io:PRL</td><td>3 倍</td><td>仅逐仓，USDC 保证金</td><td>每小时</td><td>HIP-3 市场，由第三方 Entropy 部署并提供价格，不是 Hyperliquid 官方上线。2026 年 9 月开始有交易，是未平仓量最大的一个</td></tr>
+<tr><td>Lighter</td><td>PRL</td><td>约 3 倍</td><td>全仓或逐仓</td><td>每小时</td><td>2026 年 9 月 29 日上线</td></tr>
+<tr><td>Aster</td><td>PEARLUSDT</td><td>约 2 倍</td><td>待补</td><td>待补</td><td>2026 年 10 月 10 日上线，成交量很小</td></tr>
+</table></div>
+<p class="note">数据为 2026 年 11 月 26 日前后的第三方统计，杠杆上限和上线状态可能已有变化，交易前以平台页面为准。</p>
+<h3>链上合约要特别注意代号</h3>
+<p>Hyperliquid 和 Lighter 上的市场名称仍然是旧代号 PRL，它们指的确实是 Pearl。但 Aster 上同时有两个市场：PEARLUSDT 是 Pearl，PRLUSDT 是另一个项目 Perle。下单前核对价格，Pearl 在一两美元的量级，Perle 只有几美分，一眼就能分辨。代号的来龙去脉见<a href="#trade-ticker">代号改名说明</a>。</p>
+
+<h2>BigONE 和链上合约怎么选</h2>
+<div class="tw wide"><table>
+<tr><th></th><th>BigONE</th><th>链上（Hyperliquid、Lighter、Aster）</th></tr>
+<tr><td>最高杠杆</td><td>50 倍</td><td>2 到 3 倍</td></tr>
+<tr><td>保证金</td><td>USDT</td><td>多为 USDC</td></tr>
+<tr><td>资金费结算</td><td>每 8 小时</td><td>Hyperliquid 和 Lighter 为每小时</td></tr>
+<tr><td>开户</td><td>注册账号并完成验证</td><td>连接钱包即可</td></tr>
+<tr><td>资金托管</td><td>交易所</td><td>智能合约，自己掌握私钥</td></tr>
+<tr><td>和卖币的衔接</td><td>挖到的币充进来就能卖现货、平合约，在同一个账户里完成</td><td>链上没有 PEARL 现货，平仓和卖币要在两个地方操作</td></tr>
+</table></div>
+<p>对矿工来说，如果币本来就打到 BigONE 卖，在同一个平台上做对冲最省事，现货和合约之间划转不需要等链上确认。习惯自己保管资金、只想用低杠杆的人可以选链上市场。</p>
+
+<h2>矿工怎么用合约对冲</h2>
+<p>假设你有一张 RTX 4090，按现在的难度每天大约挖 3.3 枚，未来 30 天预计挖出约 98 枚。你担心这一个月里币价下跌，可以这样做：</p>
+<ol>
+<li>现在就开 98 张 PEARLUSDT 空单。按 1.6 美元的币价，仓位价值约 157 美元。用 5 倍杠杆的话，需要约 31 美元保证金，建议多放一些保证金，把强平价格推得更远。</li>
+<li>之后每挖到一批币、在现货卖掉多少枚，就平掉同样张数的空单。</li>
+<li>一个月后空单全部平完。期间币价如果下跌，现货少卖的钱由空单的盈利补上；币价如果上涨，现货多卖的钱被空单的亏损抵掉。结果是你大致按开仓时的价格卖出了这一个月的产出。</li>
+</ol>
+<p>这样做有三个要点。第一，对冲的目的是锁定收入，不是多赚钱，币价上涨时你同样享受不到涨幅。第二，实际产量会因为难度上升而低于预期，开仓张数宁少勿多，可以只对冲预计产量的六七成。第三，币价大涨时空单会浮亏，保证金不够就会被强平，所以杠杆要低，账户里要留有余量。</p>
+
+<h2>风险提示</h2>
+<ul>
+<li>PEARL 是小市值币种，价格波动剧烈，各合约市场的深度都有限，大单会明显推动价格。</li>
+<li>高杠杆下几个百分点的波动就足以爆仓。没有合约经验的读者请先用最小数量练习。</li>
+<li>资金费率可能长时间为负，这种情况下持有空单需要持续付费，对冲是有成本的。</li>
+<li>链上合约另有智能合约风险和预言机风险。Hyperliquid 上的 io:PRL 由第三方部署并提供价格。</li>
+</ul>
+<p class="note">本站由个人算力爱好者运营，BigONE 为本站赞助方，内容独立。本页不构成投资建议。</p>
+</article>
+
+<article class="pg" id="trade-ticker" data-s="trade" data-n="代号改名：PRL 到 PEARL" data-u="/trade/ticker-prl-vs-pearl" data-t="Pearl 代号从 PRL 改为 PEARL：时间、原因和对持币人的影响">
+<h1>Pearl 代号从 PRL 改为 PEARL</h1>
+<p class="lead">PRL 和 PEARL 是同一个币。2026 年 10 月，Pearl 项目方要求各交易所把代号从 PRL 改为 PEARL，现在主流交易所统一使用 PEARL。本站全站也使用 PEARL。</p>
+<div class="tw wide"><table>
+<tr><th>时间</th><th>事件</th></tr>
+<tr><td>2026-10-18</td><td>SafeTrade 应项目方要求完成更名，交易对短暂停机几分钟</td></tr>
+<tr><td>2026-10-19</td><td>Ourbit 公告现货和合约代号由 PRL 改为 PEARL</td></tr>
+<tr><td>2026-10-19</td><td>BigONE 发布更名公告，交易对改为 PEARL/USDT 和 WPRL/PEARL</td></tr>
+<tr><td>2026-10-23 起</td><td>Gate、Kraken、Coinbase、MEXC 陆续上线，直接使用 PEARL</td></tr>
+</table></div>
+<h2>为什么改</h2>
+<p>交易所公告只写了"应项目方要求"。背景是 PRL 这个代号在 Coinbase、Binance、Bybit 等大所属于另一个 Solana 项目 Perle，两个币同号会让 Pearl 无法以 PRL 上线这些交易所，也容易让用户买错。</p>
+<h2>对持币人的影响</h2>
+<ul>
+<li>链上资产不受影响，不需要任何兑换操作。钱包地址仍以 <code>prl1</code> 开头。</li>
+<li>BigONE：只改代号和交易对名称，余额不变，用户无需操作。迁移期间充提和交易暂停约两小时，未成交挂单被自动撤销，之后以 PEARL 恢复。</li>
+<li>使用交易所 API 或自动卖币脚本的矿工需要把交易对从 PRL 改成 PEARL，旧代号的交易对已不再使用。</li>
+</ul>
+<h2>哪里还会看到 PRL</h2>
+<div class="tw wide"><table>
+<tr><th>场所</th><th>写法</th><th>说明</th></tr>
+<tr><td>BigONE、Kraken、Coinbase、Gate、MEXC、SafeTrade</td><td>PEARL</td><td>就是 Pearl</td></tr>
+<tr><td>WhatToMine 等矿业数据站</td><td>部分页面和网址仍写 PRL</td><td>指的是 Pearl，尚未跟着改</td></tr>
+<tr><td>部分矿池和矿工软件的币种名</td><td>可能仍写 PRL</td><td>指的是 Pearl</td></tr>
+<tr><td>Coinbase、Binance、Bybit 上的 PRL</td><td>PRL</td><td>是 Perle，另一个币</td></tr>
+<tr><td>WPRL</td><td>WPRL</td><td>Wrapped PRL，第三方托管的包装代币，名称未变；BigONE 有 WPRL/PEARL 交易对</td></tr>
+</table></div>
+<p>Pearl 和 Perle 价格相差几十倍（11 月 26 日 Perle 约 0.067 美元，Pearl 约 1.96 美元）。判断方法：Pearl 是独立公链，没有合约地址，充值地址以 <code>prl1</code> 开头。</p>
+</article>
+
+<article class="pg" id="trade-deposit" data-s="trade" data-n="充值和提币" data-u="/trade/deposit-withdraw" data-t="Pearl 充值提币：确认数、到账时间、手续费、成熟期">
+<h1>充值和提币</h1>
+<p class="lead">Pearl 目标 194 秒出一个块。充到 BigONE 需要 10 个确认，约半小时到账，提现手续费 0.02 PEARL。新挖出的币要先等 100 个区块（约 5.4 小时）成熟才能转出。</p>
+<div class="tw wide"><table>
+<tr><th>交易所</th><th class="n">充值确认数</th><th class="n">约到账时间</th><th class="n">最小充值</th><th class="n">提现手续费</th></tr>
+<tr><td>BigONE</td><td class="n">10</td><td class="n">约 32 分钟</td><td class="n">0.00000001 PEARL</td><td class="n">0.02 PEARL</td></tr>
+<tr><td>Kraken</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td></tr>
+<tr><td>Coinbase</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td><td class="n">待补</td></tr>
+</table></div>
+<ul>
+<li>矿池打款给你的是已成熟的币，可以直接转。solo 挖到的块，奖励要等 100 个区块。</li>
+<li>BigONE 的 PEARL 充值地址固定不变。低于最小充值额的充值不会入账，也无法退回。</li>
+<li>不要向 PEARL 充值地址充任何其他资产，否则无法找回。</li>
+</ul>
+<p class="note">BigONE 数据于 2026-12-12 确认。到账时间按目标出块间隔估算，实际出块略快。</p>
+</article>
+
+<article class="pg" id="trade-price" data-s="trade" data-n="价格和市值" data-u="/trade/price" data-t="Pearl (PEARL) 价格、市值、流通量和历史高低点">
+<h1>价格和市值</h1>
+<p class="lead">12 月 11 日 Pearl 约 1.54 美元，24 小时成交约 420 万美元。已挖出约 4.05 亿枚，上限 21 亿枚。</p>
+<div class="tw wide"><table>
+<tr><th>时间</th><th>事件</th><th class="n">价格 $</th></tr>
+<tr><td>2026-05-29</td><td>首轮挖矿热高点</td><td class="n">约 1.65</td></tr>
+<tr><td>2026-07-23</td><td>历史低点</td><td class="n">约 0.14</td></tr>
+<tr><td>2026-10-21</td><td>当时的新高</td><td class="n">约 2.46</td></tr>
+<tr><td>2026-11-23</td><td>历史高点（二手来源，待核）</td><td class="n">约 2.48</td></tr>
+<tr><td>2026-12-11</td><td>快照</td><td class="n">1.54</td></tr>
+</table></div>
+<p>看市值时注意流通量口径：10 月初不同数据源的流通量相差约 6,300 万枚，原因未明。合约市场方面，BigONE 有 PEARLUSDT 永续合约，链上有 Hyperliquid、Lighter、Aster 三个市场，杠杆和深度差别很大，见<a href="#trade-perps">PEARL 永续合约</a>。</p>
+</article>
+
+<article class="pg" id="wiki-what-is" data-s="wiki" data-n="Pearl 是什么" data-u="/wiki/what-is-pearl" data-t="Pearl 是什么：一文看懂 PEARL 和有用工作量证明">
+<h1>Pearl 是什么</h1>
+<p class="lead">Pearl 是一条从比特币代码（btcd）改出来的 Layer 1 公链，把比特币的哈希运算换成了矩阵乘法。矩阵乘法是 AI 模型的核心运算，所以跑 AI 的 GPU 可以同时参与挖矿。</p>
+<div class="tw wide"><table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>主网上线</td><td>2026-04-27</td></tr>
+<tr><td>共识</td><td>有用工作量证明（PoUW），算法名 pearlhash</td></tr>
+<tr><td>总量</td><td>21 亿，无减半，奖励逐块递减</td></tr>
+<tr><td>出块</td><td>目标 194 秒</td></tr>
+<tr><td>预挖</td><td>代码层面无预挖、无开发者税、无国库</td></tr>
+<tr><td>团队</td><td>Pearl Research Labs</td></tr>
+<tr><td>代号</td><td>PEARL（<a href="#trade-ticker">曾用代号说明</a>）</td></tr>
+</table></div>
+<p>继续看：<a href="#wiki-pouw">挖矿原理</a>、<a href="#wiki-tokenomics">代币经济</a>、<a href="#wiki-controversies">争议</a>。</p>
+</article>
+
+<article class="pg" id="wiki-pouw" data-s="wiki" data-n="PoUW 挖矿原理" data-u="/wiki/proof-of-useful-work" data-t="有用工作量证明 (PoUW) 原理：Pearl 怎么用矩阵乘法挖矿">
+<h1>有用工作量证明和 pearlhash</h1>
+<p class="lead">矿工在 GPU 上计算两个矩阵的乘积，协议把结果切成很多小块，每一小块算一张彩票，哈希值低于网络目标就出块。算得越多，彩票越多。</p>
+<ol>
+<li><b>选矩阵。</b>通常是模型权重和流经模型的数据。</li>
+<li><b>加噪声。</b>协议往两个输入里加随机噪声，防止矿工拿全零之类的简单矩阵作弊。矿工事后可以低成本减掉噪声得到真实结果。</li>
+<li><b>承诺和证明。</b>矿工用 BLAKE3 对矩阵做承诺，再用零知识证明包起来，链上验证成本很低，也不暴露模型权重。</li>
+</ol>
+<p>理论基础是 Komargodski 和 Weinstein 2025 年的论文，声称生成证明几乎不给乘法运算增加额外开销。算力单位是 TH/s，和其他算法的 TH/s 不能互相比较。</p>
+<p>"有用"是否成立有争议：协议允许但不强制矩阵来自真实 AI 任务，见<a href="#wiki-controversies">争议</a>。</p>
+</article>
+
+<article class="pg" id="wiki-tokenomics" data-s="wiki" data-n="代币经济" data-u="/wiki/tokenomics" data-t="Pearl 代币经济：21 亿总量、无预挖、早期产出和团队持仓">
+<h1>代币经济</h1>
+<p class="lead">总量 21 亿，没有预挖和融资分配，全部靠挖矿发行。但启动难度为 1，前 40,000 个块约 6 天挖完，产出约 1.217 亿枚。</p>
+<ul>
+<li>到 11 月 26 日已挖出约 3.91 亿枚，占上限 18.6%；按公式到 12 月 12 日约 4.05 亿枚。</li>
+<li>目前每天新增约 97 到 100 万枚，按现价约 150 万美元。</li>
+<li>团队披露：截至 11 月 9 日，团队、股东和公司合计持有约 9,800 万枚，约占上限的 4.6%。团队承诺其中至少一半锁定六个月（到 2027 年 5 月前后），但约 2,600 万枚由股东直接持有，不在承诺范围内。</li>
+<li>PEARL 的用途是区块奖励和交易手续费，没有质押或分红权。</li>
+</ul>
+<p>产出表见<a href="#network-emission">发行曲线</a>。</p>
+</article>
+
+<article class="pg" id="wiki-team" data-s="wiki" data-n="团队" data-u="/wiki/team" data-t="Pearl 团队是谁：Pearl Research Labs、Omri Weinstein、论文作者">
+<h1>团队</h1>
+<p class="lead">Pearl 由 Pearl Research Labs 开发，联合创始人是 Omri Weinstein（CEO）和 Ilan Komargodski，两人都是理论计算机学者，也是 PoUW 奠基论文的作者。</p>
+<ul>
+<li>Weinstein：普林斯顿博士，希伯来大学教职，据报道曾在 Nvidia 和 Vast Data 任职。</li>
+<li>Rafael Pass 撰写了 PoUW 的经济学分析；另有与 Dan Boneh 合作的 Hawkeye 论文。</li>
+<li>项目是 Nvidia Inception 成员。</li>
+<li>融资：10 月 25 日有媒体报道约 1.3 亿美元融资（Lightspeed、Ribbit、Square Peg），Pearl 没有确认。</li>
+<li>公司法律结构、员工人数未披露；没有公开的第三方代码审计报告，10 月的安全加固版本致谢了 Zellic 和 12 位报告者。</li>
+</ul>
+</article>
+
+<article class="pg" id="wiki-together-ai" data-s="wiki" data-n="Together AI 合作" data-u="/wiki/together-ai" data-t="Pearl 和 Together AI 的合作是什么">
+<h1>Together AI 合作</h1>
+<p class="lead">2026 年 5 月 15 日，Together AI 推出一个基于 Gemma 4 31B 的 Pearl 推理端点，价格比标准费率低 25% 以上，差价由挖出的 PEARL 补贴。这是 Pearl 目前唯一的商业合作。</p>
+<p>逻辑是：跑推理的 GPU 顺便挖矿，挖矿收入让推理可以卖得更便宜。能否成立取决于有没有人付费买这些推理。11 月 26 日 Pearl 官网称端点已上线，但 Together 的模型页当时显示的是等候名单。</p>
+</article>
+
+<article class="pg" id="wiki-history" data-s="wiki" data-n="大事记" data-u="/wiki/history" data-t="Pearl 大事记：从论文到主网到上线 Coinbase">
+<h1>大事记</h1>
+<p class="lead">从 2025 年 4 月的论文到 2026 年 11 月上线 Coinbase 和 Kraken，Pearl 用了一年半。</p>
+<div class="tw wide"><table>
+<tr><th>日期</th><th>事件</th></tr>
+<tr><td>2025-04-14</td><td>PoUW 论文发布到 arXiv</td></tr>
+<tr><td>2026-04-27</td><td>主网创世块</td></tr>
+<tr><td>2026-05-03 前后</td><td>前 40,000 个块挖完</td></tr>
+<tr><td>2026-05-15</td><td>Together AI 合作公布</td></tr>
+<tr><td>2026 年 5 月下旬</td><td>GPU 挖矿热，租卡套利盛行</td></tr>
+<tr><td>2026-06-12</td><td>MoE 硬分叉</td></tr>
+<tr><td>2026-06-25</td><td>BigONE 公告上线 Pearl 现货</td></tr>
+<tr><td>2026-07-23</td><td>币价低点约 0.14 美元</td></tr>
+<tr><td>2026-08-11</td><td>区块 99,000 硬分叉</td></tr>
+<tr><td>2026-09-14</td><td>FP8 升级方案公布</td></tr>
+<tr><td>2026-10-13</td><td>节点 v1.5.0 安全加固</td></tr>
+<tr><td>2026-10-18</td><td>应项目方要求，各交易所开始把<a href="#trade-ticker">代号改为 PEARL</a></td></tr>
+<tr><td>2026-10-23</td><td>Gate 上线 PEARL</td></tr>
+<tr><td>2026-11-09</td><td>团队披露持仓和锁定承诺</td></tr>
+<tr><td>2026-11-13</td><td>Kraken、Coinbase 开通美元交易对</td></tr>
+<tr><td>2026-11-17</td><td>FP8 在测试网激活</td></tr>
+<tr><td>2026-11-24</td><td>MEXC 上线</td></tr>
+</table></div>
+</article>
+
+<article class="pg" id="wiki-controversies" data-s="wiki" data-n="争议" data-u="/wiki/controversies" data-t="Pearl 的争议：低难度启动、有用性差距、算力集中">
+<h1>争议</h1>
+<p class="lead">围绕 Pearl 有四个主要争议：前六天的大量产出、挖矿是否真的"有用"、算力和升级权的集中、信息披露不足。</p>
+<h2>低难度启动</h2>
+<p>启动难度为 1，前 40,000 个块不到 6 天挖完（按目标速度应需约 90 天），产出约 1.217 亿枚。白皮书的说法是低初始难度对早期矿工公平，并为核心团队研发提供资源。团队后来披露的持仓见<a href="#wiki-tokenomics">代币经济</a>。</p>
+<h2>有用性差距</h2>
+<p>研究者 Abhinaba Basu 在 2026 年 6 月的论文里用和 AI 无关的随机矩阵挖矿，矿池照样接受了份额。他分析的一个矿池约占全网 21%，主要挖矿程序里没有机器学习代码。结论是协议允许但不强制有用计算。11 月 Blockworks Research 估计只有不到 1% 的区块对应真实 AI 模型。支持方的论点来自 Rafael Pass 的经济模型，认为多数攻击的成本仍与区块奖励挂钩。</p>
+<h2>集中度</h2>
+<p>单一矿池接近半数算力；所有分叉由 Pearl Research Labs 编写并排期，没有矿工投票。</p>
+<h2>披露</h2>
+<p>公司结构、融资情况未正式披露，没有公开的第三方审计报告。</p>
+</article>
+
+<article class="pg" id="wiki-vs" data-s="wiki" data-n="和其他币对比" data-u="/wiki/vs/bittensor" data-t="Pearl 和 Bittensor 有什么区别，和其他 AI 算力币怎么比">
+<h1>Pearl 和其他币对比</h1>
+<p class="lead">Pearl 是工作量证明：有 GPU 就能挖，不用质押也不用注册。Bittensor 是子网加质押的激励网络，参与方式和收益来源完全不同。</p>
+<div class="tw wide"><table>
+<tr><th></th><th>Pearl</th><th>Bittensor (TAO)</th></tr>
+<tr><td>参与方式</td><td>GPU 挖矿，接矿池即可</td><td>在子网里当矿工或验证者，需要注册和质押</td></tr>
+<tr><td>发行</td><td>逐块递减，无减半</td><td>有减半，首次在 2025 年 12 月</td></tr>
+<tr><td>市值（11 月下旬）</td><td>约 7.7 亿美元</td><td>约 21.5 亿美元</td></tr>
+</table></div>
+<p class="note">和 Nockchain、Qubic、Kaspa 的对比页待补，每个对比一页，结构相同：挖矿硬件、收益、发行、流动性。</p>
+</article>
+
+<article class="pg" id="wiki-glossary" data-s="wiki" data-n="术语表" data-u="/wiki/glossary" data-t="Pearl 挖矿术语表">
+<h1>术语表</h1>
+<p class="lead">看教程和矿池页面时会遇到的词。</p>
+<div class="tw wide"><table>
+<tr><th>术语</th><th>意思</th></tr>
+<tr><td>PoUW</td><td>有用工作量证明，挖矿运算本身可以是 AI 计算</td></tr>
+<tr><td>pearlhash</td><td>矿工软件和矿池对 Pearl 算法的叫法</td></tr>
+<tr><td>TH/s</td><td>Pearl 的算力单位，不能和其他算法的 TH/s 比</td></tr>
+<tr><td>NoisyGEMM</td><td>加了噪声的矩阵乘法，Pearl 挖矿的核心运算</td></tr>
+<tr><td>FP8</td><td>8 位浮点精度，一项待激活的升级，可能淘汰旧显卡</td></tr>
+<tr><td>MoE</td><td>混合专家模型，6 月硬分叉加入的支持</td></tr>
+<tr><td>PPS+ / PPLNS / PROP</td><td>矿池结算方式；PPS+ 收入最平稳</td></tr>
+<tr><td>成熟期</td><td>新挖出的币要等 100 个区块才能花</td></tr>
+<tr><td>抽水</td><td>矿工软件作者收取的开发费</td></tr>
+<tr><td>WPRL</td><td>Wrapped PRL，第三方托管的包装代币</td></tr>
+<tr><td>grain</td><td>PEARL 的最小单位，1 PEARL = 100,000,000 grain</td></tr>
+<tr><td>oyster / prlctl</td><td>官方命令行钱包的两个程序，见<a href="#wallet-cli">命令行钱包</a></td></tr>
+</table></div>
+</article>
+
+<article class="pg" id="faq" data-s="faq" data-n="全部问答" data-u="/faq/" data-t="Pearl 挖矿常见问题大全">
+<h1>Pearl 问答中心</h1>
+<p class="lead">50 个矿工最常问的问题，每个问题一页，第一段直接给答案。</p>
+<div id="faqidx" class="wide"></div>
+</article>
+
+<article class="pg" id="faq-worth-it" data-s="faq" data-c="收益" data-hot="1">
+<h1>Pearl 现在还值得挖吗</h1>
+<p class="lead">有自己的显卡、电价低于 0.20 美元/度的话，还有利润；为了挖它专门买卡或租卡，目前算不过来。</p>
+<p>12 月 11 日每 TH/s 每天约 0.015 美元。RTX 4090 一天毛收入约 5 美元、电费不到 1 美元。但全网算力还在涨，而且 FP8 升级可能让 30、40 系显卡失去资格，回本周期要保守估计。先用<a href="#mining-calculator">计算器</a>算自己的数。</p>
+</article>
+
+<article class="pg" id="faq-daily-yield" data-s="faq" data-c="收益" data-hot="1">
+<h1>一张 5090 / 4090 / 3080 一天能挖多少 PEARL</h1>
+<p class="lead">按 {{date}} 的数据：RTX 5090 约 {{d5090}} 枚，RTX 4090 约 {{d4090}} 枚，RTX 3080 约 {{d3080}} 枚。</p>
+<p>算法是算力（TH/s）乘以 {{yield}}。这个系数随难度下降，11 月 26 日同样的卡还能挖 4.27、3.15 和约 1 枚。完整表格见<a href="#hardware-ranking">显卡排行</a>。</p>
+</article>
+
+<article class="pg" id="faq-breakeven-power" data-s="faq" data-c="收益">
+<h1>电价多少以下挖 Pearl 才不亏</h1>
+<p class="lead">按当前快照，RTX 30 系的盈亏线约 0.37 美元/度，RTX 40、50 系约 0.47 到 0.61 美元/度，未扣矿池费和抽水。</p>
+<p>算法：每天收入除以每天耗电度数。能效越高的卡盈亏线越高。扣掉约 3% 的费用再留出难度上涨的余量，实际建议电价不超过盈亏线的一半。</p>
+</article>
+
+<article class="pg" id="faq-why-drop" data-s="faq" data-c="收益">
+<h1>Pearl 挖矿收益为什么跌得这么快</h1>
+<p class="lead">主要是全网算力涨得快。6 月到 11 月算力接近翻了两番，同样的显卡分到的币就少了。</p>
+<p>到 10 月底，每 TH/s 的收入比 5 月下旬高点低约 84%。区块奖励本身也在逐块递减，但这个因素小得多：半年里奖励只从约 3,230 降到约 2,100。</p>
+</article>
+
+<article class="pg" id="faq-payback" data-s="faq" data-c="收益">
+<h1>买卡挖 Pearl 多久回本</h1>
+<p class="lead">按当前收益静态计算，新卡回本普遍在一年以上，而且静态算法偏乐观。</p>
+<p>例子：RTX 5080 日利润约 2.7 美元，按 1,000 美元的卡价算约 370 天；难度继续上升会拉长这个数字。只有显卡本来就有别的用途（游戏、AI、转挖其他币）时，才建议把 Pearl 当作附加收入。在<a href="#mining-calculator">计算器</a>里填入硬件成本可以直接看。</p>
+</article>
+
+<article class="pg" id="faq-difficulty-trend" data-s="faq" data-c="收益">
+<h1>Pearl 难度还会涨吗</h1>
+<p class="lead">短期看还在涨：10 月 6 日到 12 月 11 日，难度从约 3,480 万升到约 6,760 万。</p>
+<p>难度跟着币价走。币价涨，租卡和新矿工进场，几周内难度就把超额收益吃掉。可能让难度下降的事件是 FP8 升级在主网激活，有机构估计届时约三分之二的现有算力不再合格。</p>
+</article>
+
+<article class="pg" id="faq-vs-other-coins" data-s="faq" data-c="收益">
+<h1>挖 Pearl 和挖其他 GPU 币哪个赚</h1>
+<p class="lead">没有固定答案，每天都在变。用 WhatToMine 这类收益对比网站，按你的显卡型号看当天排名最直接。</p>
+<p>Pearl 的特点是偏好新架构的 Nvidia 卡，RTX 40、50 系在它上面的相对优势比在传统算法上大；老卡和 AMD 卡在别的币上可能更合适。和具体币种的逐项对比页待补。</p>
+</article>
+
+<article class="pg" id="faq-my-gpu" data-s="faq" data-c="硬件" data-hot="1">
+<h1>我的显卡能挖 Pearl 吗</h1>
+<p class="lead">Nvidia RTX 2000 系及以上、AMD RX 6600 到 6950、Intel Arc 都可以，用第三方矿工接社区矿池。GTX 系列和更老的 AMD 卡不行。</p>
+<p>效率最好的是 Nvidia RTX 30 系以上，因为算法依赖张量核心。官方矿工只支持 H100/H200，和普通玩家无关。注意<a href="#faq-fp8">FP8 升级</a>可能改变这个名单。</p>
+</article>
+
+<article class="pg" id="faq-amd" data-s="faq" data-c="硬件">
+<h1>AMD 显卡能挖 Pearl 吗</h1>
+<p class="lead">能，但只限 RX 6000 系（RDNA2，RX 6600 到 6950），用 SRBMiner-MULTI 或 BzMiner。效率不如同档的 Nvidia。</p>
+<p>有的教程写"不支持 AMD"，那是较早的情况。各型号 AMD 卡的实测算力待补。</p>
+</article>
+
+<article class="pg" id="faq-intel-arc" data-s="faq" data-c="硬件">
+<h1>Intel Arc 能挖 Pearl 吗</h1>
+<p class="lead">能，用 ARCMiner 或 BzMiner。</p>
+<p>BzMiner 里加 <code>--intel 1</code> 启用。Arc 各型号的算力数据还很少，待补。</p>
+</article>
+
+<article class="pg" id="faq-vram" data-s="faq" data-c="硬件">
+<h1>8G 显存够挖 Pearl 吗</h1>
+<p class="lead">够。8G 的 RTX 5060 出现在矿池的参考算力表里（约 88 TH/s，101 W）。</p>
+<p>Pearl 的算力主要看核心性能，显存频率甚至可以锁得很低来省电。最低显存要求没有找到官方说明，6G 及以下的卡是否可行待核实。</p>
+</article>
+
+<article class="pg" id="faq-nvidia-edge" data-s="faq" data-c="硬件">
+<h1>为什么 Nvidia 显卡挖 Pearl 更有优势</h1>
+<p class="lead">因为 Pearl 的运算是矩阵乘法，直接用上了 RTX 显卡的张量核心，这部分硬件本来就是为 AI 运算设计的。</p>
+<p>这也是 GTX 系列不能挖、RTX 代际之间差距很大的原因：5090 的算力是 3090 的三倍多。</p>
+</article>
+
+<article class="pg" id="faq-gpu-wear" data-s="faq" data-c="硬件">
+<h1>挖 Pearl 伤显卡吗，功耗怎么控制</h1>
+<p class="lead">和其他 GPU 挖矿一样，主要风险是长期高温。Pearl 的好处是可以大幅降功耗而几乎不掉算力。</p>
+<p>做法是限制功耗上限、把显存频率锁低。RTX 3080 有从 227 W 调到 159 W 的记录。核心温度建议控制在 70 度以下。见<a href="#hardware-overclock">超频和降功耗</a>。</p>
+</article>
+
+<article class="pg" id="faq-cpu-asic" data-s="faq" data-c="硬件">
+<h1>CPU 能挖 Pearl 吗，有没有 ASIC</h1>
+<p class="lead">目前没有 ASIC。CPU 理论上能算矩阵乘法，但和 GPU 差几个数量级，没有实际意义。</p>
+<p>主流榜单里没有任何 Pearl 的 ASIC 矿机。由于有效运算要贴近真实 AI 模型的矩阵乘法，专用芯片的设计目标基本就是 AI 加速卡本身。</p>
+</article>
+
+<article class="pg" id="faq-h100" data-s="faq" data-c="硬件">
+<h1>H100 挖 Pearl 一天多少</h1>
+<p class="lead">11 月 26 日的估算是每天约 7.7 PEARL，当时约 15 美元。</p>
+<p>这个收入低于 H100 的市场租金，所以只对已有闲置卡的机房有意义。H100 的优势在于可以用官方矿工同时提供推理服务，以及不受 FP8 升级影响。见<a href="#hardware-datacenter">数据中心卡</a>。</p>
+</article>
+
+<article class="pg" id="faq-fp8" data-s="faq" data-c="硬件" data-hot="1">
+<h1>FP8 升级后，RTX 30 / 40 系还能挖 Pearl 吗</h1>
+<p class="lead">有被淘汰的风险。FP8 方案里的参考矿工只接受 H100/H200、B200/B300、RTX 50 系和 RTX PRO 6000，社区要求加入 RTX 40 系的提案没有被采纳。主网激活日期还没定。</p>
+<ul>
+<li>9 月 14 日公布方案，11 月 17 日在测试网激活。</li>
+<li>Kairos Research 估计约三分之二的现有算力届时不再合格。</li>
+<li>SRBMiner 的开发者 9 月警告过，消费级显卡可能变得基本没用。HeroMiners 表示 RTX 50 系仍可用。</li>
+</ul>
+<p>对矿工的含义：现在为 Pearl 买 30、40 系是高风险决定；持有 50 系的人在升级后反而可能受益于难度下降。</p>
+</article>
+
+<article class="pg" id="faq-rent-worth" data-s="faq" data-c="租卡">
+<h1>租云 GPU 挖 Pearl 划算吗</h1>
+<p class="lead">现在大多不划算。10 月底 RTX 4090 的租金约 8.69 美元/天，毛收入约 7.36 美元/天，之后收入继续下降。</p>
+<p>5 月下旬租卡是赚钱的，那个窗口已经关闭。详见<a href="#mining-cloud-gpu">租云 GPU 挖矿</a>。</p>
+</article>
+
+<article class="pg" id="faq-rent-pitfalls" data-s="faq" data-c="租卡">
+<h1>租卡挖矿有哪些坑</h1>
+<p class="lead">三个：便宜的可中断实例随时被收回、平台条款可能禁止挖矿、租来的机器上不要放钱包。</p>
+<ul>
+<li>按"可中断"价格算收益会高估，稳定实例的价格才是真实成本。</li>
+<li>部分云平台明确禁止挖矿，违规会封号且不退余额，先读条款。</li>
+<li>矿工只需要收款地址，助记词和钱包文件永远不要上传到租来的机器。</li>
+</ul>
+</article>
+
+<article class="pg" id="faq-how-to-mine" data-s="faq" data-c="配置" data-hot="1">
+<h1>怎么挖 Pearl</h1>
+<p class="lead">五步：确认显卡、建钱包拿到 prl1p 开头的地址、下载 pearlhash 矿工、填矿池地址和钱包地址、启动后调低功耗。</p>
+<p>完整步骤见<a href="#mining-start">新手上手</a>，命令格式见<a href="#software-compare">矿工软件对比</a>。</p>
+</article>
+
+<article class="pg" id="faq-best-miner" data-s="faq" data-c="配置">
+<h1>哪个 Pearl 矿工软件最好</h1>
+<p class="lead">Nvidia 用户从 SRBMiner-MULTI 或 BzMiner 开始；混插 AMD、Intel 的机器用 BzMiner。</p>
+<p>各软件每个版本的算力都在变，5090 的算力在几个月里大约翻了一倍。实际做法是两个软件各跑 24 小时，比矿池端的平均算力（已含抽水和拒绝率），不比本地显示值。</p>
+</article>
+
+<article class="pg" id="faq-closed-source" data-s="faq" data-c="配置">
+<h1>闭源的 Pearl 矿工安全吗</h1>
+<p class="lead">无法验证，所以按不可信软件对待：只从作者官方发布页下载，放在不存钱包、不登交易所的机器上运行。</p>
+<p>SRBMiner、BzMiner 这类老牌矿工有多年口碑，风险相对低。新出现的、只在群里流传的"高算力版"矿工风险最高，已有伪装成矿工的恶意程序出现。</p>
+</article>
+
+<article class="pg" id="faq-official-vs-third" data-s="faq" data-c="配置">
+<h1>官方矿工和第三方矿工有什么区别</h1>
+<p class="lead">官方矿工在跑 AI 模型推理的同时挖矿，只支持 H100/H200，solo 到自己的节点。第三方矿工只做挖矿需要的矩阵运算，支持消费级显卡，接社区矿池。</p>
+<p>绝大多数算力来自第三方矿工，这也是"有用性"争议的来源，见<a href="#wiki-controversies">争议</a>。</p>
+</article>
+
+<article class="pg" id="faq-troubleshoot" data-s="faq" data-c="配置">
+<h1>算力为 0、拒绝率高、连不上矿池怎么办</h1>
+<p class="lead">先更新矿工软件和显卡驱动。Pearl 每次分叉后旧版矿工的份额会全部无效，这是最常见的原因。</p>
+<p>其次换矿池的就近服务器或 SSL 端口。逐项排查表见<a href="#mining-troubleshooting">故障排查</a>。</p>
+</article>
+
+<article class="pg" id="faq-dual-ai" data-s="faq" data-c="配置">
+<h1>挖 Pearl 的同时能跑 AI 推理赚两份钱吗</h1>
+<p class="lead">理论上这正是 Pearl 的设计目标，但现实中只有用官方矿工加 H100/H200、并且有人买你的推理时才成立。消费级显卡做不到。</p>
+<p>第三方矿工跑的矩阵不对应任何 AI 任务，没有第二份收入。目前公开的付费推理渠道只有 Together AI 的一个端点。</p>
+</article>
+
+<article class="pg" id="faq-best-pool" data-s="faq" data-c="矿池">
+<h1>哪个 Pearl 矿池最好</h1>
+<p class="lead">没有唯一答案。要自动换成 USDT 或 BTC 选 Kryptex；只要 PEARL 就在 1% 费率的池里选延迟最低的，例如 HeroMiners、Peryn、LuckyPool。</p>
+<p>Kryptex 已接近全网一半算力，从网络安全角度，分散到其他池更好。对比表见<a href="#pools-compare">矿池对比</a>。</p>
+</article>
+
+<article class="pg" id="faq-pool-fees" data-s="faq" data-c="矿池">
+<h1>Pearl 矿池费率是多少</h1>
+<p class="lead">社区矿池多为 1%，范围在 0 到 3%，少数到 5%；官方矿池是 20%。</p>
+<p>比较时把结算方式一起看：PPS+ 的 1% 和 PPLNS 的 1% 不等价，PPS+ 由矿池承担运气波动。另外别忘了矿工软件自己的 0 到 2% 抽水。</p>
+</article>
+
+<article class="pg" id="faq-solo" data-s="faq" data-c="矿池">
+<h1>Solo 挖 Pearl 需要多少算力才现实</h1>
+<p class="lead">大约 100 张 RTX 4090 的规模才能平均 {{solo100}} 天出一个块。单张 4090 平均要 {{solo1}} 天。</p>
+<p>一个块约 {{reward}} PEARL。算力不够时 solo 等于买彩票，期望值和矿池一样，但可能很久颗粒无收。见<a href="#mining-solo-vs-pool">Solo 还是矿池</a>。</p>
+</article>
+
+<article class="pg" id="faq-payout" data-s="faq" data-c="矿池">
+<h1>矿池多久打款，没到账怎么查</h1>
+<p class="lead">余额达到起付额后自动打款，各池不同，Kryptex 的起付额是 1 PEARL。没到账先看是否达到起付额，再到区块浏览器查你的地址。</p>
+<p>矿池挖到的块需要 100 个区块成熟（约 5.4 小时），所以"未确认余额"转成"可付余额"有延迟，这是正常的。</p>
+</article>
+
+<article class="pg" id="faq-auto-exchange" data-s="faq" data-c="矿池">
+<h1>矿池的自动兑换是怎么回事</h1>
+<p class="lead">矿池替你把挖到的 PEARL 卖掉，直接付 USDT 或 BTC。省去自己充值卖币，代价是兑换价格和时点由矿池决定。</p>
+<p>目前公开提供这项功能的主要是 Kryptex。看空币价或需要稳定现金流付电费的矿工适合用；看多的矿工直接收 PEARL。</p>
+</article>
+
+<article class="pg" id="faq-wallet" data-s="faq" data-c="钱包和卖币">
+<h1>Pearl 钱包怎么建</h1>
+<p class="lead">从官方 GitHub 下载桌面钱包，新建后抄下 12 个助记词，得到 prl1p 开头的收款地址。</p>
+<p>步骤和注意事项见<a href="#wallet-create">创建钱包</a>。</p>
+</article>
+
+<article class="pg" id="faq-mine-to-exchange" data-s="faq" data-c="钱包和卖币">
+<h1>能直接挖到交易所地址吗</h1>
+<p class="lead">可以。以 BigONE 为例：PEARL 充值地址固定不变，最小充值额只有 0.00000001 PEARL，矿池的每一笔打款都能入账，10 个确认后到账。</p>
+<ul>
+<li>在 BigONE 的 PEARL 充值页复制地址，填进矿工软件的钱包参数。</li>
+<li>先让矿池打一笔，确认入账后再长期使用。</li>
+<li>只充 PEARL。向这个地址充其他资产无法找回。</li>
+<li>交易所钱包维护期间充值会延迟，留意公告。</li>
+<li>打算长期持有的部分仍建议挖到自己的钱包。</li>
+</ul>
+<p>Kryptex 矿池的挖矿教程也写明可以使用 BigONE 的地址收币，并在 BigONE 交易。其他交易所的最小充值额可能高得多，直挖前先查清楚。见<a href="#trade-where-to-sell">在哪卖</a>。</p>
+</article>
+
+<article class="pg" id="faq-prl-vs-pearl" data-s="faq" data-c="钱包和卖币" data-hot="1">
+<h1>PRL 和 PEARL 是同一个币吗</h1>
+<p class="lead">是。PRL 是 Pearl 的旧代号，2026 年 10 月应项目方要求改为 PEARL，持币人不需要做任何操作。</p>
+<p>要注意的是，现在 Coinbase、Binance 等交易所上的 PRL 是另一个币 Perle。时间线和影响见<a href="#trade-ticker">代号改名说明</a>。</p>
+</article>
+
+<article class="pg" id="faq-where-sell" data-s="faq" data-c="钱包和卖币" data-hot="1">
+<h1>挖出来的 Pearl 在哪卖</h1>
+<p class="lead">Coinbase、Kraken 或 BigONE，三家的代号都是 PEARL。前两家是美元交易对，BigONE 是 PEARL/USDT。</p>
+<p>要稳定币选 BigONE（另有最高 50 倍的永续合约和年化 4% 的活期理财），要法币出金选 Kraken 或 Coinbase。三家的对比见<a href="#trade-where-to-sell">在哪卖</a>。</p>
+</article>
+
+<article class="pg" id="faq-deposit-time" data-s="faq" data-c="钱包和卖币">
+<h1>Pearl 充到交易所要多久到账</h1>
+<p class="lead">取决于交易所要求的确认数。Pearl 大约 3 分钟一个块，要求 N 个确认就是约 3×N 分钟。</p>
+<p>例如 BigONE 要求 10 个确认，约半小时。各家对比见<a href="#trade-deposit">充值和提币</a>。</p>
+</article>
+
+<article class="pg" id="faq-wrong-token" data-s="faq" data-c="钱包和卖币">
+<h1>把 Pearl 和 Perle 搞混了，买错或充错怎么办</h1>
+<p class="lead">买错可以直接卖掉重买，损失的是差价和手续费。充错一般充不进去：Pearl 是独立公链，地址以 prl1 开头；Perle 是 Solana 代币，地址格式完全不同。</p>
+<p>真正的风险在两处：在交易所搜 PRL 买成了 Perle；以及买了以太坊、Solana、Base 上名字带 Pearl 的仿冒代币。后者基本无法挽回。</p>
+</article>
+
+<article class="pg" id="faq-tax" data-s="faq" data-c="钱包和卖币">
+<h1>挖 Pearl 的收入要报税吗</h1>
+<p class="lead">多数国家把挖矿所得视为应税收入，通常按收到币当天的市价计入，之后卖出再算一次资本利得或亏损。具体规则因国家而异。</p>
+<p>建议从第一天起记录每笔矿池打款的时间、数量和当时价格。分国家的说明页待补，本站不提供税务意见。</p>
+</article>
+
+<article class="pg" id="faq-ledger" data-s="faq" data-c="钱包和卖币">
+<h1>Ledger 或 Trezor 能存 Pearl 吗</h1>
+<p class="lead">目前不能，两家都没有支持原生 PEARL 的应用。</p>
+<p>长期持有只能用官方桌面钱包加离线保存的助记词。WPRL（Wrapped PRL）可以放进硬件钱包，但它是第三方托管的包装代币，多一层对手方风险。</p>
+</article>
+
+<article class="pg" id="faq-what-is" data-s="faq" data-c="项目">
+<h1>Pearl 是什么，一句话讲清</h1>
+<p class="lead">Pearl 是一条用 GPU 做 AI 矩阵运算来挖矿的公链，2026 年 4 月上线，总量 21 亿，全部靠挖矿发行。</p>
+<p>详细介绍见 <a href="#wiki-what-is">Pearl 是什么</a>。</p>
+</article>
+
+<article class="pg" id="faq-useful" data-s="faq" data-c="项目">
+<h1>"有用工作量证明"真的有用吗</h1>
+<p class="lead">设计上可以有用，现实中大部分挖矿没有产出 AI 结果。11 月的一份研究估计只有不到 1% 的区块对应真实 AI 模型。</p>
+<p>协议允许矿工用真实 AI 任务的矩阵来挖，但不强制，用随机矩阵同样有效而且更省事。有用性取决于将来是否有足够的付费推理需求。见<a href="#wiki-controversies">争议</a>。</p>
+</article>
+
+<article class="pg" id="faq-supply" data-s="faq" data-c="项目">
+<h1>Pearl 总量多少，有没有预挖，团队拿了多少</h1>
+<p class="lead">总量 21 亿，代码里没有预挖。团队、股东和公司截至 11 月 9 日合计持有约 9,800 万枚，约占总量 4.6%，来自早期低难度阶段的挖矿。</p>
+<p>其中至少一半承诺锁定到 2027 年 5 月前后。见<a href="#wiki-tokenomics">代币经济</a>。</p>
+</article>
+
+<article class="pg" id="faq-halving" data-s="faq" data-c="项目">
+<h1>Pearl 有减半吗，区块奖励怎么变</h1>
+<p class="lead">没有减半。奖励每个块递减一点：区块 1 约 3,230 PEARL，现在约 2,103 PEARL，到 2029 年底约 807 PEARL。</p>
+<p>任意高度的奖励可以在<a href="#network-emission">发行曲线</a>页查询。</p>
+</article>
+
+<article class="pg" id="faq-first-six-days" data-s="faq" data-c="项目">
+<h1>前 6 天挖出 1.2 亿枚是怎么回事</h1>
+<p class="lead">主网启动难度设为 1，出块远快于目标，前 40,000 个块约 6 天就挖完，产出约 1.217 亿枚。按目标速度这本该花 90 天左右。</p>
+<p>这批币到 10 月仍占已挖出总量的三分之一以上。官方的解释是照顾早期矿工并为团队研发提供资源。它不是代码层面的预挖，但效果上让最早参与的人拿到了很大份额。</p>
+</article>
+
+<article class="pg" id="faq-team" data-s="faq" data-c="项目">
+<h1>Pearl 团队是谁，靠谱吗</h1>
+<p class="lead">开发方是 Pearl Research Labs，两位联合创始人 Omri Weinstein 和 Ilan Komargodski 是有公开学术履历的密码学和复杂性理论学者。</p>
+<p>学术背景是实的；公司层面的披露较少，融资只有未经确认的媒体报道。见<a href="#wiki-team">团队</a>。靠不靠谱需要你结合<a href="#wiki-controversies">争议</a>自己判断。</p>
+</article>
+
+<article class="pg" id="faq-together" data-s="faq" data-c="项目">
+<h1>Together AI 和 Pearl 是什么关系</h1>
+<p class="lead">Together AI 是 Pearl 唯一的商业合作方，提供一个用 Pearl 补贴的打折推理端点，折扣在 25% 以上。</p>
+<p>见 <a href="#wiki-together-ai">Together AI 合作</a>。</p>
+</article>
+
+<article class="pg" id="faq-vs-bittensor" data-s="faq" data-c="项目">
+<h1>Pearl 和 Bittensor 有什么区别</h1>
+<p class="lead">Pearl 是挖矿币，插上显卡接矿池就有收入。Bittensor 要在特定子网里提供服务并参与质押和排名，门槛和玩法都不同。</p>
+<p>对比表见<a href="#wiki-vs">和其他币对比</a>。</p>
+</article>
+
+<article class="pg" id="faq-bitcoin-fork" data-s="faq" data-c="项目">
+<h1>Pearl 是比特币分叉吗</h1>
+<p class="lead">代码上是，账本上不是。Pearl 的底层从比特币的 Go 实现 btcd 改来，保留了 UTXO 账本结构，但从自己的创世块开始，和比特币的历史没有关系。</p>
+<p>主要改动是把哈希挖矿换成矩阵乘法、发行改为逐块递减、地址只用 Taproot。</p>
+</article>
+
+<article class="pg" id="faq-upgrade-needed" data-s="faq" data-c="项目">
+<h1>最近的升级，我要不要更新矿工</h1>
+<p class="lead">要。Pearl 的分叉在固定高度强制激活，没更新的矿工会一直提交无效份额而自己不一定察觉。</p>
+<p>养成习惯：每周看一次矿工软件的发布页和矿池公告。当前需要关注的是 FP8 的主网排期。时间线见<a href="#network-upgrades">升级和安全公告</a>。</p>
+</article>
+
+<article class="pg" id="faq-security" data-s="faq" data-c="项目">
+<h1>Pearl 出过安全事故吗</h1>
+<p class="lead">没有公开确认的资金损失事件。10 月 13 日发布过一次紧急的安全加固版本（节点 v1.5.0），要求所有节点升级，随后一周又连发三个修复版。</p>
+<p>官方没有发布漏洞细节公告，只致谢了 12 位报告者和安全公司 Zellic。</p>
+</article>
+
+<article class="pg" id="faq-sell-pressure" data-s="faq" data-c="项目">
+<h1>Pearl 的抛压主要来自哪里</h1>
+<p class="lead">两处：每天约 100 万枚的新增产出，以及前六天挖出的 1.2 亿枚早期币。</p>
+<p>新增产出按现价约 150 万美元一天，相当于日成交额的三分之一左右，其中矿工要卖掉一部分付电费和租金。按年算，新增发行量接近现有供应量的九成。团队持仓的一半在 2027 年 5 月前后解除锁定承诺，也是一个时间点。</p>
+</article>
+
+<article class="pg" id="faq-fake-tokens" data-s="faq" data-c="项目">
+<h1>怎么分辨真 Pearl 和假币</h1>
+<p class="lead">真 Pearl 是独立公链，没有合约地址，地址以 prl1 开头。凡是给你一个以太坊、Solana 或 Base 合约地址的"Pearl"，都不是它。</p>
+<p>行情站上认 CoinGecko 的 <code>pearl-2</code> 和 CoinMarketCap 的 41876。更多见<a href="#wallet-security">安全和骗局</a>。</p>
+</article>
+
+<article class="pg" id="sources" data-s="about" data-n="来源和说明" data-u="/about" data-t="关于本站、数据来源和免责声明">
+<h1>来源和说明</h1>
+<p class="lead">这是网站样板：结构、每页的 URL、标题和首段答案已定，数字是 2026 年 12 月 12 日前后的快照，正式站要接实时数据。</p>
+<h2>数据来源</h2>
+<ul>
+<li>网络数据（全网算力、区块高度、区块奖励、矿池费率）：<a href="https://pool.kryptex.com/prl">Kryptex 矿池</a>公开接口，每天更新</li>
+<li>币价：<a href="https://big.one">BigONE</a> PEARL/USDT，每天更新</li>
+<li>显卡算力：<a href="https://whattomine.com/coins/469-prl-pearl/gpus">WhatToMine GPU 表</a>、<a href="https://pearlcoinguide.com/pearl-hashrate-by-gpu/">pearlcoinguide</a>、<a href="https://redpearlminer.com/pearl-hashrate">redpearlminer</a>、<a href="https://github.com/pearlfortune/pearl-miner/blob/main/README.md">PearlFortune 参考表</a></li>
+<li>矿池和矿工：<a href="https://pool.kryptex.com/zh-cn/articles/pearl-mining-pools-zh-cn">Kryptex 矿池对比</a>、<a href="https://pool.kryptex.com/zh-cn/articles/pearl-miners-zh-cn">Kryptex 矿工概览</a>、<a href="https://miningboard.com/guides/how-to-mine-pearl-coin">MiningBoard</a></li>
+<li>项目、升级、风险：<a href="https://pearlcoinguide.com/">pearlcoinguide</a>、<a href="https://www.datawallet.com/zh/crypto/pearl-explained">Datawallet</a>、<a href="https://hashrateindex.com/blog/pearl-prl-ai-compute-cryptocurrency/">Hashrate Index</a>、<a href="https://www.coinperps.com/learn/what-is-pearl-prl">CoinPerps</a>、<a href="https://0xarchive.io/markets/prl">0xArchive</a>、<a href="https://www.odaily.news/zh-CN/post/5211051">Odaily</a></li>
+<li>实机配置记录：<a href="https://github.com/zus12873/pearl-prl-mining-guide">zus12873/pearl-prl-mining-guide</a>（WSL2、PeakMiner、命令行钱包、变现记录）</li>
+<li>交易所上线：<a href="https://blog.kraken.com/product/asset-listings/pearl-is-available-for-trading">Kraken 公告</a>、<a href="https://www.coincarp.com/exchange/announcement/bigone-59352496044185-bigone-lists-pearl-prl-usdt-trading/">BigONE 上线公告（转载）</a>、<a href="https://www.coincarp.com/exchange/announcement/bigone-63390600556953-announcement-on-pearl-token-ticker-/">BigONE 代号变更公告（转载）</a>、<a href="https://big.one/en/price/pearl">BigONE PEARL 页面</a>、<a href="https://safetrade.com/announcements/prl-to-pearl-ticker-change">SafeTrade 代号变更公告</a></li>
+</ul>
+<h2>待核对的地方</h2>
+<ul>
+<li>各矿池费率（Kryptex 的费率每天从矿池接口读取，其余仍主要来自一家矿池的对比文章）</li>
+<li>各矿工软件的抽水比例和开源情况</li>
+<li>Coinbase 上线日期和 11 月历史高点（来自二手来源）</li>
+<li>Kraken、Coinbase 的充值确认数、最小充值、提币费（BigONE 已确认）</li>
+<li>AMD、Intel Arc 各型号的实测算力</li>
+</ul>
+<h2>声明</h2>
+<p>本站由个人算力爱好者运营，内容不构成投资、税务或法律意见。挖矿收益随难度和币价变化，页面数字均标注日期。BigONE 为赞助方（示例位），赞助不影响内容。</p>
+<p class="note">上线时还需要：/sitemap.xml、/llms.txt（给 AI 搜索的纯文本摘要）、每页的 FAQPage 结构化数据、英文版。</p>
+</article>
