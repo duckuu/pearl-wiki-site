@@ -1,7 +1,7 @@
 (function(){
 var D=document,$=function(s){return D.querySelector(s)},root=D.documentElement.getAttribute('data-root')||'',lang=D.documentElement.getAttribute('data-lang')||'zh';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var tog=$('#tog'),nav=$('#nav');if(tog&&nav)tog.addEventListener('click',function(){nav.classList.toggle('open')});
+var lg=$('.lang');if(lg)D.addEventListener('click',function(e){if(!lg.contains(e.target))lg.removeAttribute('open')});var tog=$('#tog'),nav=$('#nav');if(tog&&nav)tog.addEventListener('click',function(){nav.classList.toggle('open')});
 // 站内搜索：首次输入时加载索引
 var q=$('#q'),sr=$('#sr'),idx=null,loading=false;
 function run(){

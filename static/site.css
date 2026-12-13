@@ -75,7 +75,7 @@ pre{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding
 .pn span{display:block;font-size:12px;color:var(--mute)}.pn a{text-decoration:none}.pn .nx{text-align:right;margin-left:auto}
 #sr{max-width:1180px;margin:0 auto;padding:0 20px}
 #sr ul{border:1px solid var(--rule);border-top:0;margin:0;padding:10px 16px 12px 34px;font-size:15px;max-height:60vh;overflow:auto;background:var(--bg)}
-.lang{font-size:13px;color:var(--mute)}.lang a{margin-left:8px}
+.lang{font-size:13px;position:relative}.lang summary{cursor:pointer;list-style:none;border:1px solid var(--ink);padding:3px 10px;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary::after{content:' \25BE'}.lang div{position:absolute;z-index:20;left:0;top:100%;margin-top:-1px;background:var(--bg);border:1px solid var(--ink);min-width:100%}.lang a{display:block;padding:6px 12px;white-space:nowrap;text-decoration:none}.lang a:hover{background:var(--line)}
 .spo picture{display:block;line-height:0}.spo img{height:29px;width:auto;display:block;border:0;margin:0}.spo .sfx{font-size:13px;color:var(--ink);font-weight:600;letter-spacing:.01em}
 .pg img{max-width:100%;height:auto;border:1px solid var(--line);margin:8px 0}
 .toc a{cursor:pointer}
@@ -85,3 +85,4 @@ html:not([lang^="zh"]){--serif:Georgia,"Times New Roman",serif}
 html:not([lang^="zh"]) .pg p,html:not([lang^="zh"]) .pg li{text-align:left}
 html:not([lang^="zh"]) .lead::before{letter-spacing:.12em;text-transform:uppercase}
 .lang a[aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}

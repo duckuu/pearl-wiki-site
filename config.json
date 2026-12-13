@@ -4,13 +4,15 @@
     "zh": "Pearl 矿工百科",
     "en": "Pearl Miner Wiki",
     "ru": "Pearl: справочник майнера",
-    "es": "Wiki del Minero de Pearl"
+    "es": "Wiki del Minero de Pearl",
+    "ko": "Pearl 채굴 위키"
   },
   "tagline": {
     "zh": "PEARL 挖矿资料库",
     "en": "PEARL mining reference",
     "ru": "Всё о майнинге PEARL",
-    "es": "Referencia de minería de PEARL"
+    "es": "Referencia de minería de PEARL",
+    "ko": "PEARL 채굴 자료실"
   },
   "default_lang": "zh",
   "sponsor": {

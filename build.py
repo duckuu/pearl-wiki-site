@@ -133,7 +133,7 @@ def jsonld(L, p):
             {'@type': 'Question', 'name': p['h1'], 'acceptedAnswer': {'@type': 'Answer', 'text': cut(text, 1800)}}]})
     else:
         steps = re.findall(r'<h3>([^<]*?)</h3>(.*?)(?=<h3>|<h2>|$)', p['body'], re.S)
-        steps = [(strip_tags(a), strip_tags(b)) for a, b in steps if re.match(r'\s*(第\s*\d+\s*步|Step\s*\d+|Шаг\s*\d+|Paso\s*\d+|Passo\s*\d+|Bước\s*\d+|Adım\s*\d+|\d+\.)', a)]
+        steps = [(strip_tags(a), strip_tags(b)) for a, b in steps if re.match(r'\s*(第\s*\d+\s*步|Step\s*\d+|Шаг\s*\d+|Paso\s*\d+|Passo\s*\d+|Bước\s*\d+|Adım\s*\d+|\d+\s*단계|ステップ\s*\d+|\d+\.)', a)]
         if len(steps) >= 3:
             out.append({'@context': 'https://schema.org', '@type': 'HowTo', 'name': p['h1'], 'description': p['desc'], 'inLanguage': ui['hreflang'],
                         'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': a, 'text': cut(b, 900) or a} for i, (a, b) in enumerate(steps)]})
@@ -242,7 +242,7 @@ def render(L, p):
     if xd: hreflang += '<link rel="alternate" hreflang="x-default" href="%s/%s">\n' % (SITE, xd['dir'])
     langsw = ''
     if len(alts) > 1:
-        langsw = '<span class="lang">' + ''.join('<a href="%s" hreflang="%s"%s>%s</a>' % (rel(here, q['dir']) or './', u['hreflang'], ' aria-current="true"' if lg == lang else '', esc(u['name'])) for lg, u, q in alts) + '</span>'
+        langsw = '<details class="lang"><summary>%s</summary><div>' % esc(ui['name']) + ''.join('<a href="%s" hreflang="%s"%s>%s</a>' % (rel(here, q['dir']) or './', u['hreflang'], ' aria-current="true"' if lg == lang else '', esc(u['name'])) for lg, u, q in alts) + '</div></details>'
     v = cfg.get('verification', {}); an = cfg.get('analytics', {})
     ver = ''.join('<meta name="%s" content="%s">\n' % (n, esc(v[k])) for k, n in [('google', 'google-site-verification'), ('bing', 'msvalidate.01'), ('yandex', 'yandex-verification')] if v.get(k))
     track = ''
