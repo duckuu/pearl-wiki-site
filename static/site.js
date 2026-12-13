@@ -42,3 +42,25 @@ if(et){var CAP=2.1e9,H=650226,yi=et.getAttribute('data-yi')||'';
     $('#e-p').textContent=(s/CAP*100).toFixed(1)+'%';$('#e-d').textContent=Math.round(r*86400/194).toLocaleString('en-US')};
   et.addEventListener('input',emi);emi();}
 })();
+
+// BigONE 实时价格：先走本站 /api/price，失败再直连 BigONE，都失败则保留每日数据
+(function(){
+  var D=document,fmt=function(x,d,r){if(r){x=Math.round(x/r)*r;return x.toLocaleString('en-US')}return x.toFixed(d)};
+  var apply=function(p){
+    if(!(p>0.001&&p<1000))return;
+    [].forEach.call(D.querySelectorAll('.lp'),function(e){
+      var v=parseFloat(e.getAttribute('data-k'))*p-(parseFloat(e.getAttribute('data-o'))||0);
+      e.textContent=fmt(v,+e.getAttribute('data-d')||0,+e.getAttribute('data-r')||0)});
+    var c=D.getElementById('c-p');
+    if(c&&!c.getAttribute('data-touched')){c.value=+p.toFixed(4);c.dispatchEvent(new Event('input'))}
+    D.documentElement.setAttribute('data-live','1');
+  };
+  var c=D.getElementById('c-p');if(c)c.addEventListener('input',function(e){if(e.isTrusted)c.setAttribute('data-touched','1')});
+  var get=function(u,pick){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(pick)};
+  var load=function(){
+    get('/api/price',function(j){return j.price}).catch(function(){
+      return get('https://big.one/api/v3/asset_pairs/PEARL-USDT/ticker',function(j){var t=j.data;return parseFloat(t.close)||(parseFloat(t.bid.price)+parseFloat(t.ask.price))/2})
+    }).then(apply).catch(function(){});
+  };
+  load();setInterval(function(){if(!D.hidden)load()},30000);
+})();

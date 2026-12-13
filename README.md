@@ -59,3 +59,7 @@ python3 -m http.server 8000 --directory dist
 ## 自动生成的文件
 
 `sitemap.xml`、`robots.txt`、`llms.txt`、`llms-full.txt`、`404.html`、每页的 canonical、hreflang、Open Graph、BreadcrumbList、FAQPage、HowTo、TechArticle 结构化数据、站内搜索索引。
+
+## 实时价格
+
+页面加载后，`static/site.js` 会请求本站的 `/api/price`（由 `worker.js` 转发 BigONE 的 PEARL/USDT 行情，边缘缓存 15 秒），失败时改为直接请求 BigONE，再失败就保留 `data/data.json` 里的每日价格。页面打开期间每 30 秒刷新一次。所有带 `class="lp"` 的数字都会随价格重算。

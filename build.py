@@ -52,6 +52,12 @@ TOK = {
     'd3080': '%.1f' % byname['RTX 3080']['prl'],
     'kfee_pps': pct(data['kryptex_fee_pps']), 'kfee_solo': pct(data['kryptex_fee_solo']),
 }
+def lp(k, text, d=2, o=0, r=0):
+    # 随 BigONE 实时价格变动的数字：显示值 = k * 价格 - o。页面加载后由 site.js 刷新
+    return '<span class="lp" data-k="%.8g" data-d="%d"%s%s>%s</span>' % (k, d, ' data-o="%.6g"' % o if o else '', ' data-r="%d"' % r if r else '', text)
+TOK['price'] = lp(1, TOK['price'])
+TOK['usd_per_th'] = lp(yield_th, TOK['usd_per_th'], 3)
+TOK['reward_usd'] = lp(reward, TOK['reward_usd'], 0, r=100)
 TOK['bigone_url'] = cfg['sponsor']['url']
 TOK['bigone_pearl_url'] = cfg['sponsor'].get('pearl_url', cfg['sponsor']['url'])
 
@@ -63,16 +69,16 @@ def table(cols, body, num_from=1):
 def markers(ui):
     c = ui['gpu_cols']
     profit = table([c[0], c[1], c[2], c[4], c[5], c[6], c[7]],
-                   [[esc(r['name']), r['th'], r['w'], '%.2f' % r['prl'], '%.2f' % r['rev'], '%.2f' % r['pw'], '%.2f' % r['profit']] for r in rows])
+                   [[esc(r['name']), r['th'], r['w'], '%.2f' % r['prl'], lp(r['prl'], '%.2f' % r['rev']), '%.2f' % r['pw'], lp(r['prl'], '%.2f' % r['profit'], o=r['pw'])] for r in rows])
     rank = table([c[0], c[1], c[2], c[3], c[4], c[7]],
-                 [[esc(r['name']), r['th'], r['w'], '%.2f' % r['eff'], '%.2f' % r['prl'], '%.2f' % r['profit']] for r in rows])
+                 [[esc(r['name']), r['th'], r['w'], '%.2f' % r['eff'], '%.2f' % r['prl'], lp(r['prl'], '%.2f' % r['profit'], o=r['pw'])] for r in rows])
     solo = table(ui['solo_cols'], [[ui['solo_rows'][i], ('%d TH/s' % (n * 330)) if n == 1 else ('%g PH/s' % (n * 330 / 1000)),
                                     '%.5f%%' % (n * 330 / net_th * 100), '%s %s' % ('{:,}'.format(round(solo_days(n))), ui['days'])]
                                    for i, n in enumerate([1, 10, 100])])
     return {'<!--GPU_PROFIT-->': profit, '<!--GPU_RANK-->': rank, '<!--SOLO-->': solo}
 
 # ---------- 读入各语言内容 ----------
-strip_tags = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+strip_tags = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'</?span[^>]*>', '', h)))).strip()
 
 def load_lang(lang):
     ui = json.loads(rd(J('content', lang + '.ui.json')))
@@ -224,9 +230,9 @@ def render(L, p):
             for c in cats:
                 side += '<h5>%s</h5>' % esc(c) + ''.join(a(x, ' class="on"' if x is p else '') for x in faqs if x['cat'] == c)
     t = ui['tape']
-    tape = ''.join('<span><i>%s</i><b>%s</b></span>' % (esc(k), esc(v)) for k, v in [
+    tape = ''.join('<span><i>%s</i><b>%s</b></span>' % (esc(k), v) for k, v in [
         (t['nethash'], TOK['nethash_eh'] + ' EH/s'), (t['height'], TOK['height']), (t['reward'], TOK['reward'] + ' PEARL'),
-        (t['yield'], TOK['yield'] + ' PEARL'), (t['price'], '$' + TOK['price'])]) + '<span><i>%s</i>%s</span>' % (esc(t['date']), TOK['date'])
+        (t['yield'], TOK['yield'] + ' PEARL'), (t['price'], '$' + lp(1, '%.4f' % price, 4))]) + '<span><i>%s</i>%s</span>' % (esc(t['date']), TOK['date'])
     sp = cfg['sponsor']
     if sp.get('logo'):
         dark = '<source srcset="%s%s" media="(prefers-color-scheme: dark)">' % (root, esc(sp['logo_dark'])) if sp.get('logo_dark') else ''
