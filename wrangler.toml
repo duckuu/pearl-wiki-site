@@ -1,8 +1,12 @@
 # Cloudflare 以 Workers 方式部署。部署前先运行 build.py 生成 dist/。
-# worker.js 只处理 /api/price（BigONE 实时价格），其余请求都是 dist/ 里的静态文件。
+# worker.js 处理 /api/price（BigONE 实时价格），其余请求都是 dist/ 里的静态文件。
+# 定时器每天 UTC 00:17 触发 GitHub 的 daily-data 工作流，需要在 Cloudflare 里配置 Secret：GITHUB_TOKEN。
 name = "pearl-wiki-site"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["17 0 * * *"]
 
 [build]
 command = "python3 build.py"
