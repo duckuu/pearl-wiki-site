@@ -82,9 +82,35 @@ def markers(ui):
 # ---------- 读入各语言内容 ----------
 strip_tags = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'</?span[^>]*>', '', h)))).strip()
 
+# 每周一轮换一半导语。只匹配完整原文，编辑过的段落自动退出轮换。
+ZH_LEADS = [
+    (0, "Pearl 是 2026 年 4 月 27 日上线主网的 Layer 1 公链，用 GPU 做矩阵乘法挖矿（有用工作量证明）。本站把矿工会问的问题集中在一处：能不能挖、赚不赚、怎么配、在哪卖、靠不靠谱。",
+        "Pearl 是一条 Layer 1 公链，主网于 2026 年 4 月 27 日上线。矿工用 GPU 做矩阵乘法，这种机制称为有用工作量证明。这里汇总了矿工常问的几个问题：能不能挖、怎么配、赚不赚钱、在哪卖、靠不靠谱。"),
+    (1, "填入算力、功耗和电价，得到每天挖多少 PEARL、扣掉电费和手续费后的利润，以及你的电价盈亏线。",
+        "想知道每天能挖多少 PEARL？输入算力、功耗和电价，就能估算日产量、扣除电费和手续费后的利润，以及盈亏平衡时的电价。"),
+    (0, "几张卡的规模选矿池。按当前全网约 {{nethash_eh}} EH/s、每天约 {{blocks_day}} 个块计算，单张 RTX 4090 solo 平均要 {{solo1}} 天左右才出一个块。",
+        "单张 RTX 4090 独立挖矿（solo），平均约 {{solo1}} 天才能挖到一个块。这个估算按全网算力约 {{nethash_eh}} EH/s、每天约 {{blocks_day}} 个块计算。如果只有几张卡，建议加入矿池。"),
+    (1, "官方矿工在给 AI 模型做推理的同时 solo 挖到自己的节点，正式支持的只有 H100 和 H200。普通玩家用的是第三方 pearlhash 矿工。",
+        "普通玩家用的是第三方 pearlhash 矿工。官方矿工目前只正式支持 H100 和 H200，可以在为 AI 模型做推理的同时，连接自己的节点独立挖矿。"),
+    (0, "在 Ubuntu 这类 Linux 系统上挖 Pearl 有两种方式：直接运行矿工程序，或者用 Docker 容器。服务器和租来的云 GPU 通常是 Linux 环境，用 Docker 最省事，一条命令就能启动。",
+        "服务器和租来的云 GPU 通常运行 Linux。在 Ubuntu 等 Linux 系统上挖 Pearl，可以直接运行矿工程序，也可以用 Docker 容器。用 Docker 更省事，一条命令就能启动。"),
+    (1, "绝对算力最高的是 RTX 5090，约 415 TH/s；能效最好的是 RTX 5080 和 RTX 4090，每瓦约 0.9 TH/s。",
+        "看能效，RTX 5080 和 RTX 4090 并列第一，每瓦约 0.9 TH/s。看单卡算力，RTX 5090 最高，约 415 TH/s。"),
+]
+
+def rotate_leads(src, day):
+    phase = ((day.toordinal() - 1) // 7) % 2
+    for offset, original, alternate in ZH_LEADS:
+        tag = '<p class="lead">%s</p>'
+        if phase == offset and src.count(tag % original) == 1:
+            src = src.replace(tag % original, tag % alternate)
+    return src
+
 def load_lang(lang):
     ui = json.loads(rd(J('content', lang + '.ui.json')))
     src = rd(J('content', lang + '.html'))
+    if lang == 'zh':
+        src = rotate_leads(src, datetime.date.fromisoformat(TODAY))
     for k, v in TOK.items(): src = src.replace('{{%s}}' % k, v)
     for k, v in markers(ui).items(): src = src.replace(k, v)
     left = set(re.findall(r'\{\{(\w+)\}\}', src)) - {'root'}
