@@ -112,6 +112,148 @@ for f in sorted(glob.glob(J('content', '*.ui.json'))):
     LANGS[lg] = load_lang(lg)
 DEF = cfg['default_lang']
 
+# ---------- 报告：每日快照、周报、月报 ----------
+# 数据来自 data/history/<日期>.json，每天一份，写入后不再改动。页面文字是按数据套用的固定句式，见 content/reports.json。
+REP = json.loads(rd(J('content', 'reports.json')))
+def load_history():
+    out = []
+    for f in sorted(glob.glob(J('data', 'history', '*.json'))):
+        r = json.loads(rd(f))
+        nt = r['net_hashrate'] / 1e12; bd = 86400 / r['block_time']
+        r['y'] = r['block_reward'] * bd / nt; r['usd'] = r['y'] * r['price_usd']; r['eh'] = r['net_hashrate'] / 1e18
+        r['emis'] = r['block_reward'] * bd; r['sup'] = CAP * r['height'] / (r['height'] + HALF)
+        r['d'] = datetime.date.fromisoformat(r['date'])
+        r['g'] = []
+        for g in r['gpus']:
+            prl = g['th'] * r['y']; rev = prl * r['price_usd']; kwh = g['w'] * 24 / 1000
+            r['g'].append(dict(g, prl=prl, rev=rev, pw=kwh * 0.10, profit=rev - kwh * 0.10, be=rev / kwh))
+        r['gb'] = {g['name']: g for g in r['g']}
+        out.append(r)
+    return out
+HIST = load_history()
+chg = lambda a, b: '%+.1f%%' % ((b / a - 1) * 100)
+def near7(i):
+    t = HIST[i]['d'] - datetime.timedelta(days=7)
+    c = [r for r in HIST[:i] if abs((r['d'] - t).days) <= 2]
+    return min(c, key=lambda r: abs((r['d'] - t).days)) if c else None
+def find_events(i):
+    r, ev = HIST[i], []
+    if i == 0: return ev
+    pv = HIST[i - 1]
+    if abs(r['price_usd'] / pv['price_usd'] - 1) >= 0.10:
+        ev.append(('e_price', dict(pct=chg(pv['price_usd'], r['price_usd']), prev=pv['date'], a='%.2f' % pv['price_usd'], b='%.2f' % r['price_usd'])))
+    w = near7(i)
+    if w and abs(r['eh'] / w['eh'] - 1) >= 0.10:
+        ev.append(('e_hash7', dict(pct=chg(w['eh'], r['eh']), a='%.1f' % w['eh'], b='%.1f' % r['eh'])))
+    if i >= 2 and r['eh'] > max(x['eh'] for x in HIST[:i]): ev.append(('e_hash_ath', dict(eh='%.1f' % r['eh'])))
+    if i >= 2 and r['y'] < min(x['y'] for x in HIST[:i]): ev.append(('e_yield_low', dict(y='%.5f' % r['y'])))
+    if r['height'] // 10000 > pv['height'] // 10000: ev.append(('e_height', dict(n='{:,}'.format(r['height'] // 10000 * 10000))))
+    pa, pb = int(pv['sup'] / CAP * 100), int(r['sup'] / CAP * 100)
+    if pb > pa: ev.append(('e_supply', dict(p=pb)))
+    for g in r['g']:
+        o = pv['gb'].get(g['name'])
+        if o and (o['profit'] > 0) != (g['profit'] > 0): ev.append(('e_neg' if g['profit'] <= 0 else 'e_pos', dict(gpu=g['name'])))
+    return ev
+EVENTS = [find_events(i) for i in range(len(HIST))]
+# 持续上涨或下跌时，同一类提示一周内只出现一次，避免天天重复
+for _i in range(len(EVENTS)):
+    _recent = {k for ev in EVENTS[max(0, _i - 6):_i] for k, _ in ev}
+    EVENTS[_i] = [(k, a) for k, a in EVENTS[_i] if not (k in ('e_hash7', 'e_hash_ath', 'e_yield_low') and k in _recent)]
+
+def add_reports(L):
+    lang, ui = L['lang'], L['ui']
+    T = REP.get(lang) or REP['en']
+    name = cfg['site_name'][lang]
+    if not any(k == 'reports' for k, _ in ui['sections']):
+        at = next((i for i, (k, _) in enumerate(ui['sections']) if k == 'network'), len(ui['sections']) - 1) + 1
+        ui['sections'].insert(at, ['reports', T['sec']])
+    if not HIST: return
+    evtext = lambda ev: [T[k].format(**a) for k, a in ev]
+    def mk(pid, path, nav, title, h1, lead, rest, date, seq):
+        body = '<h1>%s</h1>\n<p class="lead">%s</p>\n%s' % (esc(h1), esc(lead), rest)
+        p = dict(id=pid, sec='reports', cat=None, hot=False, h1=h1, body=body, path=path, nav=nav, title='%s | %s' % (title, name),
+                 desc=lead, dir=(lang + path).strip('/') + '/', date=date, hide=True, seq=seq)
+        seq.append(p); return p
+    def hist_table(recs):
+        return table(T['cols_hist'], [['<a href="#report-d-%s">%s</a>' % (r['date'], r['date']), '%.4f' % r['price_usd'], '%.1f' % r['eh'], '%.5f' % r['y'], '%.4f' % r['usd'],
+                                       '%.2f' % r['gb']['RTX 4090']['profit'] if 'RTX 4090' in r['gb'] else ''] for r in recs])
+    ul = lambda items: '<ul>%s</ul>' % ''.join('<li>%s</li>' % x for x in items)
+    calc = '<p><a href="#mining-calculator">%s</a> · <a href="#report-index">%s</a></p>' % (esc(T['calc_link']), esc(T['idx_nav']))
+    # 每日
+    days = []
+    for i, r in enumerate(HIST):
+        d = r['date']; g4 = r['gb'].get('RTX 4090') or r['g'][0]
+        lead = T['d_lead'].format(date=d, **{'yield': '%.5f' % r['y']}, usd='%.4f' % r['usd'], prl='%.2f' % g4['prl'], rev='%.2f' % g4['rev'],
+                                  profit='%.2f' % g4['profit'], eh='%.1f' % r['eh'], price='%.4f' % r['price_usd'])
+        pv = HIST[i - 1] if i else None; w = near7(i)
+        ch = lambda k: [('%s (%s)' % (chg(x[k], r[k]), x['date'])) if x else '' for x in (pv, w)]
+        net = table(T['cols_net'], [
+            [esc(T['r_price']), '%.4f' % r['price_usd']] + ch('price_usd'),
+            [esc(T['r_hash']), '%.1f' % r['eh']] + ch('eh'),
+            [esc(T['r_height']), '{:,}'.format(r['height']), ('+{:,}'.format(r['height'] - pv['height']) + ' (%s)' % pv['date']) if pv else '', ('+{:,}'.format(r['height'] - w['height']) + ' (%s)' % w['date']) if w else ''],
+            [esc(T['r_reward']), '{:,.2f}'.format(r['block_reward'])] + ch('block_reward'),
+            [esc(T['r_yield']), '%.5f' % r['y']] + ch('y'),
+            [esc(T['r_usd']), '%.4f' % r['usd']] + ch('usd'),
+            [esc(T['r_emis']), '{:,}'.format(int(round(r['emis'], -3))), '', ''],
+            [esc(T['r_supply']), '{:,} ({:.2f}%)'.format(int(round(r['sup'], -5)), r['sup'] / CAP * 100), '', '']])
+        c = ui['gpu_cols']
+        gt = table([c[0], c[1], c[2], c[4], c[5], c[6], c[7], T['col_be']],
+                   [[esc(g['name']), g['th'], g['w'], '%.2f' % g['prl'], '%.2f' % g['rev'], '%.2f' % g['pw'], '%.2f' % g['profit'], '%.2f' % g['be']] for g in r['g']])
+        notes = ul(map(esc, evtext(EVENTS[i]))) if EVENTS[i] else '<p>%s</p>' % esc(T['first'] if i == 0 else T['notes_none'])
+        rest = '<h2>%s</h2>\n%s\n<h2>%s</h2>\n%s\n<p class="note">%s</p>\n<h2>%s</h2>\n%s\n<h2>%s</h2>\n<p>%s</p>\n%s' % (
+            esc(T['h_net']), net, esc(T['h_gpu']), gt, esc(T['gpu_note']), esc(T['h_notes']), notes, esc(T['h_about']), esc(T['about'].format(date=d)), calc)
+        mk('report-d-' + d, '/reports/daily/' + d, T['d_nav'].format(date=d), T['d_title'].format(date=d), T['d_h1'].format(date=d), lead, rest, d, days)
+    # 周报、月报
+    def period(pid, path, nav, title, h1, recs, idxs, seq):
+        a, b = recs[0], recs[-1]; n = len(recs)
+        avg = lambda k: sum(r[k] for r in recs) / n
+        names = [g['name'] for g in b['g']]
+        ga = lambda nm, k: sum(r['gb'][nm][k] for r in recs if nm in r['gb']) / max(1, sum(1 for r in recs if nm in r['gb']))
+        ref = 'RTX 4090' if 'RTX 4090' in names else names[0]
+        lead = T['p_lead'].format(a=a['date'], b=b['date'], avgp='%.4f' % avg('price_usd'), lo='%.4f' % min(r['price_usd'] for r in recs), hi='%.4f' % max(r['price_usd'] for r in recs),
+                                  eh0='%.1f' % a['eh'], eh1='%.1f' % b['eh'], pct=chg(a['eh'], b['eh']), y='%.5f' % avg('y'), profit='%.2f' % ga(ref, 'profit'), n=n)
+        row = lambda lab, k, f: [esc(T[lab]), f % a[k], f % b[k], chg(a[k], b[k]), f % avg(k)]
+        net = table([x.format(a=a['date'], b=b['date']) for x in T['cols_pnet']], [row('r_price', 'price_usd', '%.4f'), row('r_hash', 'eh', '%.1f'), row('r_yield', 'y', '%.5f'), row('r_usd', 'usd', '%.4f')])
+        gt = table(T['cols_pgpu'], [[esc(nm), '%.2f' % ga(nm, 'prl'), '%.2f' % ga(nm, 'rev'), '%.2f' % ga(nm, 'pw'), '%.2f' % ga(nm, 'profit')] for nm in names])
+        evs = ['%s: %s' % (HIST[i]['date'], esc(t)) for i in idxs for t in evtext(EVENTS[i])]
+        rest = '<h2>%s</h2>\n%s\n<h2>%s</h2>\n%s\n<p class="note">%s</p>\n<h2>%s</h2>\n%s\n' % (esc(T['h_pnet']), net, esc(T['h_pgpu']), gt, esc(T['gpu_note']), esc(T['h_pdays']), hist_table(recs))
+        if evs: rest += '<h2>%s</h2>\n%s\n' % (esc(T['h_pevents']), ul(evs))
+        rest += '<h2>%s</h2>\n<p>%s</p>\n%s' % (esc(T['h_about']), esc(T['p_about'].format(n=n)), calc)
+        mk(pid, path, nav, title, h1, lead, rest, b['date'], seq)
+    last = HIST[-1]['d']; weeks, months = [], []
+    groups = {}
+    for i, r in enumerate(HIST): groups.setdefault(('w',) + tuple(r['d'].isocalendar()[:2]), []).append(i); groups.setdefault(('m', r['d'].year, r['d'].month), []).append(i)
+    for key in sorted(groups):
+        idxs = groups[key]; recs = [HIST[i] for i in idxs]
+        if key[0] == 'w':
+            mon = datetime.date.fromisocalendar(key[1], key[2], 1); sun = mon + datetime.timedelta(days=6)
+            if last > sun and len(recs) >= 3:
+                f = dict(a=mon.isoformat(), b=sun.isoformat())
+                period('report-w-%d-w%02d' % key[1:], '/reports/weekly/%d-w%02d' % key[1:], T['w_nav'].format(**f), T['w_title'].format(**f), T['w_h1'].format(**f), recs, idxs, weeks)
+        else:
+            if (last.year, last.month) > key[1:] and len(recs) >= 10:
+                ym = '%d-%02d' % key[1:]
+                period('report-m-' + ym, '/reports/monthly/' + ym, T['m_nav'].format(ym=ym), T['m_title'].format(ym=ym), T['m_h1'].format(ym=ym), recs, idxs, months)
+    # 索引页
+    r = HIST[-1]; g4 = r['gb'].get('RTX 4090') or r['g'][0]
+    lead = T['idx_lead'].format(date=r['date'], **{'yield': '%.5f' % r['y']}, usd='%.4f' % r['usd'], profit='%.2f' % g4['profit'])
+    lst = lambda seq, none: ul('<a href="#%s">%s</a>' % (p['id'], esc(p['nav'])) for p in reversed(seq)) if seq else '<p>%s</p>' % esc(none)
+    evs = ['<a href="#report-d-%s">%s</a>: %s' % (HIST[i]['date'], HIST[i]['date'], esc(t)) for i in range(len(HIST) - 1, -1, -1) for t in evtext(EVENTS[i])][:40]
+    rest = '<h2>%s</h2>\n%s\n<h2>%s</h2>\n%s\n<h2>%s</h2>\n%s\n<h2>%s</h2>\n%s\n<p class="note">%s</p>' % (
+        esc(T['h_days']), hist_table(HIST[::-1]), esc(T['h_weeks']), lst(weeks, T['weeks_none']), esc(T['h_months']), lst(months, T['months_none']),
+        esc(T['h_events']), ul(evs) if evs else '<p>%s</p>' % esc(T['events_none']), esc(T['idx_note'].format(first=HIST[0]['date'])))
+    idx = mk('report-index', '/reports/', T['idx_nav'], T['idx_title'], T['idx_h1'], lead, rest, r['date'], [])
+    idx['seq'] = None
+    # 侧栏只列索引页和最近的几份，其余从索引页进入
+    show = [idx] + days[-7:][::-1] + weeks[-4:][::-1] + months[-6:][::-1]
+    for p in show: p['hide'] = False
+    new = show + [p for p in days + weeks + months if p['hide']]
+    at = max(i for i, p in enumerate(L['pages']) if p['sec'] == 'network') + 1
+    L['pages'][at:at] = new
+    L['by'].update({p['id']: p for p in new})
+
+for _L in LANGS.values(): add_reports(_L)
+
 def rel(from_dir, to_dir):
     r = posixpath.relpath('/' + to_dir, '/' + from_dir)
     return ('' if r == '.' else r + '/')
@@ -128,7 +270,7 @@ def jsonld(L, p):
     secname = dict(map(tuple, ui['sections'])).get(p['sec'], '')
     crumbs = [(ui['breadcrumb_home'], '%s/%s/' % (SITE, lang))]
     if p['id'] != 'home':
-        first = next((x for x in L['pages'] if x['sec'] == p['sec'] and not x['id'].startswith('faq-')), None)
+        first = next((x for x in L['pages'] if x['sec'] == p['sec'] and not x['id'].startswith('faq-') and not x.get('hide')), None)
         if first and first['id'] != p['id'] and secname: crumbs.append((secname, '%s/%s' % (SITE, first['dir'])))
         crumbs.append((p['h1'], url))
     out.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -146,7 +288,7 @@ def jsonld(L, p):
             out.append({'@context': 'https://schema.org', '@type': 'HowTo', 'name': p['h1'], 'description': p['desc'], 'inLanguage': ui['hreflang'],
                         'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': a, 'text': cut(b, 900) or a} for i, (a, b) in enumerate(steps)]})
         out.append({'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': cut(p['h1'], 110), 'description': p['desc'],
-                    'inLanguage': ui['hreflang'], 'dateModified': TODAY, 'mainEntityOfPage': url,
+                    'inLanguage': ui['hreflang'], 'dateModified': p.get('date', TODAY), 'mainEntityOfPage': url,
                     'author': {'@type': 'Organization', 'name': name}, 'publisher': {'@type': 'Organization', 'name': name}})
     return '\n'.join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False) for o in out)
 
@@ -155,7 +297,7 @@ def render(L, p):
     lang, ui, pages, by = L['lang'], L['ui'], L['pages'], L['by']
     here = p['dir']; root = rel(here, '')
     link = lambda q: rel(here, q['dir']) or './'
-    sec_pages = lambda k: [x for x in pages if x['sec'] == k and not x['id'].startswith('faq-')]
+    sec_pages = lambda k: [x for x in pages if x['sec'] == k and not x['id'].startswith('faq-') and not x.get('hide')]
     faqs = [x for x in pages if x['id'].startswith('faq-')]
     cats = []
     for x in faqs:
@@ -211,14 +353,14 @@ def render(L, p):
         first = (sec_pages(p['sec']) or [p])[0]
         crumb = '<p class="crumb"><a href="%s">%s</a> › %s%s</p>' % (link(by['home']), esc(ui['breadcrumb_home']),
                  ('<a href="%s">%s</a> › ' % (link(first), esc(secname))) if first['id'] != p['id'] and secname else '', esc(p['h1']))
-    seq = faqs if p['id'].startswith('faq-') else sec_pages(p['sec'])
+    seq = faqs if p['id'].startswith('faq-') else (p['seq'] if p.get('seq') else sec_pages(p['sec']))
     pn = ''
     if p in seq and len(seq) > 1:
         i = seq.index(p)
         pv = '<a href="%s"><span>%s</span>%s</a>' % (link(seq[i - 1]), esc(ui['prev']), esc(seq[i - 1]['nav'])) if i > 0 else ''
         nx = '<a class="nx" href="%s"><span>%s</span>%s</a>' % (link(seq[i + 1]), esc(ui['next']), esc(seq[i + 1]['nav'])) if i < len(seq) - 1 else ''
         pn = '<nav class="pn">%s%s</nav>' % (pv, nx)
-    body = re.sub(r'(</h1>)', r'\1\n<p class="upd">%s %s</p>' % (esc(ui['updated']), TODAY), body, count=1)
+    body = re.sub(r'(</h1>)', r'\1\n<p class="upd">%s %s</p>' % (esc(ui['updated']), p.get('date', TODAY)), body, count=1)
     body = body.replace('<p class="lead">', '<p class="lead" data-lead="%s">' % esc(ui['lead_label']))
     # 导航
     tabs = ''
@@ -349,19 +491,20 @@ for lang, L in LANGS.items():
         wr(J('dist', p['dir'], 'index.html'), render(L, p)); count += 1
         alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s"/>' % (LL['ui']['hreflang'], SITE, LL['by'][p['id']]['dir']) for LL in LANGS.values() if p['id'] in LL['by'])
         pr = '1.0' if p['id'] == 'home' else ('0.9' if p['sec'] in ('mining', 'trade') else '0.7')
-        sm.append('<url><loc>%s/%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>%s</url>' % (SITE, p['dir'], TODAY, 'daily' if p['sec'] in ('home', 'mining', 'hardware', 'network') else 'weekly', pr, alts))
+        sm.append('<url><loc>%s/%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>%s</url>' % (SITE, p['dir'], p.get('date', TODAY), 'daily' if p['sec'] in ('home', 'mining', 'hardware', 'network') or p['id'] == 'report-index' else ('yearly' if p.get('date') else 'weekly'), pr, alts))
     # 搜索索引
-    wr(J('dist', 'assets', 'search-%s.json' % lang), json.dumps([{'u': p['dir'], 't': p['h1'], 'x': cut(strip_tags(p['body']), 1200)} for p in L['pages']], ensure_ascii=False))
+    wr(J('dist', 'assets', 'search-%s.json' % lang), json.dumps([{'u': p['dir'], 't': p['h1'], 'x': cut(strip_tags(p['body']), 1200)} for p in L['pages'] if not p.get('hide')], ensure_ascii=False))
     # 给 AI 搜索的文本
     name = cfg['site_name'][lang]; home = L['by']['home']
     idx = ['# %s' % name, '', '> %s' % home['desc'], '', ui['llms_intro'].format(date=data['date'], url='%s/%s/llms-full.txt' % (SITE, lang)), '']
     for k, nm in ui['sections']:
-        sp = [x for x in L['pages'] if x['sec'] == k]
+        sp = [x for x in L['pages'] if x['sec'] == k and not x.get('hide')]
         if not sp: continue
         idx += ['## %s' % nm, ''] + ['- [%s](%s/%s): %s' % (x['h1'], SITE, x['dir'], cut(x['desc'], 110)) for x in sp] + ['']
     wr(J('dist', lang, 'llms.txt'), '\n'.join(idx))
     full = ['# %s' % name, '', ui['llms_full_intro'].format(url='%s/%s/' % (SITE, lang), date=data['date'], today=TODAY), '']
     for p in L['pages']:
+        if p.get('hide'): continue
         full += ['---', 'URL: %s/%s' % (SITE, p['dir']), '', to_text(L['by'][p['id']]['body'].replace('{{root}}', '')), '']
     wr(J('dist', lang, 'llms-full.txt'), '\n'.join(full))
 

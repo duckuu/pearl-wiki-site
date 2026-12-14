@@ -63,3 +63,14 @@ python3 -m http.server 8000 --directory dist
 ## 实时价格
 
 页面加载后，`static/site.js` 会请求本站的 `/api/price`（由 `worker.js` 转发 BigONE 的 PEARL/USDT 行情，边缘缓存 15 秒），失败时改为直接请求 BigONE，再失败就保留 `data/data.json` 里的每日价格。页面打开期间每 30 秒刷新一次。所有带 `class="lp"` 的数字都会随价格重算。
+
+## 报告（日报、周报、月报）
+
+`scripts/update_data.py` 每天取数成功后，会把当天数据连同显卡表存成 `data/history/<日期>.json`，写入后不再改动。`build.py` 据此生成：
+
+- `/reports/`：索引页，含全部日期的历史表、周报月报列表、值得注意的变化
+- `/reports/daily/<日期>/`：当天的币价、算力、各显卡收益和回本电价
+- `/reports/weekly/<年>-w<周>/`：一个自然周结束且有至少 3 天记录时生成
+- `/reports/monthly/<年>-<月>/`：一个自然月结束且有至少 10 天记录时生成
+
+页面文字是按数据套用的固定句式，各语言的句式在 `content/reports.json`。提示线（币价单次变动 10%、算力一周变动 10% 等）在 `build.py` 的 `find_events` 里。
