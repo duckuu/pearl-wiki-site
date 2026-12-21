@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-21",
+ "price_usd": 1.5684,
+ "net_hashrate": 8.476500802428546e+19,
+ "height": 159765,
+ "block_reward": 2081.27855571,
+ "block_time": 194,
+ "price_source": "BigONE PEARL/USDT",
+ "gpus": [
+  {
+   "name": "RTX 5090",
+   "th": 415,
+   "w": 560
+  },
+  {
+   "name": "RTX 4090",
+   "th": 330,
+   "w": 370
+  },
+  {
+   "name": "RTX 5080",
+   "th": 210,
+   "w": 220
+  },
+  {
+   "name": "RTX 4080 Super",
+   "th": 200,
+   "w": 230
+  },
+  {
+   "name": "RTX 4080",
+   "th": 190,
+   "w": 230
+  },
+  {
+   "name": "RTX 3090 Ti",
+   "th": 130,
+   "w": 230
+  },
+  {
+   "name": "RTX 3090",
+   "th": 125,
+   "w": 200
+  },
+  {
+   "name": "RTX 3080",
+   "th": 100,
+   "w": 170
+  },
+  {
+   "name": "RTX 5060 Ti",
+   "th": 95,
+   "w": 110
+  },
+  {
+   "name": "RTX 3060",
+   "th": 41,
+   "w": 70
+  }
+ ]
+}
