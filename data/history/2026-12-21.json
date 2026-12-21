@@ -1,9 +1,9 @@
 {
  "date": "2026-12-21",
- "price_usd": 1.5684,
- "net_hashrate": 8.476500802428546e+19,
- "height": 159765,
- "block_reward": 2081.27855571,
+ "price_usd": 1.4904,
+ "net_hashrate": 9.02755716608899e+19,
+ "height": 159859,
+ "block_reward": 2081.03745871,
  "block_time": 194,
  "price_source": "BigONE PEARL/USDT",
  "gpus": [
